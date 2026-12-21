@@ -1,0 +1,291 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1200" viewBox="0 0 1600 1200">
+  <defs>
+    <!-- studio backdrop: soft blue cloth with a light diamond-and-dot print -->
+    <pattern id="wallA" width="120" height="120" patternUnits="userSpaceOnUse">
+      <rect width="120" height="120" fill="#94cdea"/>
+      <path d="M30 16 L42 30 L30 44 L18 30 Z" fill="#bbe2f5"/>
+      <path d="M90 76 L102 90 L90 104 L78 90 Z" fill="#bbe2f5"/>
+      <circle cx="90" cy="30" r="6" fill="#bbe2f5"/>
+      <circle cx="30" cy="90" r="6" fill="#bbe2f5"/>
+    </pattern>
+    <pattern id="wallB" width="120" height="120" patternUnits="userSpaceOnUse">
+      <rect width="120" height="120" fill="#b0dbf0"/>
+      <path d="M30 16 L42 30 L30 44 L18 30 Z" fill="#d2ecf8"/>
+      <path d="M90 76 L102 90 L90 104 L78 90 Z" fill="#d2ecf8"/>
+      <circle cx="90" cy="30" r="6" fill="#d2ecf8"/>
+      <circle cx="30" cy="90" r="6" fill="#d2ecf8"/>
+    </pattern>
+    <pattern id="wallC" width="120" height="120" patternUnits="userSpaceOnUse">
+      <rect width="120" height="120" fill="#c8e8f7"/>
+      <path d="M30 16 L42 30 L30 44 L18 30 Z" fill="#e3f4fc"/>
+      <path d="M90 76 L102 90 L90 104 L78 90 Z" fill="#e3f4fc"/>
+      <circle cx="90" cy="30" r="6" fill="#e3f4fc"/>
+      <circle cx="30" cy="90" r="6" fill="#e3f4fc"/>
+    </pattern>
+    <!-- navy suit cloth with fine lighter pinstripes -->
+    <pattern id="pin" width="46" height="46" patternUnits="userSpaceOnUse">
+      <rect width="46" height="46" fill="#2f4c8a"/>
+      <rect x="22" width="3" height="46" fill="#4a69aa"/>
+    </pattern>
+    <pattern id="pinDark" width="46" height="46" patternUnits="userSpaceOnUse">
+      <rect width="46" height="46" fill="#253e74"/>
+      <rect x="22" width="3" height="46" fill="#3a5794"/>
+    </pattern>
+    <!-- red tie with gold diagonal stripes -->
+    <pattern id="tieStripe" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
+      <rect width="56" height="56" fill="#d8383c"/>
+      <rect y="18" width="56" height="16" fill="#f4c33f"/>
+    </pattern>
+    <g id="bobble">
+      <path d="M0 -14 V-4" stroke="#26232e" stroke-width="3"/>
+      <circle r="9" fill="#f4c33f" stroke="#26232e" stroke-width="3"/>
+    </g>
+  </defs>
+
+  <!-- backdrop and a soft spotlight glow behind his head -->
+  <rect width="1600" height="1200" fill="url(#wallA)"/>
+  <ellipse cx="830" cy="450" rx="560" ry="490" fill="url(#wallB)"/>
+  <ellipse cx="830" cy="430" rx="420" ry="390" fill="url(#wallC)"/>
+
+  <!-- gold curtains at both sides -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-10 -10 L215 -10 C205 200 175 460 128 640 C165 790 195 1000 205 1215 L-10 1215 Z" fill="#f0b23e"/>
+    <path d="M70 -10 L120 -10 C112 220 98 450 80 640 C100 800 118 1000 126 1215 L76 1215 C70 1000 58 800 46 640 C58 450 68 220 70 -10 Z" fill="#d9962a"/>
+    <path d="M160 -10 L190 -10 C182 220 162 450 120 640 C150 800 172 1000 182 1215 L160 1215 C152 1000 132 800 108 640 C140 450 156 220 160 -10 Z" fill="#f7cb6e"/>
+    <path d="M-10 -10 L215 -10 C205 200 175 460 128 640 C165 790 195 1000 205 1215 L-10 1215 Z" fill="none" stroke="#26232e" stroke-width="6"/>
+    <path d="M30 40 C30 250 26 450 20 630 M30 660 C40 850 44 1000 44 1200" fill="none" stroke="#b87818" stroke-width="5"/>
+
+    <path d="M1610 -10 L1385 -10 C1395 200 1425 460 1472 640 C1435 790 1405 1000 1395 1215 L1610 1215 Z" fill="#f0b23e"/>
+    <path d="M1530 -10 L1480 -10 C1488 220 1502 450 1520 640 C1500 800 1482 1000 1474 1215 L1524 1215 C1530 1000 1542 800 1554 640 C1542 450 1532 220 1530 -10 Z" fill="#d9962a"/>
+    <path d="M1440 -10 L1410 -10 C1418 220 1438 450 1480 640 C1450 800 1428 1000 1418 1215 L1440 1215 C1448 1000 1468 800 1492 640 C1460 450 1444 220 1440 -10 Z" fill="#f7cb6e"/>
+    <path d="M1610 -10 L1385 -10 C1395 200 1425 460 1472 640 C1435 790 1405 1000 1395 1215 L1610 1215 Z" fill="none" stroke="#26232e" stroke-width="6"/>
+    <path d="M1570 40 C1570 250 1574 450 1580 630 M1570 660 C1560 850 1556 1000 1556 1200" fill="none" stroke="#b87818" stroke-width="5"/>
+  </g>
+
+  <!-- red rope tie-backs with gold tassels -->
+  <g stroke="#26232e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-10 618 C40 626 100 630 142 634 L140 658 C100 654 40 650 -10 644 Z" fill="#c8394a"/>
+    <path d="M118 672 L142 672 L160 772 L100 772 Z" fill="#f4c33f"/>
+    <path d="M112 690 L148 690" fill="none" stroke-width="4"/>
+    <path d="M118 712 L114 764 M130 712 L130 766 M142 712 L146 764" fill="none" stroke="#c98d1c" stroke-width="4"/>
+    <circle cx="130" cy="660" r="15" fill="#f4c33f"/>
+
+    <path d="M1610 618 C1560 626 1500 630 1458 634 L1460 658 C1500 654 1560 650 1610 644 Z" fill="#c8394a"/>
+    <path d="M1482 672 L1458 672 L1440 772 L1500 772 Z" fill="#f4c33f"/>
+    <path d="M1488 690 L1452 690" fill="none" stroke-width="4"/>
+    <path d="M1482 712 L1486 764 M1470 712 L1470 766 M1458 712 L1454 764" fill="none" stroke="#c98d1c" stroke-width="4"/>
+    <circle cx="1470" cy="660" r="15" fill="#f4c33f"/>
+  </g>
+
+  <!-- red swagged valance across the top with gold bobble fringe -->
+  <g>
+    <use xlink:href="#bobble" transform="translate(50 67)"/>
+    <use xlink:href="#bobble" transform="translate(100 84)"/>
+    <use xlink:href="#bobble" transform="translate(150 94)"/>
+    <use xlink:href="#bobble" transform="translate(200 97)"/>
+    <use xlink:href="#bobble" transform="translate(250 94)"/>
+    <use xlink:href="#bobble" transform="translate(300 84)"/>
+    <use xlink:href="#bobble" transform="translate(350 67)"/>
+    <use xlink:href="#bobble" transform="translate(450 67)"/>
+    <use xlink:href="#bobble" transform="translate(500 84)"/>
+    <use xlink:href="#bobble" transform="translate(550 94)"/>
+    <use xlink:href="#bobble" transform="translate(600 97)"/>
+    <use xlink:href="#bobble" transform="translate(650 94)"/>
+    <use xlink:href="#bobble" transform="translate(700 84)"/>
+    <use xlink:href="#bobble" transform="translate(750 67)"/>
+    <use xlink:href="#bobble" transform="translate(850 67)"/>
+    <use xlink:href="#bobble" transform="translate(900 84)"/>
+    <use xlink:href="#bobble" transform="translate(950 94)"/>
+    <use xlink:href="#bobble" transform="translate(1000 97)"/>
+    <use xlink:href="#bobble" transform="translate(1050 94)"/>
+    <use xlink:href="#bobble" transform="translate(1100 84)"/>
+    <use xlink:href="#bobble" transform="translate(1150 67)"/>
+    <use xlink:href="#bobble" transform="translate(1250 67)"/>
+    <use xlink:href="#bobble" transform="translate(1300 84)"/>
+    <use xlink:href="#bobble" transform="translate(1350 94)"/>
+    <use xlink:href="#bobble" transform="translate(1400 97)"/>
+    <use xlink:href="#bobble" transform="translate(1450 94)"/>
+    <use xlink:href="#bobble" transform="translate(1500 84)"/>
+    <use xlink:href="#bobble" transform="translate(1550 67)"/>
+  </g>
+  <path d="M-10 -10 L1610 -10 L1610 34 Q1400 140 1200 34 Q1000 140 800 34 Q600 140 400 34 Q200 140 -10 34 Z" fill="#c8394a" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <g fill="none" stroke="#9e2636" stroke-width="5" stroke-linecap="round">
+    <path d="M40 34 Q200 104 360 34 M100 26 Q200 66 300 26"/>
+    <path d="M440 34 Q600 104 760 34 M500 26 Q600 66 700 26"/>
+    <path d="M840 34 Q1000 104 1160 34 M900 26 Q1000 66 1100 26"/>
+    <path d="M1240 34 Q1400 104 1560 34 M1300 26 Q1400 66 1500 26"/>
+  </g>
+  <g stroke="#26232e" stroke-width="5">
+    <circle cx="400" cy="34" r="22" fill="#f4c33f"/>
+    <circle cx="800" cy="34" r="22" fill="#f4c33f"/>
+    <circle cx="1200" cy="34" r="22" fill="#f4c33f"/>
+    <circle cx="400" cy="34" r="8" fill="#c8394a" stroke-width="3"/>
+    <circle cx="800" cy="34" r="8" fill="#c8394a" stroke-width="3"/>
+    <circle cx="1200" cy="34" r="8" fill="#c8394a" stroke-width="3"/>
+  </g>
+
+  <!-- left: a vase of flowers on a little column -->
+  <g stroke="#26232e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="286" y="690" width="108" height="540" fill="#f3ede1"/>
+    <path d="M312 712 V1200 M340 712 V1200 M368 712 V1200" fill="none" stroke="#d3c8b2" stroke-width="5"/>
+    <rect x="274" y="676" width="132" height="22" rx="4" fill="#e6dcc8" stroke-width="5"/>
+    <rect x="258" y="648" width="164" height="32" rx="6" fill="#f8f3ea"/>
+
+    <!-- stems and leaves -->
+    <path d="M330 520 C322 490 306 470 290 446 M340 520 C340 480 340 450 342 410 M352 520 C362 492 378 472 396 450" fill="none" stroke="#2f7d22" stroke-width="7"/>
+    <path d="M336 500 C316 496 300 482 292 466 C312 466 328 478 336 500 Z" fill="#3f9b3a" stroke-width="4"/>
+    <path d="M346 494 C366 488 382 474 388 458 C368 460 352 472 346 494 Z" fill="#3f9b3a" stroke-width="4"/>
+
+    <!-- yellow daisy -->
+    <g transform="translate(288 438)" stroke-width="4">
+      <circle cx="0" cy="-20" r="13" fill="#ffd84a"/>
+      <circle cx="19" cy="-6" r="13" fill="#ffd84a"/>
+      <circle cx="12" cy="16" r="13" fill="#ffd84a"/>
+      <circle cx="-12" cy="16" r="13" fill="#ffd84a"/>
+      <circle cx="-19" cy="-6" r="13" fill="#ffd84a"/>
+      <circle r="10" fill="#f08a1a"/>
+    </g>
+    <!-- red tulip -->
+    <path d="M318 412 C314 378 324 360 330 352 L342 372 L354 352 C362 362 370 380 366 412 C358 428 326 428 318 412 Z" fill="#e5343a" stroke-width="5"/>
+    <path d="M342 372 L342 420" fill="none" stroke="#b8242a" stroke-width="4"/>
+    <!-- pink daisy -->
+    <g transform="translate(400 444)" stroke-width="4">
+      <circle cx="0" cy="-20" r="13" fill="#ff8fbd"/>
+      <circle cx="19" cy="-6" r="13" fill="#ff8fbd"/>
+      <circle cx="12" cy="16" r="13" fill="#ff8fbd"/>
+      <circle cx="-12" cy="16" r="13" fill="#ff8fbd"/>
+      <circle cx="-19" cy="-6" r="13" fill="#ff8fbd"/>
+      <circle r="10" fill="#ffd84a"/>
+    </g>
+
+    <!-- vase -->
+    <path d="M300 650 C276 612 282 570 314 548 L318 524 C310 518 310 508 318 504 L362 504 C370 508 370 518 362 524 L366 548 C398 570 404 612 380 650 Z" fill="#5468c8"/>
+    <path d="M292 586 C320 598 360 598 388 586 L392 608 C362 620 318 620 288 608 Z" fill="#ffffff" stroke-width="4"/>
+    <g fill="#e5343a" stroke="none">
+      <circle cx="312" cy="600" r="5"/><circle cx="340" cy="604" r="5"/><circle cx="368" cy="600" r="5"/>
+    </g>
+  </g>
+
+  <!-- right: a coat stand with his hat and a striped scarf -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M1291 340 C1262 334 1238 346 1232 370 M1291 340 C1320 334 1344 346 1350 370" fill="none" stroke="#26232e" stroke-width="18"/>
+    <path d="M1291 340 C1262 334 1238 346 1232 370 M1291 340 C1320 334 1344 346 1350 370" fill="none" stroke="#a86b3c" stroke-width="8"/>
+    <rect x="1280" y="300" width="22" height="640" fill="#a86b3c" stroke="#26232e" stroke-width="6"/>
+    <path d="M1286 320 V930" fill="none" stroke="#c98a55" stroke-width="5"/>
+    <circle cx="1291" cy="292" r="17" fill="#a86b3c" stroke="#26232e" stroke-width="6"/>
+    <circle cx="1286" cy="286" r="5" fill="#c98a55"/>
+
+    <!-- scarf -->
+    <g stroke="#26232e">
+      <path d="M1336 362 C1346 352 1362 352 1368 364 L1392 610 L1346 616 Z" fill="#3fa356" stroke-width="5"/>
+      <path d="M1340 412 L1374 406 L1378 434 L1342 440 Z M1344 482 L1380 476 L1384 504 L1346 510 Z M1346 552 L1386 546 L1388 572 L1348 578 Z" fill="#ffffff" stroke-width="4"/>
+      <path d="M1352 616 L1350 634 M1364 614 L1364 634 M1376 613 L1378 632 M1388 611 L1392 630" fill="none" stroke="#3fa356" stroke-width="6"/>
+      <path d="M1352 616 L1350 634 M1364 614 L1364 634 M1376 613 L1378 632 M1388 611 L1392 630" fill="none" stroke-width="2"/>
+    </g>
+
+    <!-- hat -->
+    <g stroke="#26232e" stroke-width="6">
+      <path d="M1168 410 C1164 366 1180 338 1226 334 C1272 338 1288 366 1284 410 Z" fill="#9a6440"/>
+      <path d="M1200 350 C1214 362 1238 362 1252 350" fill="none" stroke="#6e4428" stroke-width="5"/>
+      <path d="M1168 388 C1200 396 1252 396 1284 388 L1285 410 C1252 418 1200 418 1167 410 Z" fill="#d8383c" stroke-width="5"/>
+      <path d="M1128 414 C1150 396 1302 396 1324 414 C1312 434 1140 434 1128 414 Z" fill="#b57a4e"/>
+    </g>
+  </g>
+
+  <!-- his navy pinstripe suit -->
+  <g stroke="#26232e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M660 790 C690 765 990 765 1020 790 C1120 840 1240 855 1340 880 C1470 912 1555 975 1580 1070 C1592 1120 1598 1170 1600 1215 L80 1215 C82 1170 88 1120 100 1070 C125 975 210 912 340 880 C440 855 560 840 660 790 Z" fill="url(#pin)"/>
+    <path d="M118 1215 C118 1130 132 1040 180 980 C220 940 270 912 330 881 C284 930 252 1000 236 1080 C228 1130 226 1170 226 1215 Z" fill="url(#pinDark)" stroke="none"/>
+    <path d="M1562 1215 C1562 1130 1548 1040 1500 980 C1460 940 1410 912 1350 881 C1396 930 1428 1000 1444 1080 C1452 1130 1454 1170 1454 1215 Z" fill="url(#pinDark)" stroke="none"/>
+    <path d="M660 790 C690 765 990 765 1020 790 C1120 840 1240 855 1340 880 C1470 912 1555 975 1580 1070 C1592 1120 1598 1170 1600 1215 L80 1215 C82 1170 88 1120 100 1070 C125 975 210 912 340 880 C440 855 560 840 660 790 Z" fill="none"/>
+    <path d="M330 881 C284 930 252 1000 236 1080 C228 1130 226 1170 226 1212 M1350 881 C1396 930 1428 1000 1444 1080 C1452 1130 1454 1170 1454 1212" fill="none" stroke-width="4"/>
+  </g>
+
+  <!-- neck -->
+  <g stroke="#26232e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M698 630 L698 806 C760 832 920 832 982 806 L982 630 Z" fill="#f3c49c"/>
+    <path d="M700 736 C760 770 880 774 980 728 L980 800 C920 826 760 826 700 800 Z" fill="#e6ad84" stroke="none"/>
+    <path d="M930 640 L980 640 L980 800 C960 808 945 812 930 815 Z" fill="#e6ad84" stroke="none"/>
+    <path d="M698 630 L698 806 M982 630 L982 806" fill="none"/>
+  </g>
+
+  <!-- shirt, tie and collar -->
+  <g stroke="#26232e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M700 785 C760 812 920 812 980 785 L925 1215 L755 1215 Z" fill="#ffffff"/>
+    <path d="M760 900 L790 1215 L770 1215 L748 960 Z M920 900 L890 1215 L910 1215 L932 960 Z" fill="#dfe5ee" stroke="none"/>
+    <path d="M700 785 C760 812 920 812 980 785 L925 1215 L755 1215 Z" fill="none"/>
+    <path d="M824 882 L856 882 L902 1215 L778 1215 Z" fill="url(#tieStripe)"/>
+    <path d="M814 822 L866 822 L858 888 L822 888 Z" fill="#d8383c"/>
+    <path d="M820 852 L862 846" fill="none" stroke="#f4c33f" stroke-width="8"/>
+    <path d="M814 822 L866 822 L858 888 L822 888 Z" fill="none"/>
+    <path d="M694 742 C700 790 762 818 826 828 L804 898 C770 892 736 878 712 860 C698 830 688 790 686 758 Z" fill="#ffffff"/>
+    <path d="M986 742 C980 790 918 818 854 828 L876 898 C910 892 944 878 968 860 C982 830 992 790 994 758 Z" fill="#ffffff"/>
+    <rect x="784" y="1056" width="112" height="16" rx="6" fill="#f4c33f" stroke-width="4"/>
+  </g>
+
+  <!-- lapels, pocket square and a little flower -->
+  <g stroke="#26232e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M712 788 C735 900 760 1050 772 1215 L700 1215 C650 1100 590 1010 548 942 L620 915 L596 893 C615 860 640 820 660 792 Z" fill="#284379"/>
+    <path d="M968 788 C945 900 920 1050 908 1215 L980 1215 C1030 1100 1090 1010 1132 942 L1060 915 L1084 893 C1065 860 1040 820 1020 792 Z" fill="#284379"/>
+    <path d="M700 820 C718 920 738 1060 746 1200 M980 820 C962 920 942 1060 934 1200" fill="none" stroke="#3c5a98" stroke-width="5"/>
+
+    <path d="M1178 1046 L1194 1000 L1222 1036 L1250 992 L1276 1032 L1300 1006 L1306 1036 Z" fill="#ffffff" stroke-width="5"/>
+    <path d="M1222 1036 L1218 1018 M1276 1032 L1270 1016" fill="none" stroke="#c7cfdc" stroke-width="4"/>
+    <path d="M1160 1046 L1322 1030 L1324 1052 L1162 1068 Z" fill="#284379" stroke-width="5"/>
+
+    <path d="M650 1010 C640 1030 636 1046 640 1060" fill="none" stroke="#2f7d22" stroke-width="5"/>
+    <path d="M646 1030 C628 1030 618 1040 616 1052 C632 1052 642 1044 646 1030 Z" fill="#3f9b3a" stroke-width="3"/>
+    <g stroke-width="3">
+      <circle cx="642" cy="980" r="12" fill="#e5343a"/>
+      <circle cx="664" cy="988" r="12" fill="#e5343a"/>
+      <circle cx="660" cy="1010" r="12" fill="#e5343a"/>
+      <circle cx="638" cy="1004" r="12" fill="#e5343a"/>
+      <circle cx="652" cy="996" r="10" fill="#ff7a7a"/>
+    </g>
+  </g>
+
+  <!-- ears -->
+  <g stroke="#26232e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="582" cy="438" rx="26" ry="54" fill="#f8cda6"/>
+    <path d="M590 404 C572 410 568 452 584 472" fill="none" stroke-width="4"/>
+    <ellipse cx="1082" cy="432" rx="32" ry="62" fill="#f8cda6"/>
+    <path d="M1074 394 C1098 404 1100 452 1080 474" fill="none" stroke-width="4"/>
+  </g>
+
+  <!-- head -->
+  <path id="headShape" d="M830 115 C960 115 1070 200 1078 360 C1084 480 1070 580 1030 650 C985 720 900 748 810 745 C720 742 650 705 618 640 C588 575 580 470 584 360 C592 200 700 115 830 115 Z" fill="#f8cda6"/>
+  <!-- shade on the far side of his face, shine on his forehead -->
+  <path d="M1040 300 C1062 360 1072 460 1062 540 C1052 610 1020 670 970 710 C930 735 880 746 840 745 C900 730 950 700 985 650 C1020 600 1036 520 1034 440 C1034 390 1036 340 1040 300 Z" fill="#efbb92"/>
+  <ellipse cx="770" cy="215" rx="70" ry="26" transform="rotate(-14 770 215)" fill="#fde3ca"/>
+  <ellipse cx="868" cy="196" rx="20" ry="11" transform="rotate(8 868 196)" fill="#fde3ca"/>
+  <path d="M830 115 C960 115 1070 200 1078 360 C1084 480 1070 580 1030 650 C985 720 900 748 810 745 C720 742 650 705 618 640 C588 575 580 470 584 360 C592 200 700 115 830 115 Z" fill="none" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- short light hair, receding at the temples -->
+  <g stroke="#26232e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M630 210 C676 132 756 106 830 106 C908 106 986 132 1030 210 C1004 194 980 182 956 184 C930 172 900 166 876 176 C854 166 826 168 808 182 C786 170 758 168 736 178 C704 174 668 188 630 210 Z" fill="#e6c47e"/>
+    <path d="M612 258 C590 290 576 330 576 372 C578 388 584 398 592 404 C596 380 600 350 606 322 C610 300 614 280 612 258 Z" fill="#e6c47e"/>
+    <path d="M1050 250 C1074 284 1090 326 1090 370 C1088 388 1082 400 1072 408 C1066 384 1062 352 1056 322 C1052 298 1048 276 1050 250 Z" fill="#e6c47e"/>
+    <path d="M760 142 C772 150 780 158 784 168 M850 132 C862 140 870 148 874 160 M930 148 C940 156 946 164 950 172 M690 166 C700 170 708 176 712 184" fill="none" stroke="#c49a52" stroke-width="4"/>
+    <path d="M590 326 C590 346 590 362 592 378 M1074 318 C1077 340 1077 360 1076 378" fill="none" stroke="#c49a52" stroke-width="4"/>
+  </g>
+
+  <!-- face: kind eyes, calm brows, a gentle smile -->
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M662 384 C686 362 734 358 760 372" stroke="#a87b45" stroke-width="13"/>
+    <path d="M852 370 C876 356 922 358 946 380" stroke="#a87b45" stroke-width="13"/>
+    <path d="M690 470 C702 478 724 478 736 470 M872 468 C884 476 906 476 918 468" stroke="#d6966e" stroke-width="4"/>
+  </g>
+  <ellipse cx="712" cy="434" rx="18" ry="25" fill="#26232e"/>
+  <ellipse cx="896" cy="432" rx="18" ry="25" fill="#26232e"/>
+  <circle cx="718" cy="425" r="6.5" fill="#ffffff"/>
+  <circle cx="902" cy="423" r="6.5" fill="#ffffff"/>
+  <ellipse cx="672" cy="552" rx="36" ry="21" fill="#f6a08e"/>
+  <ellipse cx="944" cy="548" rx="36" ry="21" fill="#f6a08e"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M808 488 C800 512 786 530 792 546 C798 562 832 564 850 550" stroke="#26232e" stroke-width="6"/>
+    <path d="M750 616 C782 644 844 646 878 612" stroke="#26232e" stroke-width="6"/>
+    <path d="M742 608 C746 614 750 617 756 620 M886 604 C884 610 880 614 874 617" stroke="#26232e" stroke-width="4"/>
+    <path d="M790 668 C804 674 826 674 840 668" stroke="#d6966e" stroke-width="4"/>
+    <path d="M772 704 C792 714 830 714 852 704" stroke="#d6966e" stroke-width="4"/>
+  </g>
+</svg>

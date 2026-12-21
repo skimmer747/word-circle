@@ -1,0 +1,746 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1200" viewBox="0 0 1600 1200">
+  <defs>
+    <!-- a little cloud -->
+    <path id="cloud" d="M10 60 C-6 58 -4 34 16 32 C20 10 50 4 64 20 C76 0 112 2 120 26 C142 22 158 40 150 58 C160 66 152 80 138 80 L18 80 C4 80 0 68 10 60 Z"/>
+
+    <!-- PERSON PARTS, drawn around the centre of a head 160 wide and 172 tall.
+         color = skin, fill = shirt/hair; stroke width comes from the group that uses them -->
+    <g id="bod">
+      <path d="M-24 60 V126 H24 V60 Z" fill="currentColor"/>
+      <path d="M-178 640 L-162 214 C-152 152 -90 118 -28 110 C-18 128 18 128 28 110 C90 118 152 152 162 214 L178 640 Z"/>
+    </g>
+    <g id="head" fill="currentColor">
+      <ellipse cx="-79" cy="10" rx="15" ry="21"/>
+      <ellipse cx="79" cy="10" rx="15" ry="21"/>
+      <path d="M-82 2 C-90 8 -88 20 -80 22 M82 2 C90 8 88 20 80 22" fill="none"/>
+      <ellipse rx="80" ry="86"/>
+    </g>
+    <g id="eyes">
+      <ellipse cx="-28" cy="6" rx="9.5" ry="13" fill="#26232e" stroke="none"/>
+      <ellipse cx="28" cy="6" rx="9.5" ry="13" fill="#26232e" stroke="none"/>
+      <circle cx="-25" cy="1" r="3.8" fill="#ffffff" stroke="none"/>
+      <circle cx="31" cy="1" r="3.8" fill="#ffffff" stroke="none"/>
+      <ellipse cx="-47" cy="40" rx="15" ry="9" fill="#f6a08e" stroke="none"/>
+      <ellipse cx="47" cy="40" rx="15" ry="9" fill="#f6a08e" stroke="none"/>
+      <path d="M-4 22 C-8 33 3 37 9 31" fill="none"/>
+    </g>
+    <g id="grin">
+      <use xlink:href="#eyes"/>
+      <path d="M-34 46 C-18 52 18 52 34 46 C30 80 -30 80 -34 46 Z" fill="#7d2432"/>
+      <path d="M-29 49 C-15 54 15 54 29 49 L26 58 C12 61 -12 61 -26 58 Z" fill="#ffffff" stroke="none"/>
+      <path d="M-14 68 C-6 63 6 63 14 68 C8 73 -8 73 -14 68 Z" fill="#f07474" stroke="none"/>
+      <path d="M-34 46 C-18 52 18 52 34 46 C30 80 -30 80 -34 46 Z" fill="none"/>
+    </g>
+    <g id="smile">
+      <use xlink:href="#eyes"/>
+      <path d="M-30 48 C-14 64 14 64 30 48" fill="none"/>
+    </g>
+    <g id="specs" fill="none">
+      <circle cx="-30" cy="6" r="24"/>
+      <circle cx="30" cy="6" r="24"/>
+      <path d="M-7 2 C-3 -3 3 -3 7 2 M-54 2 L-80 -4 M54 2 L80 -4"/>
+    </g>
+    <path id="brows" d="M-42 -20 C-34 -27 -22 -27 -15 -22 M15 -22 C22 -27 34 -27 42 -20" fill="none"/>
+    <path id="hair-short" d="M-84 6 C-94 -78 -44 -106 2 -106 C50 -106 96 -78 84 6 C80 -18 72 -36 62 -48 C34 -40 -6 -44 -38 -60 C-58 -50 -76 -28 -84 6 Z"/>
+    <path id="hair-long" d="M-98 30 C-114 -66 -62 -110 0 -110 C62 -110 114 -66 98 30 C104 92 110 142 94 178 L-94 178 C-110 142 -104 92 -98 30 Z"/>
+    <path id="fringe" d="M-84 0 C-90 -80 -44 -104 2 -104 C48 -104 92 -78 84 0 C76 -38 54 -60 28 -66 C4 -48 -42 -40 -84 0 Z"/>
+    <g id="beanie">
+      <path d="M-88 -14 C-92 -94 -46 -126 0 -126 C46 -126 92 -94 88 -14 C30 -28 -30 -28 -88 -14 Z"/>
+      <path d="M40 -116 C72 -98 90 -60 88 -22 L62 -24 C66 -60 58 -94 40 -116 Z" fill="currentColor" stroke="none"/>
+      <path d="M-92 -44 C-30 -58 30 -58 92 -44 L92 -6 C30 -20 -30 -20 -92 -6 Z"/>
+      <path d="M-62 -44 V-16 M-31 -48 V-20 M0 -49 V-21 M31 -48 V-20 M62 -44 V-16" fill="none" stroke="currentColor"/>
+    </g>
+    <g id="cap">
+      <circle cy="-120" r="10" fill="currentColor"/>
+      <path d="M-88 -18 C-92 -94 -46 -122 0 -122 C46 -122 92 -94 88 -18 C30 -32 -30 -32 -88 -18 Z"/>
+      <path d="M-94 -24 C-40 -46 40 -46 94 -24 C100 -10 60 2 0 0 C-60 2 -100 -10 -94 -24 Z" fill="currentColor"/>
+    </g>
+    <!-- open waving hand (fingers up), outline pass then fill pass so fingers merge into the palm -->
+    <g id="handshape">
+      <path d="M-27 -16 L-27 -50 C-27 -60 -15 -60 -15 -50 L-15 -16 Z"/>
+      <path d="M-14 -18 L-14 -64 C-14 -74 -2 -74 -2 -64 L-2 -18 Z"/>
+      <path d="M-1 -18 L-1 -68 C-1 -78 11 -78 11 -68 L11 -18 Z"/>
+      <path d="M12 -18 L12 -58 C12 -68 24 -68 24 -58 L24 -16 Z"/>
+      <path d="M18 6 C34 -2 40 -18 44 -26 C49 -35 60 -30 56 -20 C50 -2 40 14 22 20 Z"/>
+      <path d="M-29 -22 C-30 -27 26 -27 26 -22 C30 0 26 24 0 28 C-26 26 -30 4 -29 -22 Z"/>
+    </g>
+    <g id="hand" fill="currentColor">
+      <use xlink:href="#handshape"/>
+      <use xlink:href="#handshape" stroke="none"/>
+    </g>
+    <!-- two fingers up -->
+    <g id="peaceshape">
+      <path d="M-14 -20 L-28 -74 C-31 -84 -18 -88 -15 -78 L0 -24 Z"/>
+      <path d="M1 -24 L14 -78 C17 -88 30 -84 27 -74 L14 -20 Z"/>
+      <path d="M-26 -22 C-26 -30 26 -30 26 -22 C30 0 26 24 0 28 C-26 26 -30 4 -26 -22 Z"/>
+    </g>
+    <g id="peace" fill="currentColor">
+      <use xlink:href="#peaceshape"/>
+      <use xlink:href="#peaceshape" stroke="none"/>
+      <path d="M2 -8 C10 -16 22 -12 22 -2 M-24 4 C-10 -4 4 -2 8 4" fill="none"/>
+    </g>
+
+    <!-- orange spots on the seat covers -->
+    <g id="dots" fill="#f2922e" stroke="none">
+      <circle cx="-62" cy="-72" r="17"/>
+      <circle cx="-62" cy="-72" r="7" fill="#3a3744"/>
+      <circle cx="-26" cy="-48" r="11"/>
+      <circle cx="-2" cy="-18" r="15"/>
+      <circle cx="-40" cy="-6" r="9"/>
+      <circle cx="30" cy="6" r="12"/>
+      <circle cx="4" cy="30" r="10"/>
+      <circle cx="44" cy="44" r="15"/>
+      <circle cx="20" cy="70" r="9"/>
+      <circle cx="-24" cy="48" r="12"/>
+      <circle cx="62" cy="82" r="10"/>
+      <circle cx="-54" cy="28" r="8"/>
+      <circle cx="40" cy="-38" r="8"/>
+      <circle cx="-10" cy="92" r="8"/>
+    </g>
+
+    <clipPath id="torsoclip"><path d="M-178 640 L-162 214 C-152 152 -90 118 -28 110 C-18 128 18 128 28 110 C90 118 152 152 162 214 L178 640 Z"/></clipPath>
+    <clipPath id="leftwin"><path d="M-10 140 L762 262 L762 480 L-10 480 Z"/></clipPath>
+    <clipPath id="rightwin"><path d="M1195 242 L1612 30 L1612 900 L1195 620 Z"/></clipPath>
+    <clipPath id="backwin"><rect x="790" y="250" width="370" height="72"/></clipPath>
+  </defs>
+
+  <!-- ===== CEILING ===== -->
+  <rect width="1600" height="1200" fill="#eee8dc"/>
+  <path d="M650 0 L840 240 M1020 0 L904 240" fill="none" stroke="#cfc6b6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M800 0 L960 0 L895 236 L865 236 Z" fill="#fff6cc" stroke="#26232e" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M819 70 L941 70 M836 130 L924 130 M850 180 L910 180 M859 214 L901 214" fill="none" stroke="#26232e" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#fff2a8" stroke="#26232e" stroke-width="4">
+    <circle cx="700" cy="60" r="12"/>
+    <circle cx="768" cy="146" r="9"/>
+    <circle cx="975" cy="60" r="12"/>
+    <circle cx="930" cy="146" r="9"/>
+  </g>
+
+  <!-- back wall with the back window -->
+  <rect x="740" y="236" width="472" height="190" fill="#ddd5c7" stroke="#26232e" stroke-width="5"/>
+  <g clip-path="url(#backwin)">
+    <rect x="790" y="250" width="370" height="72" fill="#cfe9f8"/>
+    <path d="M790 300 C840 290 900 296 960 288 C1030 280 1100 292 1160 286 L1160 330 L790 330 Z" fill="#cdb791" stroke="#26232e" stroke-width="3"/>
+  </g>
+  <rect x="790" y="250" width="370" height="72" fill="none" stroke="#26232e" stroke-width="4"/>
+
+  <!-- ===== LEFT WINDOW: sky, hills, a little red farmhouse and sheep ===== -->
+  <g clip-path="url(#leftwin)">
+    <rect x="-10" y="130" width="780" height="360" fill="#bfe3f7"/>
+    <use xlink:href="#cloud" transform="translate(22 168) scale(0.62)" fill="#ffffff" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+    <use xlink:href="#cloud" transform="translate(540 242) scale(0.4)" fill="#ffffff" stroke="#26232e" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M232 214 q10 -12 20 0 q10 -12 20 0 M600 280 q8 -10 16 0 q8 -10 16 0" fill="none" stroke="#26232e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-10 302 L50 262 L110 292 L190 248 L270 294 L340 266 L420 300 L500 272 L580 300 L660 276 L770 304 L770 340 L-10 340 Z" fill="#a9bdd3" stroke="#26232e" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M190 248 L214 262 L196 266 L182 258 Z M50 262 L68 273 L52 276 L40 270 Z" fill="#ffffff" stroke="#26232e" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-10 320 C80 304 160 322 260 310 C360 298 460 318 560 308 C640 300 700 312 770 306 L770 490 L-10 490 Z" fill="#d8c49c" stroke="#26232e" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M-10 368 C100 352 200 372 320 358 C420 348 520 368 620 356 C690 350 730 356 770 352 L770 490 L-10 490 Z" fill="#c4a477" stroke="#26232e" stroke-width="4" stroke-linejoin="round"/>
+    <!-- farmhouse -->
+    <g stroke="#26232e" stroke-width="3" stroke-linejoin="round">
+      <rect x="64" y="300" width="42" height="26" fill="#e0453a"/>
+      <path d="M58 302 L85 282 L112 302 Z" fill="#7a4a32"/>
+      <rect x="80" y="310" width="10" height="16" fill="#ffffff"/>
+      <rect x="94" y="306" width="8" height="8" fill="#fff2a8"/>
+    </g>
+    <!-- shrubs -->
+    <g fill="#8f9d5a" stroke="#26232e" stroke-width="3">
+      <path d="M150 342 c-2 -14 18 -16 20 -4 c8 -4 14 6 8 10 Z"/>
+      <path d="M20 392 c-2 -14 18 -16 20 -4 c8 -4 14 6 8 10 Z"/>
+      <path d="M118 446 c-3 -18 22 -20 25 -5 c10 -5 18 8 10 13 Z"/>
+      <path d="M300 400 c-3 -18 22 -20 25 -5 c10 -5 18 8 10 13 Z"/>
+      <path d="M560 336 c-2 -14 18 -16 20 -4 c8 -4 14 6 8 10 Z"/>
+      <path d="M620 372 c-2 -14 18 -16 20 -4 c8 -4 14 6 8 10 Z"/>
+    </g>
+    <!-- sheep -->
+    <g stroke="#26232e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M44 428 V438 M58 428 V438 M90 414 V424 M104 414 V424 M140 386 V394 M152 386 V394" fill="none"/>
+      <ellipse cx="51" cy="422" rx="17" ry="11" fill="#ffffff"/>
+      <ellipse cx="34" cy="417" rx="6" ry="7" fill="#3a3744"/>
+      <ellipse cx="97" cy="408" rx="17" ry="11" fill="#ffffff"/>
+      <ellipse cx="114" cy="403" rx="6" ry="7" fill="#3a3744"/>
+      <ellipse cx="146" cy="381" rx="13" ry="8" fill="#ffffff"/>
+      <ellipse cx="133" cy="377" rx="5" ry="6" fill="#3a3744"/>
+    </g>
+  </g>
+
+  <!-- ===== RIGHT WINDOW ===== -->
+  <g clip-path="url(#rightwin)">
+    <rect x="1190" y="20" width="430" height="900" fill="#bfe3f7"/>
+    <use xlink:href="#cloud" transform="translate(1418 150) scale(0.45)" fill="#ffffff" stroke="#26232e" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M1436 232 q9 -11 18 0 q9 -11 18 0" fill="none" stroke="#26232e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M1190 300 L1260 268 L1320 296 L1400 252 L1470 290 L1550 260 L1620 284 L1620 340 L1190 340 Z" fill="#a9bdd3" stroke="#26232e" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M1400 252 L1422 265 L1404 268 L1390 260 Z" fill="#ffffff" stroke="#26232e" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M1190 314 C1300 302 1400 320 1500 306 C1560 300 1590 306 1620 304 L1620 920 L1190 920 Z" fill="#d8c49c" stroke="#26232e" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M1190 350 L1620 420 L1620 510 L1190 358 Z" fill="#a7a5ad" stroke="#26232e" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M1200 354 L1620 466" fill="none" stroke="#ffffff" stroke-width="5" stroke-dasharray="20 18"/>
+  </g>
+
+  <!-- ===== CURTAINS (behind the racks) ===== -->
+  <g stroke="#26232e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- left, by the woman with the braid -->
+    <path d="M387 200 L483 200 C483 260 462 305 455 335 C462 355 470 375 471 392 L399 392 C400 375 408 355 415 335 C408 305 387 260 387 200 Z" fill="#f07a1e"/>
+    <path d="M462 205 L483 200 C483 260 462 305 455 335 L446 335 C455 300 466 260 462 205 Z" fill="#d9620f" stroke="none"/>
+    <path d="M412 205 C415 260 425 300 428 330 M450 205 C452 260 446 300 443 330 M425 342 C420 360 414 378 412 388 M446 342 C450 360 455 378 458 388" fill="none" stroke-width="4"/>
+    <rect x="408" y="327" width="54" height="15" rx="6" fill="#c9c2b6" stroke-width="4"/>
+    <!-- far left -->
+    <path d="M768 258 L812 258 C812 278 805 292 800 300 C804 306 806 312 806 318 L775 318 C775 312 777 306 781 300 C776 292 768 278 768 258 Z" fill="#f07a1e" stroke-width="4"/>
+    <!-- right side, far to near -->
+    <path d="M1195 240 L1229 226 C1229 258 1222 280 1220 292 C1222 302 1225 312 1225 318 L1199 318 C1199 312 1202 302 1204 292 C1202 280 1195 262 1195 240 Z" fill="#f07a1e" stroke-width="4"/>
+    <path d="M1240 220 L1296 191 C1296 250 1284 284 1280 300 C1284 318 1288 334 1288 345 L1248 345 C1248 334 1252 318 1256 300 C1252 284 1240 260 1240 220 Z" fill="#f07a1e"/>
+    <path d="M1272 205 C1274 250 1270 280 1268 298" fill="none" stroke-width="4"/>
+    <rect x="1250" y="294" width="36" height="12" rx="5" fill="#c9c2b6" stroke-width="4"/>
+    <path d="M1324 176 L1428 124 C1428 230 1404 340 1398 395 C1404 420 1414 450 1416 470 L1336 470 C1338 450 1348 420 1354 395 C1348 340 1324 260 1324 176 Z" fill="#f07a1e"/>
+    <path d="M1404 140 L1428 124 C1428 230 1404 340 1398 395 L1388 395 C1396 330 1410 240 1404 140 Z" fill="#d9620f" stroke="none"/>
+    <path d="M1352 170 C1358 260 1366 330 1368 390 M1390 150 C1394 240 1390 320 1384 390 M1366 404 C1360 425 1354 448 1352 466 M1386 404 C1392 425 1398 448 1400 466" fill="none" stroke-width="4"/>
+    <rect x="1350" y="387" width="52" height="15" rx="6" fill="#c9c2b6" stroke-width="4"/>
+  </g>
+
+  <!-- ===== LEFT LUGGAGE RACK with bags on it ===== -->
+  <g stroke="#26232e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- purple bag -->
+    <path d="M-12 70 L-12 12 C10 -4 72 -6 96 8 C110 20 114 42 114 80 Z" fill="#8e5cc4"/>
+    <path d="M10 18 C40 10 70 10 92 20" fill="none" stroke-width="4"/>
+    <!-- red and yellow duffel bag -->
+    <path d="M150 130 C148 74 175 40 215 38 L288 36 C322 38 340 72 338 136 Z" fill="#e5473d"/>
+    <path d="M236 37 L262 36 L264 136 L238 136 Z" fill="#f5c542"/>
+    <path d="M214 40 C220 8 282 8 288 38" fill="none"/>
+    <!-- green backpack -->
+    <path d="M392 186 L394 102 C396 78 420 64 448 64 C476 64 500 78 502 102 L506 192 Z" fill="#4c9a4a"/>
+    <path d="M432 66 C432 46 464 46 464 66" fill="none"/>
+    <path d="M396 108 C430 122 468 122 500 108" fill="none" stroke-width="4"/>
+    <path d="M414 132 L482 132 L484 170 L412 170 Z" fill="#3d8040" stroke-width="4"/>
+    <!-- blue case -->
+    <path d="M530 232 L532 150 C532 142 538 138 546 138 L620 138 C628 138 632 142 632 150 L634 236 Z" fill="#3f7fd6"/>
+    <path d="M566 138 C566 122 596 122 596 138" fill="none" stroke-width="5"/>
+    <path d="M558 146 V230 M606 146 V232" fill="none" stroke="#2f62a8" stroke-width="4"/>
+    <!-- orange bag near the back -->
+    <path d="M682 252 C680 222 692 206 712 206 C732 206 744 222 744 256 Z" fill="#f29b2e" stroke-width="5"/>
+    <!-- the rack itself -->
+    <path d="M-10 22 L762 254 L762 272 L-10 142 Z" fill="#ddd4c4"/>
+    <path d="M-10 118 L762 266 L762 272 L-10 142 Z" fill="#c9bfac" stroke="none"/>
+    <path d="M-10 118 L762 266" fill="none" stroke-width="4"/>
+    <path d="M-10 22 L762 254 L762 272 L-10 142 Z" fill="none"/>
+    <g fill="#fff2a8" stroke-width="4">
+      <circle cx="120" cy="96" r="13"/>
+      <circle cx="330" cy="156" r="11"/>
+      <circle cx="520" cy="202" r="9"/>
+      <circle cx="668" cy="236" r="7"/>
+    </g>
+  </g>
+
+  <!-- ===== RIGHT LUGGAGE RACK seen from below, with air vents and lights ===== -->
+  <g stroke="#26232e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M1085 -6 L1615 -6 L1615 32 L1205 242 L1165 242 Z" fill="#e3dacb"/>
+    <path d="M1300 -6 L1615 -6 L1615 32 L1205 242 L1192 236 Z" fill="#d9a466" stroke="none"/>
+    <path d="M1300 -6 L1192 236" fill="none" stroke-width="4"/>
+    <path d="M1085 -6 L1112 -6 L1185 242 L1165 242 Z" fill="#cfc5b3" stroke-width="5"/>
+    <path d="M1085 -6 L1615 -6 L1615 32 L1205 242 L1165 242 Z" fill="none"/>
+    <!-- service panels -->
+    <path d="M1170 40 L1290 34 L1272 92 L1158 98 Z" fill="#e9e2d6" stroke-width="4"/>
+    <ellipse cx="1196" cy="66" rx="16" ry="11" fill="#8a8594" stroke-width="4"/>
+    <ellipse cx="1196" cy="66" rx="6" ry="4" fill="#26232e" stroke="none"/>
+    <ellipse cx="1240" cy="64" rx="16" ry="11" fill="#8a8594" stroke-width="4"/>
+    <ellipse cx="1240" cy="64" rx="6" ry="4" fill="#26232e" stroke="none"/>
+    <path d="M1162 132 L1236 128 L1226 168 L1156 172 Z" fill="#e9e2d6" stroke-width="4"/>
+    <ellipse cx="1180" cy="150" rx="11" ry="8" fill="#8a8594" stroke-width="3"/>
+    <ellipse cx="1210" cy="149" rx="11" ry="8" fill="#fff2a8" stroke-width="3"/>
+    <path d="M1172 196 L1200 194 L1196 218 L1170 220 Z" fill="#e9e2d6" stroke-width="3"/>
+    <!-- reading lights and air vents on the wood panel -->
+    <path d="M1350 20 L1534 12 L1514 66 L1334 74 Z" fill="#e9e2d6" stroke-width="4"/>
+    <ellipse cx="1376" cy="46" rx="16" ry="11" fill="#8a8594" stroke-width="4"/>
+    <ellipse cx="1376" cy="46" rx="6" ry="4" fill="#26232e" stroke="none"/>
+    <ellipse cx="1420" cy="44" rx="16" ry="11" fill="#8a8594" stroke-width="4"/>
+    <ellipse cx="1420" cy="44" rx="6" ry="4" fill="#26232e" stroke="none"/>
+    <ellipse cx="1474" cy="40" rx="18" ry="12" fill="#fff2a8" stroke-width="4"/>
+    <path d="M1300 104 L1420 98 L1404 136 L1290 142 Z" fill="#e9e2d6" stroke-width="4"/>
+    <ellipse cx="1318" cy="121" rx="11" ry="8" fill="#8a8594" stroke-width="3"/>
+    <ellipse cx="1350" cy="120" rx="11" ry="8" fill="#8a8594" stroke-width="3"/>
+    <ellipse cx="1384" cy="118" rx="12" ry="8" fill="#fff2a8" stroke-width="3"/>
+    <path d="M1238 180 L1296 177 L1288 197 L1232 200 Z" fill="#e9e2d6" stroke-width="3"/>
+    <ellipse cx="1262" cy="189" rx="8" ry="5" fill="#fff2a8" stroke-width="3"/>
+  </g>
+
+  <!-- ===== BACK ROW: little faces at the very back ===== -->
+  <g stroke="#26232e" stroke-width="12.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(818 298) scale(0.24)">
+      <use xlink:href="#bod" color="#f8cda6" fill="#7b62b8"/>
+      <use xlink:href="#hair-long" fill="#5a3a28"/>
+      <use xlink:href="#head" color="#f8cda6"/>
+      <use xlink:href="#fringe" fill="#5a3a28"/>
+      <use xlink:href="#smile"/>
+    </g>
+    <g transform="translate(905 300) scale(0.24)">
+      <use xlink:href="#bod" color="#f3bf95" fill="#2f6db5"/>
+      <use xlink:href="#head" color="#f3bf95"/>
+      <use xlink:href="#cap" fill="#e5473d" color="#b53a2c"/>
+      <use xlink:href="#smile"/>
+    </g>
+    <g transform="translate(1012 298) scale(0.24)">
+      <use xlink:href="#bod" color="#e3a678" fill="#e0a030"/>
+      <use xlink:href="#head" color="#e3a678"/>
+      <use xlink:href="#hair-short" fill="#4a3226"/>
+      <use xlink:href="#smile"/>
+    </g>
+    <g transform="translate(1058 302) scale(0.24)">
+      <use xlink:href="#bod" color="#fad6b5" fill="#e07b39"/>
+      <use xlink:href="#hair-long" fill="#f2c75c"/>
+      <use xlink:href="#head" color="#fad6b5"/>
+      <use xlink:href="#fringe" fill="#f2c75c"/>
+      <use xlink:href="#smile"/>
+    </g>
+    <g transform="translate(1104 298) scale(0.24)">
+      <use xlink:href="#bod" color="#f8cda6" fill="#6a6a78"/>
+      <use xlink:href="#head" color="#f8cda6"/>
+      <path d="M-84 10 C-92 -30 -80 -56 -58 -66 C-62 -40 -64 -10 -62 16 Z M84 10 C92 -30 80 -56 58 -66 C62 -40 64 -10 62 16 Z" fill="#dedad4"/>
+      <use xlink:href="#smile"/>
+    </g>
+    <g transform="translate(1150 304) scale(0.24)">
+      <use xlink:href="#bod" color="#e3a678" fill="#3a7d5c"/>
+      <use xlink:href="#head" color="#e3a678"/>
+      <use xlink:href="#beanie" fill="#5a5868" color="#474554"/>
+      <use xlink:href="#smile"/>
+    </g>
+    <g transform="translate(1196 299) scale(0.24)">
+      <use xlink:href="#bod" color="#f3bf95" fill="#b84a5e"/>
+      <use xlink:href="#head" color="#f3bf95"/>
+      <use xlink:href="#hair-short" fill="#8a5629"/>
+      <use xlink:href="#smile"/>
+    </g>
+  </g>
+
+  <!-- back row seats -->
+  <g fill="#3a3744" stroke="#26232e" stroke-width="4" stroke-linejoin="round">
+    <path d="M798 430 L798 344 C798 336 804 330 812 330 L918 330 C926 330 932 336 932 344 L932 430 Z"/>
+    <path d="M990 430 L990 342 C990 334 996 328 1004 328 L1210 328 C1218 328 1224 334 1224 342 L1224 430 Z"/>
+    <path d="M1107 330 V430" fill="none"/>
+  </g>
+  <use xlink:href="#dots" transform="translate(865 380) scale(0.3)"/>
+  <use xlink:href="#dots" transform="translate(1048 378) scale(0.28)"/>
+  <use xlink:href="#dots" transform="translate(1166 378) scale(0.28)"/>
+
+  <!-- ===== ROW 5 ===== -->
+  <!-- man in a black knit hat and glasses -->
+  <g transform="translate(685 318) scale(0.42)" stroke="#26232e" stroke-width="10.7" stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#bod" color="#f3bf95" fill="#4a4857"/>
+    <use xlink:href="#head" color="#f3bf95"/>
+    <use xlink:href="#beanie" fill="#4a4857" color="#3a3845"/>
+    <use xlink:href="#smile"/>
+    <use xlink:href="#specs"/>
+  </g>
+  <!-- blond woman in a dark knit hat -->
+  <g transform="translate(770 330) scale(0.31)" stroke="#26232e" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#bod" color="#f8cda6" fill="#8fb8de"/>
+    <use xlink:href="#hair-long" fill="#f2c75c"/>
+    <use xlink:href="#head" color="#f8cda6"/>
+    <use xlink:href="#beanie" fill="#5a5868" color="#474554"/>
+    <use xlink:href="#grin"/>
+  </g>
+  <!-- man in a navy cap -->
+  <g transform="translate(868 338) scale(0.32)" stroke="#26232e" stroke-width="12.5" stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#bod" color="#f3bf95" fill="#c9473f"/>
+    <use xlink:href="#head" color="#f3bf95"/>
+    <use xlink:href="#cap" fill="#2e4a8a" color="#22386b"/>
+    <use xlink:href="#grin"/>
+  </g>
+  <!-- dark-haired woman by the left window -->
+  <g transform="translate(490 372) scale(0.4)" stroke="#26232e" stroke-width="10.7" stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#bod" color="#e3a678" fill="#5b6fb8"/>
+    <use xlink:href="#hair-long" fill="#5a3a28"/>
+    <use xlink:href="#head" color="#e3a678"/>
+    <use xlink:href="#fringe" fill="#5a3a28"/>
+    <use xlink:href="#brows" stroke="#3a2618"/>
+    <use xlink:href="#grin"/>
+  </g>
+  <!-- young man in a grey knit hat by the right window -->
+  <g transform="translate(1318 328) scale(0.36)" stroke="#26232e" stroke-width="11.5" stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#bod" color="#f8cda6" fill="#2f6b4f"/>
+    <use xlink:href="#head" color="#f8cda6"/>
+    <use xlink:href="#beanie" fill="#9a9aa4" color="#7e7e88"/>
+    <use xlink:href="#smile"/>
+  </g>
+
+  <!-- row 5 seats -->
+  <g fill="#3a3744" stroke="#26232e" stroke-width="5" stroke-linejoin="round">
+    <path d="M446 700 L446 430 C446 418 456 408 468 408 L540 408 C552 408 562 418 562 430 L562 700 Z"/>
+    <path d="M625 700 L625 392 C625 380 635 370 647 370 L740 370 C752 370 762 380 762 392 L762 700 Z"/>
+    <path d="M768 700 L768 394 C768 382 778 372 790 372 L883 372 C895 372 905 382 905 394 L905 700 Z"/>
+    <path d="M975 640 L975 370 C975 359 984 350 995 350 L1083 350 C1094 350 1103 359 1103 370 L1103 640 Z"/>
+    <path d="M1107 640 L1107 370 C1107 359 1116 350 1127 350 L1215 350 C1226 350 1235 359 1235 370 L1235 640 Z"/>
+    <path d="M1250 640 L1250 388 C1250 377 1259 368 1270 368 L1352 368 C1363 368 1372 377 1372 388 L1372 640 Z"/>
+  </g>
+  <g fill="none" stroke="#e8954a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M458 700 L458 434 C458 425 464 420 472 420 L536 420 C544 420 550 425 550 434 L550 700"/>
+    <path d="M637 700 L637 396 C637 387 643 382 651 382 L736 382 C744 382 750 387 750 396 L750 700"/>
+    <path d="M780 700 L780 398 C780 389 786 384 794 384 L879 384 C887 384 893 389 893 398 L893 700"/>
+    <path d="M986 640 L986 374 C986 366 991 361 999 361 L1079 361 C1087 361 1092 366 1092 374 L1092 640"/>
+    <path d="M1118 640 L1118 374 C1118 366 1123 361 1131 361 L1211 361 C1219 361 1224 366 1224 374 L1224 640"/>
+    <path d="M1261 640 L1261 392 C1261 384 1266 379 1274 379 L1348 379 C1356 379 1361 384 1361 392 L1361 640"/>
+  </g>
+  <use xlink:href="#dots" transform="translate(504 480) scale(0.4)"/>
+  <use xlink:href="#dots" transform="translate(693 448) scale(0.45)"/>
+  <use xlink:href="#dots" transform="translate(836 450) scale(0.45)"/>
+  <use xlink:href="#dots" transform="translate(1039 420) scale(0.42)"/>
+  <use xlink:href="#dots" transform="translate(1171 420) scale(0.42)"/>
+  <use xlink:href="#dots" transform="translate(1311 440) scale(0.42)"/>
+
+  <!-- ===== ROW 4 ===== -->
+  <!-- grey curly-haired woman with red glasses at the left window -->
+  <g transform="translate(228 412) scale(0.6)" stroke="#26232e" stroke-width="8.5" stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#bod" color="#f8cda6" fill="#2a9d8f"/>
+    <g fill="#d6d2cc">
+      <circle cx="-80" cy="-22" r="34"/><circle cx="-62" cy="-64" r="36"/><circle cx="-22" cy="-92" r="36"/>
+      <circle cx="22" cy="-92" r="36"/><circle cx="62" cy="-64" r="36"/><circle cx="80" cy="-22" r="34"/>
+      <circle cx="-90" cy="22" r="28"/><circle cx="90" cy="22" r="28"/>
+    </g>
+    <g fill="#d6d2cc" stroke="none">
+      <circle cx="-80" cy="-22" r="34"/><circle cx="-62" cy="-64" r="36"/><circle cx="-22" cy="-92" r="36"/>
+      <circle cx="22" cy="-92" r="36"/><circle cx="62" cy="-64" r="36"/><circle cx="80" cy="-22" r="34"/>
+      <circle cx="-90" cy="22" r="28"/><circle cx="90" cy="22" r="28"/>
+    </g>
+    <use xlink:href="#head" color="#f8cda6"/>
+    <g fill="#d6d2cc">
+      <circle cx="-52" cy="-60" r="26"/><circle cx="-16" cy="-72" r="28"/><circle cx="22" cy="-70" r="28"/><circle cx="56" cy="-54" r="24"/>
+    </g>
+    <g fill="#d6d2cc" stroke="none">
+      <circle cx="-52" cy="-62" r="26"/><circle cx="-16" cy="-74" r="28"/><circle cx="22" cy="-72" r="28"/><circle cx="56" cy="-56" r="24"/>
+      <rect x="-60" y="-100" width="120" height="40"/>
+    </g>
+    <use xlink:href="#grin"/>
+    <use xlink:href="#specs" stroke="#c43c3c"/>
+  </g>
+  <!-- woman with sunglasses pushed up on her head -->
+  <g transform="translate(385 398) scale(0.48)" stroke="#26232e" stroke-width="9.4" stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#bod" color="#f3bf95" fill="#f2b632"/>
+    <use xlink:href="#hair-long" fill="#6a4630"/>
+    <use xlink:href="#head" color="#f3bf95"/>
+    <use xlink:href="#fringe" fill="#6a4630"/>
+    <path d="M-64 -82 C-64 -96 -12 -96 -10 -82 C-10 -66 -62 -64 -64 -82 Z" fill="#3a3744"/>
+    <path d="M10 -82 C12 -96 64 -96 64 -82 C62 -64 10 -66 10 -82 Z" fill="#3a3744"/>
+    <path d="M-10 -84 C-4 -90 4 -90 10 -84" fill="none"/>
+    <path d="M-50 -86 L-38 -78 M24 -86 L36 -78" fill="none" stroke="#ffffff" stroke-width="6"/>
+    <use xlink:href="#brows" stroke="#3a2618"/>
+    <use xlink:href="#grin"/>
+  </g>
+  <!-- grey-haired man in glasses, waving -->
+  <g transform="translate(1015 378) scale(0.45)" stroke="#26232e" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#bod" color="#f8cda6" fill="#8e2d3a"/>
+    <path d="M-150 210 C-160 120 -172 40 -178 -40 L-126 -46 C-120 30 -112 110 -100 190 Z" fill="#8e2d3a"/>
+    <use xlink:href="#hand" transform="translate(-150 -84) scale(1.15) rotate(-10)" color="#f8cda6" stroke-width="8.7"/>
+    <path d="M-222 -136 C-236 -108 -236 -80 -222 -52 M-250 -120 C-260 -100 -260 -80 -250 -60" fill="none"/>
+    <use xlink:href="#head" color="#f8cda6"/>
+    <use xlink:href="#hair-short" fill="#dedad4"/>
+    <use xlink:href="#brows" stroke="#9a948c"/>
+    <use xlink:href="#grin"/>
+    <use xlink:href="#specs" stroke="#5c5866"/>
+  </g>
+  <!-- young man in a light knit hat at the right window -->
+  <g transform="translate(1440 400) scale(0.55)" stroke="#26232e" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#bod" color="#f8cda6" fill="#7f8fa6"/>
+    <use xlink:href="#head" color="#f8cda6"/>
+    <use xlink:href="#beanie" fill="#d4d4da" color="#b4b4bd"/>
+    <use xlink:href="#grin"/>
+  </g>
+
+  <!-- row 4 seats -->
+  <g fill="#3a3744" stroke="#26232e" stroke-width="6" stroke-linejoin="round">
+    <path d="M140 940 L143 520 C144 490 166 470 198 470 L370 470 C404 470 426 492 427 524 L430 940 Z"/>
+    <path d="M895 640 L895 442 C895 430 905 420 917 420 L990 420 C1002 420 1012 430 1012 442 L1012 640 Z" stroke-width="5"/>
+    <path d="M1372 800 L1372 474 C1372 462 1382 452 1394 452 L1468 452 C1480 452 1490 462 1490 474 L1490 800 Z" stroke-width="5"/>
+    <path d="M-20 940 L-20 458 L92 458 C126 458 148 478 150 512 L153 940 Z"/>
+  </g>
+  <g fill="none" stroke="#e8954a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M160 940 L163 526 C164 503 180 490 204 490 L366 490 C392 490 406 506 407 530 L410 940"/>
+    <path d="M907 640 L907 446 C907 437 913 432 921 432 L986 432 C994 432 1000 437 1000 446 L1000 640" stroke-width="4"/>
+    <path d="M1384 800 L1384 478 C1384 469 1390 464 1398 464 L1464 464 C1472 464 1478 469 1478 478 L1478 800" stroke-width="4"/>
+    <path d="M-20 478 L90 478 C116 478 130 494 131 518 L134 940"/>
+  </g>
+  <use xlink:href="#dots" transform="translate(285 590) scale(1)"/>
+  <use xlink:href="#dots" transform="translate(953 488) scale(0.4)"/>
+  <use xlink:href="#dots" transform="translate(1431 540) scale(0.5)"/>
+  <use xlink:href="#dots" transform="translate(62 580) scale(0.75)"/>
+
+  <!-- ===== ROW 3 ===== -->
+  <!-- laughing man in a grey knit hat and a checked shirt -->
+  <g transform="translate(585 392) scale(0.52)" stroke="#26232e" stroke-width="9.2" stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#bod" color="#f8cda6" fill="#eef3fa"/>
+    <g clip-path="url(#torsoclip)" fill="none">
+      <path d="M-150 100 V640 M-90 100 V640 M-30 100 V640 M30 100 V640 M90 100 V640 M150 100 V640 M-200 190 H200 M-200 260 H200 M-200 330 H200 M-200 400 H200" stroke="#6f93c8" stroke-width="14"/>
+      <path d="M-120 100 V640 M-60 100 V640 M0 100 V640 M60 100 V640 M120 100 V640 M-200 225 H200 M-200 295 H200 M-200 365 H200" stroke="#b9cde8" stroke-width="6"/>
+    </g>
+    <path d="M-178 640 L-162 214 C-152 152 -90 118 -28 110 C-18 128 18 128 28 110 C90 118 152 152 162 214 L178 640 Z" fill="none"/>
+    <path d="M-30 108 L-8 154 L0 124 Z M30 108 L8 154 L0 124 Z" fill="#eef3fa"/>
+    <use xlink:href="#head" color="#f8cda6"/>
+    <use xlink:href="#beanie" fill="#a3a3ad" color="#85858f"/>
+    <use xlink:href="#grin"/>
+  </g>
+  <!-- the seat in front of him -->
+  <path d="M546 920 L546 614 C546 600 558 590 572 590 L638 590 C652 590 664 600 664 614 L664 920 Z" fill="#3a3744" stroke="#26232e" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M558 920 L558 618 C558 608 564 602 574 602 L636 602 C646 602 652 608 652 618 L652 920" fill="none" stroke="#e8954a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#dots" transform="translate(608 680) scale(0.48)"/>
+  <!-- older woman with a long grey braid, pink scarf and red vest -->
+  <g transform="translate(450 478) scale(0.62)" stroke="#26232e" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#bod" color="#fad6b5" fill="#f48fb1"/>
+    <g clip-path="url(#torsoclip)" stroke="none">
+      <rect x="-200" y="230" width="400" height="34" fill="#8fd0e8"/>
+      <rect x="-200" y="300" width="400" height="34" fill="#f6c544"/>
+      <rect x="-200" y="370" width="400" height="34" fill="#8fd0e8"/>
+      <rect x="-200" y="440" width="400" height="34" fill="#f6c544"/>
+    </g>
+    <path d="M-178 640 L-162 214 C-152 152 -90 118 -28 110 C-18 128 18 128 28 110 C90 118 152 152 162 214 L178 640 Z" fill="none"/>
+    <path d="M-148 640 L-136 262 C-130 200 -96 150 -34 116 L-22 640 Z" fill="#d8303a"/>
+    <path d="M148 640 L136 262 C130 200 96 150 34 116 L22 640 Z" fill="#d8303a"/>
+    <path d="M-60 98 C-40 128 40 128 60 98 C72 120 66 150 40 162 C10 174 -10 174 -40 162 C-66 150 -72 120 -60 98 Z" fill="#f48fb1"/>
+    <path d="M6 160 L30 262 L-8 266 L-16 166 Z" fill="#f48fb1"/>
+    <path d="M-30 140 C-10 150 14 150 34 138 M4 200 L12 240" fill="none" stroke="#d65a88" stroke-width="6"/>
+    <g fill="#d6d2cc">
+      <ellipse cx="96" cy="282" rx="20" ry="26" transform="rotate(-10 96 282)"/>
+      <ellipse cx="92" cy="244" rx="21" ry="27" transform="rotate(-10 92 244)"/>
+      <ellipse cx="86" cy="204" rx="22" ry="28" transform="rotate(-12 86 204)"/>
+      <ellipse cx="78" cy="164" rx="22" ry="28" transform="rotate(-14 78 164)"/>
+      <ellipse cx="68" cy="124" rx="22" ry="28" transform="rotate(-16 68 124)"/>
+      <rect x="84" y="302" width="26" height="12" rx="4" fill="#f48fb1"/>
+      <path d="M86 314 L108 314 L114 346 L80 346 Z"/>
+    </g>
+    <use xlink:href="#head" color="#fad6b5"/>
+    <path d="M-84 4 C-92 -80 -44 -106 0 -106 C44 -106 92 -80 84 4 C80 -30 66 -54 40 -66 C20 -58 6 -60 0 -72 C-6 -60 -20 -58 -40 -66 C-66 -54 -80 -30 -84 4 Z" fill="#d6d2cc"/>
+    <use xlink:href="#brows" stroke="#9a948c"/>
+    <use xlink:href="#grin"/>
+  </g>
+  <!-- dark-haired man in a blue jacket -->
+  <g transform="translate(862 462) scale(0.64)" stroke="#26232e" stroke-width="7.8" stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#bod" color="#f3bf95" fill="#3b5a8f"/>
+    <path d="M-30 110 C-16 162 16 162 30 110 C16 122 -16 122 -30 110 Z" fill="#e8ecf2"/>
+    <use xlink:href="#head" color="#f3bf95"/>
+    <use xlink:href="#hair-short" fill="#5a3a28"/>
+    <use xlink:href="#brows" stroke="#3a2618"/>
+    <use xlink:href="#grin"/>
+  </g>
+  <!-- woman in glasses, waving -->
+  <g transform="translate(985 458) scale(0.48)" stroke="#26232e" stroke-width="9.4" stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#bod" color="#f8cda6" fill="#9b2f6a"/>
+    <path d="M100 190 C118 100 148 0 172 -84 L224 -72 C200 20 172 120 150 200 Z" fill="#9b2f6a"/>
+    <use xlink:href="#hand" transform="translate(205 -102) scale(1.15) rotate(12)" color="#f8cda6" stroke-width="8.2"/>
+    <use xlink:href="#hair-long" fill="#8a5629"/>
+    <use xlink:href="#head" color="#f8cda6"/>
+    <use xlink:href="#fringe" fill="#8a5629"/>
+    <use xlink:href="#brows" stroke="#5a3418"/>
+    <use xlink:href="#grin"/>
+    <use xlink:href="#specs"/>
+  </g>
+  <!-- white-bearded man making a peace sign -->
+  <g transform="translate(1185 430) scale(0.6)" stroke="#26232e" stroke-width="8.3" stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#bod" color="#f8cda6" fill="#5a9bd5"/>
+    <path d="M100 190 C110 110 118 40 116 -30 L164 -26 C166 50 160 130 150 200 Z" fill="#5a9bd5"/>
+    <use xlink:href="#peace" transform="translate(140 -60) scale(1.2) rotate(8)" color="#f8cda6" stroke-width="6.9"/>
+    <use xlink:href="#head" color="#f8cda6"/>
+    <path d="M-84 10 C-92 -30 -80 -56 -58 -68 C-62 -40 -64 -10 -62 16 Z M84 10 C92 -30 80 -56 58 -68 C62 -40 64 -10 62 16 Z" fill="#ebe8e3"/>
+    <path d="M-30 -70 C-20 -78 0 -80 14 -76" fill="none" stroke="#ffffff" stroke-width="10"/>
+    <use xlink:href="#eyes"/>
+    <path d="M-76 18 C-78 60 -62 112 -30 130 C-12 142 12 142 30 130 C62 112 78 60 76 18 C62 40 42 52 20 50 C10 46 -10 46 -20 50 C-42 52 -62 40 -76 18 Z" fill="#f1efea"/>
+    <path d="M-40 46 C-26 30 -6 32 0 40 C6 32 26 30 40 46 C26 52 8 50 0 46 C-8 50 -26 52 -40 46 Z" fill="#e4e1db"/>
+    <path d="M-24 58 C-10 64 10 64 24 58 C20 84 -20 84 -24 58 Z" fill="#7d2432"/>
+    <path d="M-20 60 C-8 65 8 65 20 60 L18 67 C8 69 -8 69 -18 67 Z" fill="#ffffff" stroke="none"/>
+    <path d="M-24 58 C-10 64 10 64 24 58 C20 84 -20 84 -24 58 Z" fill="none"/>
+    <path d="M-44 -24 C-34 -32 -22 -32 -14 -26 M14 -26 C22 -32 34 -32 44 -24" fill="none" stroke="#b9b4ad" stroke-width="12"/>
+  </g>
+
+  <!-- row 3 seats -->
+  <g fill="#3a3744" stroke="#26232e" stroke-width="5" stroke-linejoin="round">
+    <path d="M945 720 L945 527 C945 515 955 505 967 505 L1046 505 C1058 505 1068 515 1068 527 L1068 720 Z"/>
+    <path d="M1080 720 L1080 520 C1080 509 1089 500 1100 500 L1158 500 C1169 500 1178 509 1178 520 L1178 720 Z"/>
+    <path d="M818 1000 L818 614 C818 601 829 590 842 590 L938 590 C951 590 962 601 962 614 L962 1000 Z" stroke-width="6"/>
+    <path d="M-20 1000 L-20 582 L62 582 C92 582 108 600 110 630 L114 1000 Z" stroke-width="6"/>
+  </g>
+  <g fill="none" stroke="#e8954a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M957 720 L957 531 C957 522 963 517 971 517 L1042 517 C1050 517 1056 522 1056 531 L1056 720"/>
+    <path d="M1091 720 L1091 524 C1091 516 1096 511 1104 511 L1154 511 C1162 511 1167 516 1167 524 L1167 720"/>
+    <path d="M832 1000 L832 618 C832 609 838 604 846 604 L934 604 C942 604 948 609 948 618 L948 1000" stroke-width="5"/>
+    <path d="M-20 600 L60 600 C80 600 90 612 91 634 L94 1000" stroke-width="5"/>
+  </g>
+  <use xlink:href="#dots" transform="translate(1006 566) scale(0.45)"/>
+  <use xlink:href="#dots" transform="translate(1129 556) scale(0.38)"/>
+  <use xlink:href="#dots" transform="translate(890 676) scale(0.55)"/>
+  <use xlink:href="#dots" transform="translate(42 700) scale(0.65)"/>
+
+  <!-- ===== NEAR RIGHT CURTAIN ===== -->
+  <g stroke="#26232e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M1500 86 L1615 26 L1615 940 L1468 940 C1482 830 1515 690 1528 615 C1520 500 1500 300 1500 86 Z" fill="#f07a1e"/>
+    <path d="M1560 58 L1615 26 L1615 940 L1570 940 C1580 790 1588 700 1590 612 C1588 460 1570 260 1560 58 Z" fill="#d9620f" stroke="none"/>
+    <path d="M1536 74 C1542 250 1548 450 1546 604 M1574 52 C1580 250 1584 450 1582 604 M1540 628 C1530 700 1516 800 1508 876 M1578 628 C1578 720 1574 800 1570 936" fill="none" stroke-width="5"/>
+    <rect x="1518" y="598" width="100" height="24" rx="8" fill="#c9c2b6" stroke-width="5"/>
+  </g>
+
+  <!-- ===== ROW 2 ===== -->
+  <!-- blond woman with a big smile -->
+  <g transform="translate(1290 530) scale(0.72)" stroke="#26232e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#bod" color="#f8cda6" fill="#9fb4cc"/>
+    <use xlink:href="#hair-long" fill="#f2c75c"/>
+    <path d="M64 -60 C92 -30 98 20 96 60 C100 110 104 150 90 176 L70 176 C80 130 76 80 74 40 C72 0 70 -30 64 -60 Z" fill="#dcae45" stroke="none"/>
+    <use xlink:href="#head" color="#f8cda6"/>
+    <use xlink:href="#fringe" fill="#f2c75c"/>
+    <use xlink:href="#brows" stroke="#b88a3a"/>
+    <use xlink:href="#grin"/>
+  </g>
+  <!-- dark-haired woman with her hair in a bun -->
+  <g transform="translate(1455 690) scale(0.66)" stroke="#26232e" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#bod" color="#ebb78d" fill="#2f4170"/>
+    <circle cx="14" cy="-114" r="36" fill="#4a3226"/>
+    <use xlink:href="#head" color="#ebb78d"/>
+    <path d="M-84 6 C-92 -80 -44 -106 0 -106 C44 -106 92 -80 84 6 C78 -30 60 -56 30 -64 C10 -54 -20 -54 -40 -60 C-62 -50 -78 -28 -84 6 Z" fill="#4a3226"/>
+    <circle cx="-80" cy="38" r="8" fill="#f2c230"/>
+    <use xlink:href="#brows" stroke="#2e2018"/>
+    <use xlink:href="#smile"/>
+  </g>
+
+  <!-- ===== ROW 1: in the grey knit hat, holding a map ===== -->
+  <g transform="translate(740 700) scale(1.05)" stroke="#26232e" stroke-width="5.7" stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#bod" color="#f8cda6" fill="#3d4459"/>
+    <path d="M-120 230 C-110 300 -100 380 -96 460 M120 230 C110 300 100 380 96 460" fill="none" stroke="#2c3142"/>
+    <path d="M-58 96 L-42 142 C-14 152 14 152 42 142 L58 96 C30 112 -30 112 -58 96 Z" fill="#4a5270"/>
+    <path d="M0 150 V640" fill="none" stroke="#8a90a8" stroke-width="5"/>
+    <rect x="-6" y="170" width="14" height="26" rx="4" fill="#c9ccd6" stroke-width="4"/>
+    <!-- arms up to the map -->
+    <path d="M-10 440 C8 360 18 310 24 262 L60 268 C58 312 50 362 42 440 Z" fill="#3d4459"/>
+    <path d="M150 262 L190 256 C240 300 280 380 300 500 L166 500 C166 400 160 320 150 262 Z" fill="#3d4459"/>
+    <!-- the map -->
+    <path d="M30 184 L162 174 L168 292 L36 302 Z" fill="#fdf6dc"/>
+    <path d="M40 200 C60 190 80 196 96 210 C110 224 96 250 70 252 C50 254 38 236 40 200 Z" fill="#8fd07a" stroke="none"/>
+    <path d="M120 250 C130 236 150 238 160 250 L162 286 C146 290 128 284 120 250 Z" fill="#8fd07a" stroke="none"/>
+    <path d="M100 178 C110 210 128 230 164 236 L165 252 C124 246 100 222 86 180 Z" fill="#6fb3e8" stroke="none"/>
+    <path d="M52 286 L70 266 L96 262 L116 236 L140 214" fill="none" stroke="#e5473d" stroke-width="5" stroke-dasharray="8 9"/>
+    <path d="M140 196 C130 196 126 206 132 214 L140 226 L148 214 C154 206 150 196 140 196 Z" fill="#e5473d" stroke-width="3.5"/>
+    <path d="M74 181 L80 298 M118 178 L124 295 M33 243 L165 233" fill="none" stroke="#d8ccaa" stroke-width="4"/>
+    <path d="M30 184 L162 174 L168 292 L36 302 Z" fill="none"/>
+    <!-- hands -->
+    <ellipse cx="38" cy="248" rx="20" ry="27" fill="#f8cda6"/>
+    <path d="M44 234 C56 238 58 252 48 258" fill="none" stroke-width="4"/>
+    <ellipse cx="164" cy="240" rx="20" ry="27" fill="#f8cda6"/>
+    <path d="M158 226 C146 230 144 244 154 250" fill="none" stroke-width="4"/>
+    <use xlink:href="#head" color="#f8cda6"/>
+    <use xlink:href="#beanie" fill="#a3a3ad" color="#85858f"/>
+    <use xlink:href="#grin"/>
+    <use xlink:href="#specs" stroke="#c9962e" stroke-width="5"/>
+  </g>
+
+  <!-- ===== NEAREST SEATS ===== -->
+  <g fill="#3a3744" stroke="#26232e" stroke-width="6" stroke-linejoin="round">
+    <path d="M476 1215 L474 900 C474 856 506 828 552 828 L692 828 C738 828 766 856 766 900 L770 1215 Z"/>
+    <path d="M1392 1215 L1394 1000 C1396 958 1426 932 1470 932 L1615 932 L1615 1215 Z"/>
+  </g>
+  <g fill="none" stroke="#e8954a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M494 1215 L492 904 C492 868 518 846 554 846 L690 846 C724 846 748 868 748 904 L752 1215"/>
+    <path d="M1412 1215 L1414 1004 C1416 970 1438 952 1472 952 L1615 952"/>
+  </g>
+  <use xlink:href="#dots" transform="translate(620 950) scale(1.05)"/>
+  <use xlink:href="#dots" transform="translate(655 1130) scale(0.8) rotate(30)"/>
+  <use xlink:href="#dots" transform="translate(1515 1040) scale(0.9)"/>
+
+  <!-- ===== THE WOMAN IN FRONT: white knit hat, tortoiseshell glasses ===== -->
+  <g stroke="#26232e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- navy coat -->
+    <path d="M-20 1215 L-20 1050 C40 1060 100 1120 140 1215 Z" fill="#34405e"/>
+    <path d="M380 1215 C420 1130 480 1090 560 1080 L560 1215 Z" fill="#34405e"/>
+    <!-- curly brown hair -->
+    <g fill="#5a3a28">
+      <circle cx="20" cy="930" r="40"/><circle cx="-5" cy="980" r="42"/><circle cx="12" cy="1030" r="40"/>
+      <circle cx="-8" cy="1080" r="38"/><circle cx="32" cy="1098" r="32"/>
+      <circle cx="470" cy="920" r="36"/><circle cx="496" cy="964" r="36"/><circle cx="482" cy="1010" r="34"/><circle cx="500" cy="1048" r="28"/>
+    </g>
+    <g fill="#5a3a28" stroke="none">
+      <circle cx="20" cy="930" r="40"/><circle cx="-5" cy="980" r="42"/><circle cx="12" cy="1030" r="40"/>
+      <circle cx="-8" cy="1080" r="38"/><circle cx="32" cy="1098" r="32"/>
+      <circle cx="470" cy="920" r="36"/><circle cx="496" cy="964" r="36"/><circle cx="482" cy="1010" r="34"/><circle cx="500" cy="1048" r="28"/>
+    </g>
+    <!-- face -->
+    <ellipse cx="255" cy="990" rx="205" ry="205" fill="#f6c6a0"/>
+    <ellipse cx="110" cy="1094" rx="30" ry="17" fill="#f6a08e" stroke="none"/>
+    <ellipse cx="402" cy="1090" rx="30" ry="17" fill="#f6a08e" stroke="none"/>
+    <ellipse cx="148" cy="1010" rx="15" ry="20" fill="#26232e" stroke="none"/>
+    <ellipse cx="362" cy="1007" rx="15" ry="20" fill="#26232e" stroke="none"/>
+    <circle cx="153" cy="1002" r="6" fill="#ffffff" stroke="none"/>
+    <circle cx="367" cy="999" r="6" fill="#ffffff" stroke="none"/>
+    <path d="M246 1040 C236 1066 258 1076 274 1064" fill="none"/>
+    <path d="M160 1100 C205 1118 305 1118 350 1100 C340 1172 170 1172 160 1100 Z" fill="#7d2432"/>
+    <path d="M168 1106 C210 1122 300 1122 342 1106 L337 1124 C300 1136 210 1136 173 1124 Z" fill="#ffffff" stroke="none"/>
+    <path d="M215 1150 C238 1138 272 1138 295 1150 C280 1160 230 1160 215 1150 Z" fill="#f07474" stroke="none"/>
+    <path d="M160 1100 C205 1118 305 1118 350 1100 C340 1172 170 1172 160 1100 Z" fill="none"/>
+    <!-- tortoiseshell glasses -->
+    <g fill="none">
+      <path d="M62 975 C62 962 72 958 85 958 L215 958 C228 958 236 964 236 978 L232 1040 C230 1058 220 1066 204 1066 L95 1066 C78 1066 68 1058 66 1042 Z M276 976 C276 962 284 956 298 956 L428 956 C441 956 450 962 449 976 L445 1040 C443 1056 433 1064 416 1064 L308 1064 C292 1064 282 1056 280 1040 Z M236 990 C248 980 264 980 276 990 M62 984 L36 974 M449 984 L474 972" stroke-width="22"/>
+      <path d="M62 975 C62 962 72 958 85 958 L215 958 C228 958 236 964 236 978 L232 1040 C230 1058 220 1066 204 1066 L95 1066 C78 1066 68 1058 66 1042 Z M276 976 C276 962 284 956 298 956 L428 956 C441 956 450 962 449 976 L445 1040 C443 1056 433 1064 416 1064 L308 1064 C292 1064 282 1056 280 1040 Z M236 990 C248 980 264 980 276 990 M62 984 L36 974 M449 984 L474 972" stroke="#a5672f" stroke-width="12"/>
+      <path d="M190 970 L210 990 M404 968 L424 988" stroke="#ffffff" stroke-width="5"/>
+    </g>
+    <g fill="#5e3517" stroke="none">
+      <circle cx="90" cy="958" r="4"/><circle cx="140" cy="959" r="3.5"/><circle cx="196" cy="958" r="4"/><circle cx="234" cy="1010" r="3.5"/>
+      <circle cx="120" cy="1066" r="4"/><circle cx="180" cy="1066" r="3.5"/><circle cx="64" cy="1020" r="3.5"/>
+      <circle cx="320" cy="956" r="4"/><circle cx="378" cy="957" r="3.5"/><circle cx="430" cy="958" r="4"/><circle cx="447" cy="1012" r="3.5"/>
+      <circle cx="340" cy="1064" r="4"/><circle cx="400" cy="1064" r="3.5"/><circle cx="279" cy="1020" r="3.5"/><circle cx="256" cy="983" r="3"/>
+    </g>
+    <!-- fuzzy white knit hat: outline pass, then fill pass -->
+    <g fill="#ffffff">
+      <circle cx="-15" cy="877" r="16"/><circle cx="-11" cy="850" r="16"/><circle cx="-4" cy="824" r="16"/><circle cx="7" cy="799" r="16"/><circle cx="22" cy="775" r="16"/><circle cx="39" cy="754" r="16"/><circle cx="59" cy="734" r="16"/><circle cx="80" cy="717" r="16"/><circle cx="104" cy="701" r="16"/><circle cx="128" cy="688" r="16"/><circle cx="153" cy="677" r="16"/><circle cx="179" cy="668" r="16"/><circle cx="206" cy="662" r="16"/><circle cx="233" cy="657" r="16"/><circle cx="260" cy="653" r="16"/><circle cx="288" cy="652" r="16"/><circle cx="315" cy="653" r="16"/><circle cx="342" cy="657" r="16"/><circle cx="369" cy="664" r="16"/><circle cx="394" cy="675" r="16"/><circle cx="417" cy="688" r="16"/><circle cx="439" cy="706" r="16"/><circle cx="458" cy="725" r="16"/><circle cx="474" cy="747" r="16"/><circle cx="487" cy="771" r="16"/><circle cx="498" cy="797" r="16"/><circle cx="506" cy="823" r="16"/><circle cx="510" cy="851" r="16"/><circle cx="512" cy="878" r="16"/>
+      <path d="M-15 905 C-25 760 120 650 300 652 C430 655 520 760 512 905 Z"/>
+    </g>
+    <g fill="#ffffff" stroke="none">
+      <circle cx="-15" cy="877" r="16"/><circle cx="-11" cy="850" r="16"/><circle cx="-4" cy="824" r="16"/><circle cx="7" cy="799" r="16"/><circle cx="22" cy="775" r="16"/><circle cx="39" cy="754" r="16"/><circle cx="59" cy="734" r="16"/><circle cx="80" cy="717" r="16"/><circle cx="104" cy="701" r="16"/><circle cx="128" cy="688" r="16"/><circle cx="153" cy="677" r="16"/><circle cx="179" cy="668" r="16"/><circle cx="206" cy="662" r="16"/><circle cx="233" cy="657" r="16"/><circle cx="260" cy="653" r="16"/><circle cx="288" cy="652" r="16"/><circle cx="315" cy="653" r="16"/><circle cx="342" cy="657" r="16"/><circle cx="369" cy="664" r="16"/><circle cx="394" cy="675" r="16"/><circle cx="417" cy="688" r="16"/><circle cx="439" cy="706" r="16"/><circle cx="458" cy="725" r="16"/><circle cx="474" cy="747" r="16"/><circle cx="487" cy="771" r="16"/><circle cx="498" cy="797" r="16"/><circle cx="506" cy="823" r="16"/><circle cx="510" cy="851" r="16"/><circle cx="512" cy="878" r="16"/>
+      <path d="M-15 905 C-25 760 120 650 300 652 C430 655 520 760 512 905 Z"/>
+    </g>
+    <path d="M380 668 C460 700 505 780 508 880 L446 880 C446 800 426 720 380 668 Z" fill="#ebebf1" stroke="none"/>
+    <path d="M128 694 L136 706 L144 694 M162 694 L170 706 L178 694 M196 694 L204 706 L212 694 M230 694 L238 706 L246 694 M264 694 L272 706 L280 694 M298 694 L306 706 L314 694 M332 694 L340 706 L348 694 M366 694 L374 706 L382 694 M95 730 L103 742 L111 730 M129 730 L137 742 L145 730 M163 730 L171 742 L179 730 M197 730 L205 742 L213 730 M231 730 L239 742 L247 730 M265 730 L273 742 L281 730 M299 730 L307 742 L315 730 M333 730 L341 742 L349 730 M367 730 L375 742 L383 730 M401 730 L409 742 L417 730 M46 766 L54 778 L62 766 M80 766 L88 778 L96 766 M114 766 L122 778 L130 766 M148 766 L156 778 L164 766 M182 766 L190 778 L198 766 M216 766 L224 778 L232 766 M250 766 L258 778 L266 766 M284 766 L292 778 L300 766 M318 766 L326 778 L334 766 M352 766 L360 778 L368 766 M386 766 L394 778 L402 766 M420 766 L428 778 L436 766 M42 802 L50 814 L58 802 M76 802 L84 814 L92 802 M110 802 L118 814 L126 802 M144 802 L152 814 L160 802 M178 802 L186 814 L194 802 M212 802 L220 814 L228 802 M246 802 L254 814 L262 802 M280 802 L288 814 L296 802 M314 802 L322 814 L330 802 M348 802 L356 814 L364 802 M382 802 L390 814 L398 802 M416 802 L424 814 L432 802 M450 802 L458 814 L466 802 M13 834 L21 846 L29 834 M47 834 L55 846 L63 834 M81 834 L89 846 L97 834 M115 834 L123 846 L131 834 M149 834 L157 846 L165 834 M183 834 L191 846 L199 834 M217 834 L225 846 L233 834 M251 834 L259 846 L267 834 M285 834 L293 846 L301 834 M319 834 L327 846 L335 834 M353 834 L361 846 L369 834 M387 834 L395 846 L403 834 M421 834 L429 846 L437 834 M455 834 L463 846 L471 834" fill="none" stroke="#cfcfd9" stroke-width="4"/>
+    <!-- turned-up cuff -->
+    <path d="M-25 862 C150 838 360 832 528 856 L530 936 C360 916 150 926 -25 958 Z" fill="#f7f7fa"/>
+    <path d="M0 868 L0 945 M26 865 L26 940 M52 862 L52 937 M78 859 L78 933 M104 857 L104 930 M130 855 L130 927 M156 854 L156 925 M182 852 L182 923 M208 851 L208 921 M234 850 L234 919 M260 850 L260 918 M286 850 L286 917 M312 850 L312 917 M338 850 L338 917 M364 851 L364 917 M390 852 L390 917 M416 854 L416 918 M442 856 L442 919 M468 858 L468 921 M494 861 L494 923" fill="none" stroke="#d4d4dd" stroke-width="5"/>
+    <path d="M-25 862 C150 838 360 832 528 856 L530 936 C360 916 150 926 -25 958 Z" fill="none"/>
+  </g>
+
+  <!-- ===== THE MAN IN FRONT: plain green cap, wire glasses ===== -->
+  <g stroke="#26232e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="1382" cy="935" rx="30" ry="50" fill="#f3bf95"/>
+    <path d="M1390 910 C1404 924 1402 950 1388 960" fill="none" stroke-width="4"/>
+    <ellipse cx="1160" cy="945" rx="218" ry="240" fill="#f3bf95"/>
+    <path d="M1340 770 L1378 762 C1390 800 1394 850 1382 894 C1372 872 1360 852 1344 838 C1350 815 1348 790 1340 770 Z" fill="#d6d1ca"/>
+    <!-- cap crown -->
+    <path d="M893 805 C878 690 960 598 1110 580 C1245 566 1345 625 1378 760 C1250 735 1000 760 893 805 Z" fill="#2f8a45"/>
+    <path d="M1250 600 C1320 630 1362 690 1376 756 C1350 750 1322 746 1302 744 C1298 690 1282 640 1250 600 Z" fill="#267538" stroke="none"/>
+    <path d="M1140 582 C1105 630 1080 680 1068 720 M1140 582 C1190 630 1230 690 1246 730" fill="none" stroke="#1f5f2e" stroke-width="5"/>
+    <circle cx="1050" cy="640" r="7" fill="#1f5f2e" stroke="none"/>
+    <circle cx="1240" cy="636" r="7" fill="#1f5f2e" stroke="none"/>
+    <path d="M893 805 C878 690 960 598 1110 580 C1245 566 1345 625 1378 760" fill="none"/>
+    <ellipse cx="1140" cy="579" rx="22" ry="10" fill="#2f8a45" stroke-width="5"/>
+    <!-- cap brim -->
+    <path d="M850 812 C950 735 1180 700 1378 724 L1382 770 C1150 772 980 800 892 862 C872 878 846 880 838 862 C832 846 838 826 850 812 Z" fill="#1f6a33"/>
+    <path d="M850 812 C950 735 1180 700 1378 724 L1379 744 C1180 720 958 754 858 832 C848 828 846 820 850 812 Z" fill="#3fa057" stroke="none"/>
+    <path d="M850 812 C950 735 1180 700 1378 724 M858 832 C958 754 1180 720 1379 744" fill="none" stroke-width="4"/>
+    <path d="M872 838 C968 772 1180 742 1372 760" fill="none" stroke="#5cb46e" stroke-width="4" stroke-dasharray="12 10"/>
+    <path d="M850 812 C950 735 1180 700 1378 724 L1382 770 C1150 772 980 800 892 862 C872 878 846 880 838 862 C832 846 838 826 850 812 Z" fill="none"/>
+    <!-- face -->
+    <path d="M1008 828 C1030 813 1070 811 1098 821 M1222 820 C1250 809 1290 811 1312 826" fill="none" stroke="#8d7a68" stroke-width="8"/>
+    <ellipse cx="1025" cy="1010" rx="32" ry="18" fill="#f6a08e" stroke="none"/>
+    <ellipse cx="1300" cy="1005" rx="32" ry="18" fill="#f6a08e" stroke="none"/>
+    <ellipse cx="1063" cy="885" rx="15" ry="20" fill="#26232e" stroke="none"/>
+    <ellipse cx="1257" cy="884" rx="15" ry="20" fill="#26232e" stroke="none"/>
+    <circle cx="1068" cy="877" r="6" fill="#ffffff" stroke="none"/>
+    <circle cx="1262" cy="876" r="6" fill="#ffffff" stroke="none"/>
+    <path d="M1150 955 C1136 992 1158 1006 1180 992" fill="none"/>
+    <path d="M1065 1048 C1110 1064 1195 1064 1240 1048 C1230 1112 1075 1112 1065 1048 Z" fill="#7d2432"/>
+    <path d="M1072 1053 C1115 1068 1190 1068 1233 1053 L1229 1070 C1190 1080 1115 1080 1076 1070 Z" fill="#ffffff" stroke="none"/>
+    <path d="M1115 1092 C1135 1082 1170 1082 1190 1092 C1175 1101 1130 1101 1115 1092 Z" fill="#f07474" stroke="none"/>
+    <path d="M1065 1048 C1110 1064 1195 1064 1240 1048 C1230 1112 1075 1112 1065 1048 Z" fill="none"/>
+    <!-- thin wire glasses -->
+    <g fill="none" stroke="#5c5866" stroke-width="5">
+      <path d="M978 852 C978 840 986 836 998 836 L1124 836 C1136 836 1142 842 1141 854 L1136 912 C1134 926 1124 932 1110 932 L1004 932 C990 932 982 924 981 910 Z"/>
+      <path d="M1180 852 C1180 840 1188 836 1200 836 L1324 836 C1336 836 1343 842 1342 854 L1338 908 C1336 924 1326 930 1312 930 L1208 930 C1194 930 1186 922 1185 908 Z"/>
+      <path d="M1141 862 C1152 852 1170 852 1180 862 M1342 858 L1374 880 M978 858 L950 874"/>
+      <path d="M1096 848 L1120 872 M1298 848 L1322 872" stroke="#ffffff" stroke-width="5"/>
+    </g>
+    <!-- fuzzy grey collar -->
+    <path d="M760 1215 C790 1150 900 1125 1000 1150 C1100 1185 1250 1180 1340 1140 C1420 1110 1520 1120 1615 1135 L1615 1215 Z" fill="#a9a5ad"/>
+    <g fill="#a9a5ad">
+      <circle cx="770" cy="1215" r="21"/><circle cx="789" cy="1187" r="21"/><circle cx="816" cy="1165" r="21"/><circle cx="848" cy="1150" r="21"/><circle cx="881" cy="1142" r="21"/><circle cx="915" cy="1138" r="21"/><circle cx="950" cy="1140" r="21"/><circle cx="984" cy="1146" r="21"/><circle cx="1017" cy="1155" r="21"/><circle cx="1051" cy="1164" r="21"/><circle cx="1084" cy="1169" r="21"/><circle cx="1119" cy="1172" r="21"/><circle cx="1154" cy="1173" r="21"/><circle cx="1188" cy="1173" r="21"/><circle cx="1222" cy="1170" r="21"/><circle cx="1256" cy="1165" r="21"/><circle cx="1289" cy="1157" r="21"/><circle cx="1322" cy="1147" r="21"/><circle cx="1355" cy="1135" r="21"/><circle cx="1388" cy="1127" r="21"/><circle cx="1422" cy="1122" r="21"/><circle cx="1456" cy="1121" r="21"/><circle cx="1491" cy="1121" r="21"/><circle cx="1525" cy="1123" r="21"/><circle cx="1560" cy="1127" r="21"/><circle cx="1594" cy="1132" r="21"/>
+    </g>
+    <g fill="#a9a5ad" stroke="none">
+      <path d="M760 1215 C790 1150 900 1125 1000 1150 C1100 1185 1250 1180 1340 1140 C1420 1110 1520 1120 1615 1135 L1615 1215 Z"/>
+      <circle cx="770" cy="1215" r="21"/><circle cx="789" cy="1187" r="21"/><circle cx="816" cy="1165" r="21"/><circle cx="848" cy="1150" r="21"/><circle cx="881" cy="1142" r="21"/><circle cx="915" cy="1138" r="21"/><circle cx="950" cy="1140" r="21"/><circle cx="984" cy="1146" r="21"/><circle cx="1017" cy="1155" r="21"/><circle cx="1051" cy="1164" r="21"/><circle cx="1084" cy="1169" r="21"/><circle cx="1119" cy="1172" r="21"/><circle cx="1154" cy="1173" r="21"/><circle cx="1188" cy="1173" r="21"/><circle cx="1222" cy="1170" r="21"/><circle cx="1256" cy="1165" r="21"/><circle cx="1289" cy="1157" r="21"/><circle cx="1322" cy="1147" r="21"/><circle cx="1355" cy="1135" r="21"/><circle cx="1388" cy="1127" r="21"/><circle cx="1422" cy="1122" r="21"/><circle cx="1456" cy="1121" r="21"/><circle cx="1491" cy="1121" r="21"/><circle cx="1525" cy="1123" r="21"/><circle cx="1560" cy="1127" r="21"/><circle cx="1594" cy="1132" r="21"/>
+    </g>
+    <path d="M830 1192 q8 -10 16 0 M900 1170 q8 -10 16 0 M980 1190 q8 -10 16 0 M1060 1196 q8 -10 16 0 M1150 1200 q8 -10 16 0 M1240 1196 q8 -10 16 0 M1320 1176 q8 -10 16 0 M1480 1160 q8 -10 16 0 M1560 1176 q8 -10 16 0 M1530 1200 q8 -10 16 0" fill="none" stroke="#c9c5cc" stroke-width="5"/>
+  </g>
+</svg>

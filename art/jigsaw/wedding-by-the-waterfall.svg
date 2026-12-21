@@ -1,0 +1,498 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1200" viewBox="0 0 1600 1200">
+  <defs>
+    <path id="cloud" fill="#ffffff" stroke="#26232e" stroke-width="6" stroke-linejoin="round"
+      d="M22 80 C-2 80 -4 50 18 46 C18 20 50 8 72 24 C86 2 128 2 140 28 C166 22 190 44 180 66 C196 72 190 86 172 86 L28 86 C14 86 10 82 22 80 Z"/>
+    <g id="moss" stroke="#26232e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-32 8 C-36 -6 -24 -14 -14 -10 C-10 -24 10 -24 14 -12 C24 -18 36 -6 32 8 Z" fill="#62b23c"/>
+      <path d="M-16 -2 C-10 -10 0 -10 6 -5" fill="none" stroke="#8ad460"/>
+    </g>
+    <g id="bush" stroke="#26232e" stroke-width="5" stroke-linejoin="round">
+      <path d="M-50 24 C-64 10 -52 -20 -28 -18 C-22 -44 16 -48 26 -26 C44 -34 64 -12 52 10 C58 18 54 24 46 24 Z" fill="#3f9327"/>
+      <path d="M-32 -6 C-26 -22 -8 -32 8 -28 C-6 -22 -16 -14 -22 0 Z" fill="#56ad38" stroke="none"/>
+    </g>
+    <path id="tuft" d="M0 0 L-13 -22 M0 0 L0 -28 M0 0 L13 -22" fill="none" stroke-width="6" stroke-linecap="round"/>
+    <g id="bloom" stroke="#26232e" stroke-width="3" stroke-linejoin="round">
+      <path d="M0 8 V30" fill="none" stroke="#3d8a2a" stroke-width="5" stroke-linecap="round"/>
+      <path d="M0 24 C-6 14 -16 13 -21 17 C-17 25 -7 28 0 24 Z" fill="#3f9b3a"/>
+      <circle cx="0" cy="-11" r="8.5"/>
+      <circle cx="10.5" cy="-3.4" r="8.5"/>
+      <circle cx="6.5" cy="8.9" r="8.5"/>
+      <circle cx="-6.5" cy="8.9" r="8.5"/>
+      <circle cx="-10.5" cy="-3.4" r="8.5"/>
+      <circle r="6.5" fill="currentColor"/>
+    </g>
+    <g id="rock" stroke="#26232e" stroke-width="5" stroke-linejoin="round">
+      <path d="M-42 14 C-46 -6 -28 -26 -4 -26 C20 -28 42 -12 42 8 C42 16 34 18 0 18 C-32 18 -40 18 -42 14 Z" fill="#9b98a8"/>
+      <path d="M-26 -8 C-18 -18 -4 -20 8 -18 C-4 -12 -14 -6 -20 2 Z" fill="#b8b6c4" stroke="none"/>
+    </g>
+
+    <!-- little wedding guests: shared parts (feet at 0,0; head centre at 0,-196) -->
+    <g id="head" stroke="#26232e" stroke-width="4">
+      <circle cx="-25" cy="4" r="6.5" fill="#f8cda6" stroke-width="3.5"/>
+      <circle cx="25" cy="4" r="6.5" fill="#f8cda6" stroke-width="3.5"/>
+      <circle r="26" fill="#f8cda6"/>
+    </g>
+    <g id="face">
+      <ellipse cx="-9" cy="1" rx="3.8" ry="5.2" fill="#26232e"/>
+      <ellipse cx="9" cy="1" rx="3.8" ry="5.2" fill="#26232e"/>
+      <circle cx="-7.8" cy="-1" r="1.6" fill="#ffffff"/>
+      <circle cx="10.2" cy="-1" r="1.6" fill="#ffffff"/>
+      <ellipse cx="-16" cy="10" rx="5" ry="3.2" fill="#f6a08e"/>
+      <ellipse cx="16" cy="10" rx="5" ry="3.2" fill="#f6a08e"/>
+      <path d="M-8 10 C-3 13 3 13 8 10 C7 19 -7 19 -8 10 Z" fill="#7d2432" stroke="#26232e" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+    <path id="hairShort" stroke="#26232e" stroke-width="3.5" stroke-linejoin="round"
+      d="M-27 2 C-31 -24 -14 -35 2 -34 C18 -33 31 -22 27 2 C24 -8 20 -13 14 -15 C6 -10 -6 -11 -12 -16 C-18 -12 -24 -6 -27 2 Z"/>
+    <path id="hairLongBack" stroke="#26232e" stroke-width="3.5" stroke-linejoin="round"
+      d="M-31 2 C-35 -28 -16 -38 0 -38 C16 -38 35 -28 31 2 C33 20 35 36 31 48 C16 54 -16 54 -31 48 C-35 36 -33 20 -31 2 Z"/>
+    <path id="hairBobBack" stroke="#26232e" stroke-width="3.5" stroke-linejoin="round"
+      d="M-31 0 C-35 -28 -16 -37 0 -37 C16 -37 35 -28 31 0 C33 12 32 22 28 28 L-28 28 C-32 22 -33 12 -31 0 Z"/>
+    <path id="hairLongFront" stroke="#26232e" stroke-width="3.5" stroke-linejoin="round"
+      d="M-27 2 C-31 -24 -14 -34 0 -34 C14 -34 31 -24 27 2 C23 -10 16 -18 4 -20 C-2 -10 -14 -4 -27 2 Z"/>
+    <path id="hairCap" stroke="#26232e" stroke-width="3.5" stroke-linejoin="round"
+      d="M-27 2 C-31 -24 -14 -34 0 -34 C14 -34 31 -24 27 2 C22 -12 12 -18 0 -18 C-12 -18 -22 -12 -27 2 Z"/>
+    <g id="arms" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-25 -160 C-33 -140 -35 -122 -34 -106 M25 -160 C33 -140 35 -122 34 -106" stroke="#26232e" stroke-width="19"/>
+      <path d="M-25 -160 C-33 -140 -35 -122 -34 -106 M25 -160 C33 -140 35 -122 34 -106" stroke="currentColor" stroke-width="11"/>
+      <circle cx="-34" cy="-99" r="7.5" fill="#f8cda6" stroke="#26232e" stroke-width="3.5"/>
+      <circle cx="34" cy="-99" r="7.5" fill="#f8cda6" stroke="#26232e" stroke-width="3.5"/>
+    </g>
+    <g id="shoes" fill="#26232e"><ellipse cx="-13" cy="-4" rx="12" ry="6"/><ellipse cx="13" cy="-4" rx="12" ry="6"/></g>
+    <g id="slippers" fill="#26232e"><ellipse cx="-11" cy="-3" rx="9" ry="5"/><ellipse cx="11" cy="-3" rx="9" ry="5"/></g>
+    <path id="trousers" stroke="#26232e" stroke-width="4" stroke-linejoin="round" d="M-21 -100 L-23 -7 L-4 -7 L0 -66 L4 -7 L23 -7 L21 -100 Z"/>
+    <path id="neck" d="M-7 -180 V-162 H7 V-180" fill="#f8cda6" stroke="#26232e" stroke-width="4"/>
+    <path id="torso" stroke="#26232e" stroke-width="4" stroke-linejoin="round"
+      d="M-28 -166 C-32 -140 -30 -118 -25 -94 L25 -94 C30 -118 32 -140 28 -166 C18 -172 -18 -172 -28 -166 Z"/>
+    <path id="dress" stroke="#26232e" stroke-width="4" stroke-linejoin="round"
+      d="M-20 -168 C-26 -150 -27 -130 -24 -112 C-34 -80 -42 -40 -46 -6 C-16 0 16 0 46 -6 C42 -40 34 -80 24 -112 C27 -130 26 -150 20 -168 C10 -173 -10 -173 -20 -168 Z"/>
+
+    <clipPath id="cliffClip">
+      <path d="M360 -10 L740 -10 C760 22 790 52 836 52 C880 52 905 40 950 44 C1000 48 1030 62 1085 58 C1135 54 1170 68 1225 64 C1255 62 1270 34 1290 16 C1312 -2 1345 4 1358 28 C1370 52 1392 84 1420 104 C1440 124 1470 160 1500 168 L1610 168 L1610 345 L1440 336 C1300 322 1180 304 1060 272 C940 240 820 204 700 164 C600 132 500 99 420 66 L360 60 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- sky with two clouds and two birds -->
+  <rect width="1600" height="400" fill="#8fd3f7"/>
+  <use xlink:href="#cloud" transform="translate(800 -14) scale(0.62)"/>
+  <use xlink:href="#cloud" transform="translate(1120 -8) scale(0.5)"/>
+  <path d="M1000 26 q10 -12 20 0 q10 -12 20 0 M1376 66 q9 -10 18 0 q9 -10 18 0" fill="none" stroke="#26232e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- far green hill above the falls -->
+  <path d="M1376 128 C1416 74 1490 44 1610 40 L1610 240 L1376 240 Z" fill="#4fa834" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M1450 80 C1490 62 1540 54 1600 54 L1600 74 C1540 74 1490 82 1456 96 Z" fill="#62bb44"/>
+  <use xlink:href="#bush" transform="translate(1530 112) scale(0.55)"/>
+  <use xlink:href="#bush" transform="translate(1450 128) scale(0.45)"/>
+
+  <!-- the rocky cliff -->
+  <path d="M360 -10 L740 -10 C760 22 790 52 836 52 C880 52 905 40 950 44 C1000 48 1030 62 1085 58 C1135 54 1170 68 1225 64 C1255 62 1270 34 1290 16 C1312 -2 1345 4 1358 28 C1370 52 1392 84 1420 104 C1440 124 1470 160 1500 168 L1610 168 L1610 345 L1440 336 C1300 322 1180 304 1060 272 C940 240 820 204 700 164 C600 132 500 99 420 66 L360 60 Z" fill="#938474"/>
+  <g clip-path="url(#cliffClip)">
+    <path fill="#7f7164" d="M392 -10 L408 -10 L417 345 L401 345 Z M455 -10 L481 -10 L496 345 L470 345 Z M515 -10 L540 -10 L548 345 L523 345 Z M583 -10 L611 -10 L623 345 L595 345 Z M648 -10 L668 -10 L676 345 L656 345 Z M704 -10 L723 -10 L739 345 L720 345 Z M771 -10 L791 -10 L802 345 L782 345 Z M823 -10 L846 -10 L861 345 L838 345 Z M878 -10 L908 -10 L920 345 L890 345 Z M934 -10 L954 -10 L969 345 L949 345 Z M999 -10 L1027 -10 L1036 345 L1008 345 Z M1063 -10 L1093 -10 L1108 345 L1078 345 Z M1130 -10 L1152 -10 L1167 345 L1145 345 Z M1182 -10 L1200 -10 L1213 345 L1195 345 Z M1246 -10 L1270 -10 L1285 345 L1261 345 Z M1297 -10 L1314 -10 L1324 345 L1307 345 Z M1350 -10 L1369 -10 L1380 345 L1361 345 Z M1407 -10 L1430 -10 L1439 345 L1416 345 Z M1458 -10 L1488 -10 L1499 345 L1469 345 Z M1527 -10 L1545 -10 L1555 345 L1537 345 Z M1593 -10 L1612 -10 L1624 345 L1605 345 Z"/>
+    <path fill="#a99a89" d="M430 -10 L446 -10 L452 120 L436 120 Z M745 60 L760 60 L765 150 L750 150 Z M960 60 L975 60 L980 170 L965 170 Z M1170 80 L1182 80 L1186 200 L1174 200 Z M1320 40 L1336 40 L1340 150 L1324 150 Z"/>
+    <path fill="#6f6256" d="M380 50 C520 110 700 170 900 230 C1050 275 1250 310 1610 318 L1610 360 L380 360 Z"/>
+    <path fill="#5c5048" d="M1240 250 C1290 230 1360 226 1410 240 C1425 270 1426 300 1420 340 L1236 330 C1232 300 1232 272 1240 250 Z"/>
+    <path fill="none" stroke="#5d5046" stroke-width="4" stroke-linecap="round" d="M429 38 L432 140 M434 177 L437 239 M496 41 L499 161 M501 192 L504 255 M555 14 L558 109 M560 160 L563 249 M622 49 L625 144 M627 195 L630 301 M688 30 L691 138 M693 191 L696 301 M743 55 L746 164 M748 196 L751 288 M812 39 L815 123 M817 161 L820 239 M869 14 L872 138 M874 183 L877 269 M922 15 L925 142 M927 174 L930 259 M971 38 L974 164 M976 196 L979 294 M1037 51 L1040 173 M1042 222 L1045 319 M1106 28 L1109 119 M1111 164 L1114 254 M1166 35 L1169 137 M1171 181 L1174 255 M1221 12 L1224 114 M1226 159 L1229 267 M1289 61 L1292 141 M1294 177 L1297 273 M1324 35 L1327 107 M1329 158 L1332 265 M1391 49 L1394 128 M1396 178 L1399 257 M1448 61 L1451 166 M1453 225 L1456 313 M1500 44 L1503 129 M1505 174 L1508 257 M1559 48 L1562 126 M1564 176 L1567 267"/>
+    <path fill="none" stroke="#5d5046" stroke-width="4" stroke-linecap="round" d="M470 100 L520 108 M610 150 L660 156 M860 110 L905 118 M1010 140 L1060 146 M1190 160 L1240 166 M1340 180 L1385 186 M560 60 L600 64 M1120 230 L1160 236 M800 190 L840 196"/>
+  </g>
+  <path d="M360 -10 L740 -10 C760 22 790 52 836 52 C880 52 905 40 950 44 C1000 48 1030 62 1085 58 C1135 54 1170 68 1225 64 C1255 62 1270 34 1290 16 C1312 -2 1345 4 1358 28 C1370 52 1392 84 1420 104 C1440 124 1470 160 1500 168 L1610 168" fill="none" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <!-- moss clumps on the cliff -->
+  <use xlink:href="#moss" transform="translate(790 58) scale(0.9)"/>
+  <use xlink:href="#moss" transform="translate(940 52) scale(0.8)"/>
+  <use xlink:href="#moss" transform="translate(1110 66) scale(0.85)"/>
+  <use xlink:href="#moss" transform="translate(1262 70) scale(0.7)"/>
+  <use xlink:href="#moss" transform="translate(1392 110) scale(0.75)"/>
+  <use xlink:href="#moss" transform="translate(640 110) scale(0.8)"/>
+  <use xlink:href="#moss" transform="translate(860 150) scale(0.7)"/>
+  <use xlink:href="#moss" transform="translate(1030 190) scale(0.75)"/>
+  <use xlink:href="#moss" transform="translate(1200 210) scale(0.7)"/>
+  <use xlink:href="#moss" transform="translate(1340 160) scale(0.65)"/>
+  <use xlink:href="#moss" transform="translate(520 40) scale(0.75)"/>
+
+  <!-- the waterfall -->
+  <path d="M1424 160 C1470 152 1530 154 1578 164 C1582 222 1586 282 1596 340 L1414 340 C1420 282 1422 222 1424 160 Z" fill="#ffffff" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M1452 172 C1452 220 1450 270 1448 320 M1490 168 C1492 220 1494 270 1494 320 M1530 170 C1534 220 1538 270 1542 320 M1562 176 C1566 220 1570 270 1576 320" fill="none" stroke="#bfe6fb" stroke-width="7" stroke-linecap="round"/>
+  <path d="M1470 190 C1470 210 1469 230 1468 250 M1512 200 C1513 220 1514 240 1515 260" fill="none" stroke="#bfe6fb" stroke-width="5" stroke-linecap="round"/>
+  <path d="M1420 170 C1470 162 1530 164 1580 172 L1581 190 C1530 182 1470 180 1420 188 Z" fill="#bfe6fb"/>
+  <path d="M1404 150 C1468 136 1540 136 1610 148 L1610 172 C1540 162 1470 160 1406 174 C1398 166 1398 156 1404 150 Z" fill="#938474" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M1440 152 L1480 148 M1520 148 L1556 150" fill="none" stroke="#5d5046" stroke-width="4" stroke-linecap="round"/>
+  <use xlink:href="#moss" transform="translate(1590 146) scale(0.7)"/>
+  <use xlink:href="#moss" transform="translate(1500 142) scale(0.6)"/>
+
+  <!-- green slope under the cliff -->
+  <path d="M360 40 C500 99 600 132 700 164 C820 204 940 240 1060 272 C1180 304 1300 322 1440 336 L1440 540 L360 540 Z" fill="#5cb836" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <g fill="#6cc83f">
+    <path d="M560 170 C620 180 680 200 740 222 C700 230 640 220 580 196 Z"/>
+    <path d="M760 300 C830 296 900 310 960 330 C900 338 830 330 770 318 Z"/>
+    <path d="M980 286 C1030 292 1080 304 1120 318 C1080 322 1030 314 990 302 Z"/>
+    <path d="M600 330 C640 330 680 340 700 350 C660 356 620 350 600 342 Z"/>
+  </g>
+  <use xlink:href="#bush" transform="translate(560 168) scale(0.75)"/>
+  <use xlink:href="#bush" transform="translate(690 238) scale(0.7)"/>
+  <use xlink:href="#bush" transform="translate(810 272) scale(0.85)"/>
+  <use xlink:href="#bush" transform="translate(925 276) scale(0.7)"/>
+  <use xlink:href="#bush" transform="translate(1040 312) scale(0.65)"/>
+  <use xlink:href="#bush" transform="translate(585 420) scale(0.55)"/>
+  <use xlink:href="#bush" transform="translate(760 430) scale(0.5)"/>
+  <g>
+    <use xlink:href="#bloom" transform="translate(630 220) scale(0.5)" fill="#ffe14a" color="#f08a1a"/>
+    <use xlink:href="#bloom" transform="translate(745 280) scale(0.5)" fill="#ffffff" color="#ffc21a"/>
+    <use xlink:href="#bloom" transform="translate(880 230) scale(0.5)" fill="#ffe14a" color="#f08a1a"/>
+    <use xlink:href="#bloom" transform="translate(990 270) scale(0.5)" fill="#ffffff" color="#ffc21a"/>
+    <use xlink:href="#bloom" transform="translate(860 340) scale(0.45)" fill="#ff7fb0" color="#ffd84a"/>
+    <use xlink:href="#bloom" transform="translate(540 300) scale(0.45)" fill="#ffffff" color="#ffc21a"/>
+  </g>
+
+  <!-- dark stony slope on the left, dotted with moss -->
+  <path d="M-10 -10 L430 -10 C445 60 470 140 500 220 C530 300 560 390 590 500 L600 540 L-10 540 Z" fill="#6b5848" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <g fill="#8c7766" stroke="#26232e" stroke-width="3">
+    <ellipse cx="30" cy="150" rx="14" ry="9"/>
+    <ellipse cx="100" cy="110" rx="11" ry="7"/>
+    <ellipse cx="24" cy="262" rx="12" ry="8"/>
+    <ellipse cx="112" cy="250" rx="10" ry="7"/>
+    <ellipse cx="70" cy="400" rx="13" ry="8"/>
+    <ellipse cx="128" cy="360" rx="9" ry="6"/>
+    <ellipse cx="220" cy="40" rx="12" ry="7"/>
+    <ellipse cx="400" cy="28" rx="11" ry="7"/>
+    <ellipse cx="40" cy="20" rx="12" ry="7"/>
+    <ellipse cx="540" cy="350" rx="8" ry="6"/>
+  </g>
+  <use xlink:href="#moss" transform="translate(50 70)"/>
+  <use xlink:href="#moss" transform="translate(130 20) scale(0.8)"/>
+  <use xlink:href="#moss" transform="translate(70 200)"/>
+  <use xlink:href="#moss" transform="translate(30 330) scale(0.9)"/>
+  <use xlink:href="#moss" transform="translate(110 470)"/>
+  <use xlink:href="#moss" transform="translate(300 24) scale(0.8)"/>
+  <use xlink:href="#moss" transform="translate(470 40) scale(0.7)"/>
+  <use xlink:href="#moss" transform="translate(520 270) scale(0.6)"/>
+
+  <!-- pool below the falls -->
+  <path d="M1050 470 C1060 420 1120 362 1220 340 C1320 330 1450 334 1610 332 L1610 622 C1500 612 1380 592 1250 562 C1160 542 1090 512 1050 470 Z" fill="#4aa8e0" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M1150 372 C1250 350 1420 350 1610 352 L1610 384 C1420 378 1260 380 1140 398 Z" fill="#3b93cc"/>
+  <g fill="none" stroke="#a6dcf7" stroke-width="5" stroke-linecap="round">
+    <path d="M1110 430 h46 M1290 430 h56 M1170 480 h40 M1400 440 h70 M1520 470 h56 M1340 520 h50 M1440 560 h44 M1220 515 h36 M1540 540 h40 M1460 500 h36"/>
+    <path d="M1380 392 C1440 404 1560 404 1610 396"/>
+  </g>
+  <!-- spray at the foot of the falls -->
+  <path d="M1396 352 C1384 334 1404 316 1424 324 C1434 302 1470 302 1480 320 C1494 304 1530 306 1538 324 C1554 310 1590 316 1592 336 C1608 340 1610 358 1596 364 L1404 364 C1390 364 1386 356 1396 352 Z" fill="#ffffff" stroke="#26232e" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="#ffffff" stroke="#26232e" stroke-width="3">
+    <circle cx="1398" cy="304" r="7"/>
+    <circle cx="1384" cy="326" r="5"/>
+    <circle cx="1600" cy="300" r="6"/>
+    <circle cx="1460" cy="384" r="5"/>
+    <circle cx="1530" cy="380" r="6"/>
+  </g>
+  <!-- a white duck on the water -->
+  <g transform="translate(1235 396)" stroke="#26232e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-36 18 C-18 23 18 23 36 18" fill="none" stroke="#a6dcf7" stroke-width="5"/>
+    <path d="M-26 6 C-28 -6 -16 -10 -6 -8 L12 -8 C20 -8 26 -12 32 -18 C34 -4 30 14 4 15 C-14 16 -24 14 -26 6 Z" fill="#ffffff"/>
+    <path d="M-2 -2 C8 -6 18 -4 22 2 C14 8 4 8 -2 -2 Z" fill="#dfe6ee" stroke-width="3"/>
+    <path d="M-26 -23 L-39 -19 L-26 -14 Z" fill="#f6a623" stroke-width="3"/>
+    <circle cx="-17" cy="-20" r="11" fill="#ffffff"/>
+    <circle cx="-20" cy="-22" r="2.6" fill="#26232e" stroke="none"/>
+  </g>
+
+  <!-- the meadow -->
+  <path d="M-10 520 C150 510 350 500 560 492 C760 486 900 480 1050 470 C1090 512 1160 542 1250 562 C1380 592 1500 612 1610 622 L1610 1210 L-10 1210 Z" fill="#a9cf45" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <use xlink:href="#rock" transform="translate(1070 482) scale(0.55)"/>
+  <use xlink:href="#rock" transform="translate(1112 506) scale(0.4)"/>
+  <use xlink:href="#rock" transform="translate(1585 626) scale(0.45)"/>
+  <g fill="#97bd38">
+    <path d="M-10 600 C40 592 100 604 150 596 L150 626 C100 634 40 622 -10 630 Z"/>
+    <path d="M780 560 C860 552 940 566 1020 556 L1020 584 C940 594 860 580 780 588 Z"/>
+    <path d="M1250 690 C1330 682 1420 698 1500 690 L1500 716 C1420 724 1330 708 1250 716 Z"/>
+    <path d="M820 1150 C900 1140 1000 1158 1100 1146 L1100 1180 C1000 1192 900 1176 820 1186 Z"/>
+    <path d="M1180 960 C1260 952 1360 968 1450 958 L1450 988 C1360 998 1260 982 1180 990 Z"/>
+    <path d="M1300 1100 C1380 1092 1480 1108 1610 1096 L1610 1126 C1480 1136 1380 1122 1300 1130 Z"/>
+    <path d="M1520 790 C1550 784 1580 794 1610 788 L1610 816 C1580 822 1550 812 1520 818 Z"/>
+    <path d="M880 640 C930 634 980 644 1030 638 L1030 660 C980 666 930 656 880 662 Z"/>
+  </g>
+  <g stroke="#6f9a28">
+    <use xlink:href="#tuft" transform="translate(40 566)"/>
+    <use xlink:href="#tuft" transform="translate(120 650)"/>
+    <use xlink:href="#tuft" transform="translate(50 720)"/>
+    <use xlink:href="#tuft" transform="translate(740 620)"/>
+    <use xlink:href="#tuft" transform="translate(860 700)"/>
+    <use xlink:href="#tuft" transform="translate(960 610)"/>
+    <use xlink:href="#tuft" transform="translate(1075 650)"/>
+    <use xlink:href="#tuft" transform="translate(1560 700)"/>
+    <use xlink:href="#tuft" transform="translate(1575 860)"/>
+    <use xlink:href="#tuft" transform="translate(1110 1000)"/>
+    <use xlink:href="#tuft" transform="translate(1260 1060)"/>
+    <use xlink:href="#tuft" transform="translate(1400 960)"/>
+    <use xlink:href="#tuft" transform="translate(1530 960)"/>
+    <use xlink:href="#tuft" transform="translate(860 1110)"/>
+    <use xlink:href="#tuft" transform="translate(990 1080)"/>
+    <use xlink:href="#tuft" transform="translate(940 1190)"/>
+    <use xlink:href="#tuft" transform="translate(1150 1190)"/>
+    <use xlink:href="#tuft" transform="translate(1330 1180)"/>
+    <use xlink:href="#tuft" transform="translate(1570 1190)"/>
+    <use xlink:href="#tuft" transform="translate(1380 1060)"/>
+  </g>
+  <g>
+    <use xlink:href="#bloom" transform="translate(70 620)" fill="#ffffff" color="#ffc21a"/>
+    <use xlink:href="#bloom" transform="translate(130 700) scale(0.9)" fill="#ffd84a" color="#f08a1a"/>
+    <use xlink:href="#bloom" transform="translate(800 650) scale(0.9)" fill="#ff7fb0" color="#ffd84a"/>
+    <use xlink:href="#bloom" transform="translate(1040 715) scale(0.9)" fill="#ffffff" color="#ffc21a"/>
+    <use xlink:href="#bloom" transform="translate(1580 770)" fill="#ffd84a" color="#f08a1a"/>
+    <use xlink:href="#bloom" transform="translate(1545 905)" fill="#ffffff" color="#ffc21a"/>
+    <use xlink:href="#bloom" transform="translate(880 1060)" fill="#ffffff" color="#ffc21a"/>
+    <use xlink:href="#bloom" transform="translate(1040 1030)" fill="#ffd84a" color="#f08a1a"/>
+    <use xlink:href="#bloom" transform="translate(1185 1015)" fill="#ff7fb0" color="#ffd84a"/>
+    <use xlink:href="#bloom" transform="translate(1330 935)" fill="#ffffff" color="#ffc21a"/>
+    <use xlink:href="#bloom" transform="translate(1330 1040)" fill="#ffd84a" color="#f08a1a"/>
+    <use xlink:href="#bloom" transform="translate(1560 1030)" fill="#ff7fb0" color="#ffd84a"/>
+    <use xlink:href="#bloom" transform="translate(1240 1140)" fill="#ffffff" color="#ffc21a"/>
+    <use xlink:href="#bloom" transform="translate(1420 1170)" fill="#ffffff" color="#ffc21a"/>
+    <use xlink:href="#bloom" transform="translate(1040 1150)" fill="#ff7fb0" color="#ffd84a"/>
+    <use xlink:href="#bloom" transform="translate(880 1170) scale(0.9)" fill="#ffd84a" color="#f08a1a"/>
+  </g>
+  <!-- a rock with a little bird in the corner -->
+  <use xlink:href="#rock" transform="translate(1470 1100)"/>
+  <g transform="translate(1468 1068)" stroke="#26232e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-4 -6 L-6 8 M8 -6 L8 8" fill="none" stroke="#e0862a"/>
+    <path d="M30 -28 L56 -40 L52 -18 Z" fill="#7a5230"/>
+    <ellipse cx="6" cy="-24" rx="30" ry="22" fill="#c8873e"/>
+    <path d="M-20 -16 C-10 -2 14 0 28 -10 C14 -8 -4 -10 -20 -16 Z" fill="#f6e2c0" stroke-width="3"/>
+    <path d="M4 -30 C16 -42 34 -38 40 -26 C30 -18 14 -18 4 -30 Z" fill="#9c6430" stroke-width="3"/>
+    <path d="M-30 -46 L-45 -42 L-30 -37 Z" fill="#f6a623" stroke-width="3"/>
+    <circle cx="-17" cy="-44" r="15" fill="#c8873e"/>
+    <circle cx="-21" cy="-46" r="3.6" fill="#26232e" stroke="none"/>
+    <circle cx="-20" cy="-47.5" r="1.3" fill="#ffffff" stroke="none"/>
+  </g>
+  <!-- a blue butterfly -->
+  <g transform="translate(1160 1090) rotate(12)" stroke="#26232e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0 -4 C-18 -36 -50 -32 -45 -8 C-41 4 -18 4 0 -4 Z" fill="#4f8ff0"/>
+    <path d="M0 2 C-20 6 -36 26 -22 32 C-11 36 -2 20 0 2 Z" fill="#8bb8ff"/>
+    <path d="M0 -4 C18 -36 50 -32 45 -8 C41 4 18 4 0 -4 Z" fill="#4f8ff0"/>
+    <path d="M0 2 C20 6 36 26 22 32 C11 36 2 20 0 2 Z" fill="#8bb8ff"/>
+    <ellipse cx="0" cy="2" rx="4.5" ry="18" fill="#26232e"/>
+    <path d="M-2 -14 C-5 -25 -10 -30 -16 -32 M2 -14 C5 -25 10 -30 16 -32" fill="none" stroke-width="3"/>
+    <circle cx="-27" cy="-14" r="5" fill="#ffffff" stroke-width="3"/>
+    <circle cx="27" cy="-14" r="5" fill="#ffffff" stroke-width="3"/>
+  </g>
+
+  <!-- soft shadows under the guests -->
+  <g fill="#26232e" opacity="0.16">
+    <ellipse cx="646" cy="552" rx="62" ry="8"/>
+    <ellipse cx="945" cy="582" rx="130" ry="9"/>
+    <ellipse cx="1150" cy="692" rx="44" ry="7"/>
+    <ellipse cx="1318" cy="627" rx="34" ry="6"/>
+    <ellipse cx="1500" cy="650" rx="72" ry="8"/>
+  </g>
+
+  <!-- A: man in a grey shirt -->
+  <g transform="translate(622 548) scale(0.9)">
+    <use xlink:href="#shoes"/>
+    <use xlink:href="#trousers" fill="#3d4a6b"/>
+    <use xlink:href="#neck"/>
+    <use xlink:href="#torso" fill="#8c93a3"/>
+    <path d="M-9 -170 L0 -158 L9 -170" fill="none" stroke="#26232e" stroke-width="3" stroke-linejoin="round"/>
+    <use xlink:href="#arms" color="#8c93a3"/>
+    <g transform="translate(0 -196)"><use xlink:href="#head"/><use xlink:href="#hairShort" fill="#3a2a22"/><use xlink:href="#face"/></g>
+  </g>
+  <!-- B: woman in a red dress -->
+  <g transform="translate(670 553) scale(0.9)">
+    <use xlink:href="#slippers"/>
+    <g transform="translate(0 -196)"><use xlink:href="#hairLongBack" fill="#6e4424"/></g>
+    <use xlink:href="#neck"/>
+    <use xlink:href="#dress" fill="#cc2232"/>
+    <path d="M-10 -100 C-14 -70 -18 -40 -20 -10 M12 -90 C14 -60 16 -30 18 -10" fill="none" stroke="#9e1622" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M-10 -169 C-6 -158 6 -158 10 -169 Z" fill="#f8cda6" stroke="#26232e" stroke-width="3" stroke-linejoin="round"/>
+    <use xlink:href="#arms" color="#f8cda6"/>
+    <g transform="translate(0 -196)"><use xlink:href="#head"/><use xlink:href="#hairLongFront" fill="#6e4424"/><use xlink:href="#face"/></g>
+  </g>
+
+  <!-- D: grey-haired man in a dark suit (behind) -->
+  <g transform="translate(915 572)">
+    <use xlink:href="#shoes"/>
+    <use xlink:href="#trousers" fill="#3a3848"/>
+    <use xlink:href="#neck"/>
+    <use xlink:href="#torso" fill="#3a3848"/>
+    <path d="M-10 -170 L0 -140 L10 -170 Z" fill="#ffffff" stroke="#26232e" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M0 -166 L-4 -154 L0 -142 L4 -154 Z" fill="#f2a33a" stroke="#26232e" stroke-width="2.5" stroke-linejoin="round"/>
+    <use xlink:href="#arms" color="#3a3848"/>
+    <g transform="translate(0 -196)"><use xlink:href="#head"/><use xlink:href="#hairShort" fill="#d2cfd8"/><use xlink:href="#face"/></g>
+  </g>
+  <!-- C: grey-haired woman in a rose-red dress -->
+  <g transform="translate(860 576)">
+    <use xlink:href="#slippers"/>
+    <g transform="translate(0 -196)"><use xlink:href="#hairBobBack" fill="#d2cfd8"/></g>
+    <use xlink:href="#neck"/>
+    <use xlink:href="#dress" fill="#e23a6e"/>
+    <path d="M-10 -100 C-14 -70 -18 -40 -22 -10 M10 -96 C14 -66 18 -36 22 -10 M0 -104 V-10" fill="none" stroke="#b82a56" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M-12 -169 L0 -154 L12 -169 Z" fill="#f8cda6" stroke="#26232e" stroke-width="3" stroke-linejoin="round"/>
+    <use xlink:href="#arms" color="#f8cda6"/>
+    <g transform="translate(0 -196)"><use xlink:href="#head"/><use xlink:href="#hairLongFront" fill="#d2cfd8"/><use xlink:href="#face"/></g>
+  </g>
+  <!-- E: woman in a royal-blue dress with her hair in a bun -->
+  <g transform="translate(965 580)">
+    <use xlink:href="#slippers"/>
+    <use xlink:href="#neck"/>
+    <use xlink:href="#dress" fill="#2f5fd0"/>
+    <path d="M-10 -100 C-14 -70 -18 -40 -22 -10 M12 -96 C15 -66 18 -36 22 -10" fill="none" stroke="#2448a8" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M-9 -170 C-5 -161 5 -161 9 -170 Z" fill="#f8cda6" stroke="#26232e" stroke-width="3" stroke-linejoin="round"/>
+    <use xlink:href="#arms" color="#2f5fd0"/>
+    <g transform="translate(0 -196)">
+      <circle cx="0" cy="-36" r="11" fill="#b8864a" stroke="#26232e" stroke-width="3.5"/>
+      <use xlink:href="#head"/><use xlink:href="#hairCap" fill="#b8864a"/><use xlink:href="#face"/>
+    </g>
+  </g>
+  <!-- F: man in a red shirt and black waistcoat -->
+  <g transform="translate(1030 582)">
+    <use xlink:href="#shoes"/>
+    <use xlink:href="#trousers" fill="#2e2c3a"/>
+    <use xlink:href="#neck"/>
+    <use xlink:href="#torso" fill="#b3263a"/>
+    <path d="M-23 -168 C-27 -140 -27 -118 -24 -96 L24 -96 C27 -118 27 -140 23 -168 L9 -168 L0 -136 L-9 -168 Z" fill="#2b2936" stroke="#26232e" stroke-width="4" stroke-linejoin="round"/>
+    <g fill="#77758c"><circle cx="0" cy="-124" r="2.6"/><circle cx="0" cy="-112" r="2.6"/><circle cx="0" cy="-100" r="2.6"/></g>
+    <use xlink:href="#arms" color="#b3263a"/>
+    <g transform="translate(0 -196)"><use xlink:href="#head"/><use xlink:href="#hairShort" fill="#3a2a22"/><use xlink:href="#face"/></g>
+  </g>
+
+  <!-- G: man in a black shirt with an orange buttonhole flower -->
+  <g transform="translate(1150 690) scale(1.25)">
+    <use xlink:href="#shoes"/>
+    <use xlink:href="#trousers" fill="#6b7388"/>
+    <use xlink:href="#neck"/>
+    <use xlink:href="#torso" fill="#33313f"/>
+    <path d="M-12 -169 L-3 -156 L0 -166 Z M12 -169 L3 -156 L0 -166 Z" fill="#45435a" stroke="#26232e" stroke-width="3" stroke-linejoin="round"/>
+    <g fill="#77758c"><circle cx="0" cy="-146" r="2.2"/><circle cx="0" cy="-132" r="2.2"/><circle cx="0" cy="-118" r="2.2"/><circle cx="0" cy="-104" r="2.2"/></g>
+    <g stroke="#26232e" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M-14 -146 C-22 -150 -26 -144 -24 -140 C-20 -138 -16 -140 -14 -146 Z" fill="#3f9b3a"/>
+      <circle cx="-14" cy="-152" r="4.5" fill="#f28a1e"/>
+      <circle cx="-9" cy="-148" r="4.5" fill="#f28a1e"/>
+      <circle cx="-15" cy="-145" r="4" fill="#e0412f"/>
+    </g>
+    <use xlink:href="#arms" color="#33313f"/>
+    <g transform="translate(0 -196)"><use xlink:href="#head"/><use xlink:href="#hairShort" fill="#3a2a22"/><use xlink:href="#face"/></g>
+  </g>
+
+  <!-- H: woman in an olive jacket -->
+  <g transform="translate(1318 625) scale(1.05)">
+    <g fill="#7a4a2a"><ellipse cx="-13" cy="-4" rx="11" ry="6"/><ellipse cx="13" cy="-4" rx="11" ry="6"/></g>
+    <use xlink:href="#trousers" fill="#3f5d8e"/>
+    <g transform="translate(0 -196)"><use xlink:href="#hairLongBack" fill="#3a2a22"/></g>
+    <use xlink:href="#neck"/>
+    <use xlink:href="#torso" fill="#2b2936"/>
+    <path d="M-28 -166 C-32 -140 -30 -118 -25 -94 L-8 -94 L-8 -150 L-15 -170 Z M28 -166 C32 -140 30 -118 25 -94 L8 -94 L8 -150 L15 -170 Z" fill="#7a8540" stroke="#26232e" stroke-width="4" stroke-linejoin="round"/>
+    <use xlink:href="#arms" color="#7a8540"/>
+    <g transform="translate(0 -196)"><use xlink:href="#head"/><use xlink:href="#hairLongFront" fill="#3a2a22"/><use xlink:href="#face"/></g>
+  </g>
+
+  <!-- I: the bride with an orange bouquet -->
+  <g transform="translate(1500 645) scale(1.1)">
+    <g transform="translate(0 -196)"><use xlink:href="#hairLongBack" fill="#3a2a22"/></g>
+    <use xlink:href="#neck"/>
+    <path d="M-24 -170 C-12 -176 12 -176 24 -170 L23 -148 L-23 -148 Z" fill="#f8cda6" stroke="#26232e" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M-21 -156 C-12 -150 -6 -152 0 -158 C6 -152 12 -150 21 -156 C23 -142 23 -128 21 -114 C40 -86 54 -44 60 -4 C20 4 -20 4 -60 -4 C-54 -44 -40 -86 -21 -114 C-23 -128 -23 -142 -21 -156 Z" fill="#ffffff" stroke="#26232e" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M10 -110 C22 -80 32 -42 36 -2 L57 -5 C51 -44 38 -84 21 -112 Z" fill="#e3e8f1"/>
+    <path d="M-21 -114 C-8 -108 8 -108 21 -114" fill="none" stroke="#26232e" stroke-width="3"/>
+    <path d="M-18 -60 C-20 -40 -24 -20 -28 -2 M16 -64 C18 -44 20 -24 22 -2" fill="none" stroke="#c9d2dc" stroke-width="3.5" stroke-linecap="round"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M-24 -160 C-34 -138 -28 -114 -12 -106 M24 -160 C34 -138 28 -114 12 -106" stroke="#26232e" stroke-width="19"/>
+      <path d="M-24 -160 C-34 -138 -28 -114 -12 -106 M24 -160 C34 -138 28 -114 12 -106" stroke="#f8cda6" stroke-width="11"/>
+    </g>
+    <g stroke="#26232e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-4 -96 L-6 -78 M0 -96 V-76 M4 -96 L6 -78" fill="none" stroke="#3d8a2a" stroke-width="4"/>
+      <path d="M-14 -102 C-26 -104 -30 -96 -26 -92 C-20 -90 -16 -96 -14 -102 Z" fill="#3f9b3a"/>
+      <path d="M14 -102 C26 -104 30 -96 26 -92 C20 -90 16 -96 14 -102 Z" fill="#3f9b3a"/>
+      <circle cx="-9" cy="-114" r="7" fill="#f28a1e"/>
+      <circle cx="9" cy="-114" r="7" fill="#f28a1e"/>
+      <circle cx="0" cy="-120" r="7" fill="#e0412f"/>
+      <circle cx="-11" cy="-101" r="7" fill="#e0412f"/>
+      <circle cx="11" cy="-101" r="7" fill="#f6b23a"/>
+      <circle cx="0" cy="-106" r="7.5" fill="#f28a1e"/>
+      <circle cx="0" cy="-95" r="6" fill="#f6b23a"/>
+    </g>
+    <g transform="translate(0 -196)">
+      <use xlink:href="#head"/><use xlink:href="#hairLongFront" fill="#3a2a22"/><use xlink:href="#face"/>
+      <g stroke="#26232e" stroke-width="2.5"><circle cx="18" cy="-22" r="5" fill="#ffffff"/><circle cx="18" cy="-22" r="2" fill="#ffc21a" stroke="none"/></g>
+    </g>
+  </g>
+
+  <!-- ===== THE YOUNG MAN IN FRONT ===== -->
+  <!-- jacket body -->
+  <path d="M-10 742 C60 700 160 664 250 646 L420 642 C500 650 570 662 630 680 C700 720 760 800 790 900 L805 1210 L-10 1210 Z" fill="#45435a" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M-10 770 C60 728 140 698 210 684 C150 712 80 748 10 800 L-10 812 Z" fill="#55536b"/>
+  <path d="M60 830 C80 910 92 1010 86 1110 M150 900 C160 960 162 1020 158 1080" fill="none" stroke="#5c5a72" stroke-width="5" stroke-linecap="round"/>
+  <path d="M28 1086 L168 1062 L174 1094 L34 1118 Z" fill="#504e66" stroke="#26232e" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M590 1148 L720 1166 L716 1198 L586 1180 Z" fill="#504e66" stroke="#26232e" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M640 1010 C660 1050 672 1090 676 1130" fill="none" stroke="#5c5a72" stroke-width="5" stroke-linecap="round"/>
+  <!-- black shirt -->
+  <path d="M250 646 L420 642 C450 760 500 960 560 1210 L240 1210 C228 1000 225 800 250 646 Z" fill="#2b2936" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M330 700 C336 860 346 1040 360 1210" fill="none" stroke="#3d3b4c" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#5d5b72" stroke="#26232e" stroke-width="3">
+    <circle cx="333" cy="760" r="7"/><circle cx="338" cy="860" r="7"/><circle cx="344" cy="960" r="7"/><circle cx="350" cy="1060" r="7"/><circle cx="356" cy="1160" r="7"/>
+  </g>
+  <!-- lapels -->
+  <path d="M252 648 L238 1000 C220 930 200 860 182 800 L205 782 L186 752 C205 710 228 675 252 648 Z" fill="#504e66" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M420 644 C440 720 470 840 505 960 C520 900 545 840 582 800 L556 784 L578 750 C530 710 480 670 420 644 Z" fill="#504e66" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M534 826 L556 814" fill="none" stroke="#2b2936" stroke-width="6" stroke-linecap="round"/>
+  <!-- collar, neck -->
+  <path d="M262 604 C300 588 360 588 398 604 L404 650 L256 650 Z" fill="#2b2936" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M272 540 L272 652 C300 676 360 676 388 652 L388 540 Z" fill="#f8cda6" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M274 588 C300 608 360 608 386 588 L386 618 C360 634 300 634 274 618 Z" fill="#eab48c"/>
+  <path d="M268 654 C300 682 360 682 392 654" fill="none" stroke="#26232e" stroke-width="6" stroke-linecap="round"/>
+  <path d="M274 598 L300 668 L314 712 L246 694 C242 662 254 626 274 598 Z" fill="#33313f" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M386 598 L360 668 L346 712 L414 694 C418 662 406 626 386 598 Z" fill="#33313f" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- his open hand, palm to the camera (drawn before the sleeve) -->
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M1318 728 L1398 614 M1342 768 L1500 692 M1350 808 L1497 772" stroke="#26232e" stroke-width="58"/>
+    <path d="M1342 846 L1448 858" stroke="#26232e" stroke-width="50"/>
+    <path d="M1182 800 C1200 740 1222 680 1248 618" stroke="#26232e" stroke-width="62"/>
+  </g>
+  <path d="M1135 770 C1200 722 1278 692 1335 700 C1385 742 1396 810 1376 852 C1330 884 1262 900 1218 888 C1180 860 1150 820 1135 770 Z" fill="#f8cda6" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#f8cda6">
+    <path d="M1318 728 L1398 614 M1342 768 L1500 692 M1350 808 L1497 772" stroke-width="46"/>
+    <path d="M1342 846 L1448 858" stroke-width="38"/>
+    <path d="M1182 800 C1200 740 1222 680 1248 618" stroke-width="50"/>
+  </g>
+  <g fill="none" stroke="#e0a47c" stroke-width="4" stroke-linecap="round">
+    <path d="M1344 670 L1364 684 M1368 636 L1388 650"/>
+    <path d="M1407 722 L1419 746 M1454 699 L1466 723"/>
+    <path d="M1413 780 L1419 804 M1457 769 L1463 793"/>
+    <path d="M1396 842 L1394 862 M1428 846 L1426 866"/>
+    <path d="M1221 655 L1243 665"/>
+    <path d="M1290 738 C1244 760 1216 806 1214 862"/>
+  </g>
+  <!-- shirt cuff and jacket sleeve -->
+  <path d="M1113 768 L1136 752 L1222 886 L1200 902 Z" fill="#2b2936" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M572 664 C700 670 830 722 920 760 C990 785 1060 780 1115 765 L1200 900 C1100 950 990 1010 930 1040 C860 1075 790 1100 740 1120 C690 990 630 830 572 664 Z" fill="#45435a" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M620 680 C730 690 840 734 912 772 C830 766 730 726 634 706 Z" fill="#55536b"/>
+  <path d="M1000 790 C1050 788 1090 782 1112 776 L1124 796 C1090 806 1050 808 1004 808 Z" fill="#55536b"/>
+  <g fill="none" stroke="#5c5a72" stroke-width="5" stroke-linecap="round">
+    <path d="M900 800 C918 838 922 880 912 920 M952 812 C962 840 964 862 956 884"/>
+    <path d="M820 1062 C858 1034 890 1014 924 1004 M1040 900 C1080 880 1120 860 1150 850"/>
+    <path d="M700 820 C730 880 750 950 756 1010"/>
+  </g>
+
+  <!-- his head -->
+  <g stroke="#26232e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="156" cy="425" rx="26" ry="40" fill="#f8cda6"/>
+    <ellipse cx="504" cy="425" rx="26" ry="40" fill="#f8cda6"/>
+    <path d="M164 404 C148 414 148 440 162 450 M496 404 C512 414 512 440 498 450" fill="none" stroke-width="4"/>
+    <ellipse cx="330" cy="395" rx="178" ry="196" fill="#f8cda6"/>
+    <!-- hair -->
+    <path d="M148 404 C130 340 126 272 146 222 C140 196 142 172 152 150 C164 160 172 166 180 170 C182 140 190 112 204 94 C214 104 226 112 240 118 C248 92 262 72 282 58 C292 72 304 84 318 92 C330 70 346 54 366 44 C376 60 388 76 400 86 C414 72 432 62 452 58 C458 74 466 88 476 100 C496 96 520 98 540 108 C536 122 534 134 534 144 C556 150 574 166 586 190 C574 196 566 202 560 210 C574 252 566 306 544 344 C534 362 524 384 514 404 C508 376 504 352 500 334 C486 330 466 312 456 286 C456 298 454 306 452 314 C436 312 410 296 398 268 C398 280 396 288 394 296 C376 292 350 280 338 254 C338 266 336 274 334 282 C316 278 292 268 280 246 C280 256 278 264 276 272 C258 270 236 264 226 248 C214 256 202 262 194 270 C186 310 180 360 178 404 Z" fill="#b07a3c"/>
+    <path d="M150 396 C132 336 130 272 148 228 C150 290 160 350 176 396 Z" fill="#8f5d2c" stroke="none"/>
+    <path d="M556 214 C568 258 560 306 540 340 C530 356 522 372 514 390 C510 366 506 348 502 336 C524 300 540 260 548 216 Z" fill="#8f5d2c" stroke="none"/>
+    <path d="M214 132 C244 104 284 84 326 78 C296 96 266 118 240 148 Z" fill="#dcae5e" stroke="none"/>
+    <path d="M380 76 C424 74 470 90 506 118 C468 106 428 100 392 102 Z" fill="#dcae5e" stroke="none"/>
+    <path d="M290 186 C334 168 386 166 430 180 C388 184 346 196 312 214 Z" fill="#dcae5e" stroke="none"/>
+    <path d="M214 214 C252 196 292 206 318 240 M290 140 C346 128 400 150 432 206 M404 122 C456 124 500 164 520 226 M176 236 C188 212 204 196 226 188 M346 214 C384 212 420 228 444 262" fill="none" stroke="#8f5d2c" stroke-width="5"/>
+    <!-- eyebrows, nose -->
+    <path d="M232 350 C250 338 280 336 300 344 M360 344 C380 336 410 338 428 350" fill="none" stroke="#8a5a2e" stroke-width="10"/>
+    <path d="M322 425 C312 448 330 458 346 448" fill="none" stroke-width="6"/>
+  </g>
+  <g>
+    <ellipse cx="268" cy="396" rx="17" ry="24" fill="#26232e"/>
+    <ellipse cx="392" cy="396" rx="17" ry="24" fill="#26232e"/>
+    <circle cx="274" cy="386" r="7" fill="#ffffff"/>
+    <circle cx="398" cy="386" r="7" fill="#ffffff"/>
+    <ellipse cx="222" cy="462" rx="30" ry="18" fill="#f6a08e"/>
+    <ellipse cx="438" cy="462" rx="30" ry="18" fill="#f6a08e"/>
+    <path d="M268 480 C300 494 360 494 392 480 C386 546 274 546 268 480 Z" fill="#7d2432" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M276 484 C305 496 355 496 384 484 L379 500 C352 506 308 506 281 500 Z" fill="#ffffff"/>
+    <path d="M302 527 C318 516 342 516 358 527 C346 535 314 535 302 527 Z" fill="#f07474"/>
+  </g>
+</svg>

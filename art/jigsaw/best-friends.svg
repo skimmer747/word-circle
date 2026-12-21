@@ -1,0 +1,347 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1200" viewBox="0 0 1600 1200">
+  <defs>
+    <!-- granny squares for the crocheted blanket -->
+    <g id="gsq1"><rect width="70" height="70" fill="#fff5dc" stroke="#26232e" stroke-width="3"/><rect x="9" y="9" width="52" height="52" rx="5" fill="#e8343a"/><rect x="22" y="22" width="26" height="26" rx="4" fill="#ffd23f" stroke="#26232e" stroke-width="3"/></g>
+    <g id="gsq2"><rect width="70" height="70" fill="#fff5dc" stroke="#26232e" stroke-width="3"/><rect x="9" y="9" width="52" height="52" rx="5" fill="#3a7fd8"/><rect x="22" y="22" width="26" height="26" rx="4" fill="#ff7eb6" stroke="#26232e" stroke-width="3"/></g>
+    <g id="gsq3"><rect width="70" height="70" fill="#fff5dc" stroke="#26232e" stroke-width="3"/><rect x="9" y="9" width="52" height="52" rx="5" fill="#4caf50"/><rect x="22" y="22" width="26" height="26" rx="4" fill="#ffffff" stroke="#26232e" stroke-width="3"/></g>
+    <g id="gsq4"><rect width="70" height="70" fill="#fff5dc" stroke="#26232e" stroke-width="3"/><rect x="9" y="9" width="52" height="52" rx="5" fill="#ffd23f"/><rect x="22" y="22" width="26" height="26" rx="4" fill="#e8343a" stroke="#26232e" stroke-width="3"/></g>
+    <g id="gsq5"><rect width="70" height="70" fill="#fff5dc" stroke="#26232e" stroke-width="3"/><rect x="9" y="9" width="52" height="52" rx="5" fill="#9b59b6"/><rect x="22" y="22" width="26" height="26" rx="4" fill="#6fd3e8" stroke="#26232e" stroke-width="3"/></g>
+    <!-- flat locks of fur, light and dark -->
+    <path id="lockL" d="M0 0 C16 -16 52 -22 84 -10 C62 -10 40 -2 28 10 C18 4 8 2 0 0 Z" fill="#f9d48a"/>
+    <path id="lockD" d="M0 0 C16 -16 52 -22 84 -10 C62 -10 40 -2 28 10 C18 4 8 2 0 0 Z" fill="#dc9636"/>
+    <!-- a tufting button -->
+    <circle id="tuft" r="9" fill="#e3c98f" stroke="#26232e" stroke-width="3"/>
+
+    <clipPath id="backClip"><path d="M-10 -10 L1620 -10 L1620 306 C1430 312 1250 322 1060 345 L-10 400 Z"/></clipPath>
+    <clipPath id="seatClip"><path d="M-10 400 L1060 345 C1250 322 1430 312 1620 306 L1620 400 L1205 1230 L-10 1230 Z"/></clipPath>
+    <clipPath id="navyClip"><path d="M1620 752 L1381 1230 L1620 1230 Z"/></clipPath>
+    <clipPath id="redClip"><path d="M1620 630 L1320 1230 L1365 1230 L1620 720 Z"/></clipPath>
+    <clipPath id="pillowClip"><path d="M-165 -140 C-60 -120 60 -120 165 -145 C148 -50 148 50 168 145 C60 125 -60 125 -165 150 C-146 50 -146 -50 -165 -140 Z"/></clipPath>
+    <clipPath id="afghanClip"><path d="M-30 270 L260 270 L260 852 Q242 884 224 852 Q206 884 188 852 Q170 884 152 852 Q134 884 116 852 Q98 884 80 852 Q62 884 44 852 Q26 884 8 852 Q-10 884 -28 852 Z"/></clipPath>
+    <clipPath id="tailClip"><path d="M960 110 C1014.8 91.7 1078 79.7 1142.8 74.4 Q1150.6 57.4 1171.3 50.6 Q1170.6 67.2 1178 72.2 Q1186.4 55.5 1207.4 49.5 Q1206 66.1 1213.2 71.4 C1235.5 71.3 1257.7 71.9 1279.5 73.5 Q1289.8 57.8 1311.4 54.2 Q1308.1 70.5 1314.6 76.6 Q1325.6 61.5 1347.3 58.9 Q1343.3 75 1349.6 81.4 C1356.5 82.5 1363.3 83.7 1370 85 C1386.2 88.1 1401.7 91.7 1416.5 95.9 Q1428.6 82.4 1447.3 82.6 Q1440.9 97.8 1445 104.9 Q1457.9 92.2 1476.6 93.7 Q1469.2 108.5 1472.7 115.8 C1484.1 120.7 1494.9 126.1 1504.8 131.7 Q1518.4 122.6 1534.4 126.8 Q1525.2 138.7 1527 145.8 Q1541.5 138.2 1556.9 144.1 Q1546.5 155 1547.5 162.2 C1558.9 172.5 1568.1 183.5 1575 195 C1588 218 1572 234 1550 228 Q1544 254 1516 248 Q1500 274 1470 260 Q1450 284 1420 268 Q1396 288 1366 270 Q1338 288 1310 268 Q1282 286 1254 266 Q1226 282 1200 262 Q1172 276 1148 254 Q1118 266 1096 242 L1070 230 Z"/></clipPath>
+    <clipPath id="bodyClip"><path d="M360 960 C330 940 297.4 907.4 269.3 866.1 Q245.1 863.4 221.7 836.6 Q240 829.2 239.7 815.8 Q216 810 196.4 780.3 Q215.5 775.4 217 762.1 C212.3 748.4 208.3 734.4 205 720 C202.3 708.3 199.9 696.3 197.8 684.1 Q175 672.4 163.3 638.5 Q184.5 638.5 189.9 626 Q168.1 612.5 159.2 577.7 Q180.3 579.5 186.6 567.4 C186.4 547.9 187 528.3 188.6 508.8 Q169.8 491.5 167.6 455.7 Q188 461.4 196.6 450.7 Q180 431.2 182.2 395.4 Q201.8 403.6 211.5 394.1 C215.5 382.5 220 371.1 225 360 C232.9 342.7 242.1 325.9 252.5 309.7 Q245.8 283.7 264.4 247.4 Q279.1 262.7 292.8 256.2 Q289.6 229.5 312.9 196 Q325.5 213.2 339.9 208.6 C354.1 196 369 183.9 384.5 172.5 Q384.4 149.1 406.5 126.5 Q415.2 144.1 427.4 143.7 Q429.1 120.4 452.9 99.5 Q460.3 117.8 472.5 118.4 C481.5 113.7 490.7 109.3 500 105 C523.7 95.1 548.2 86.8 573.2 80 Q582.4 59.4 612.8 46.4 Q614.2 64.5 626.1 68 Q636.9 48.3 668.3 37.7 Q668.1 55.9 679.7 60.3 C748.1 53.4 816.8 56.8 880 70 C969.1 87.8 1042.4 137.4 1075 204.7 Q1092.7 204.5 1103.6 216.9 Q1087.8 221.9 1084.6 228.7 C1084.7 229.1 1084.9 229.6 1085 230 C1085.3 231 1085.5 232 1085.7 233.1 Q1106.2 241.4 1115.1 265.6 Q1095.5 265.4 1089.9 274.4 Q1107.2 288.1 1109.1 313.7 Q1090.3 308.2 1082.4 315.1 C1074.2 338.6 1059.4 357.8 1040 370 C980 400 900 390 850 420 C810 450 790 520 790 600 L780 720 L640 980 Z"/></clipPath>
+    <clipPath id="legClip"><path d="M1200 560 C1280 575 1340 620 1396 696 L1360 780 Q1334 792 1316 772 Q1296 794 1272 770 Q1250 788 1230 762 Q1206 776 1190 748 Q1166 756 1150 730 L1150 600 Z"/></clipPath>
+    <clipPath id="catClip"><path d="M795 480 C815 390 920 335 1040 332 C1160 330 1250 390 1274 480 C1294 560 1274 650 1228 716 C1192 766 1152 830 1128 886 C1052 912 942 914 872 898 C820 860 790 790 782 712 C776 630 780 550 795 480 Z"/></clipPath>
+    <clipPath id="dogHeadClip"><path d="M0 -160 C94 -160 162 -100 166 -20 C170 58 132 120 72 148 C40 162 -40 162 -72 148 C-132 120 -170 58 -166 -20 C-162 -100 -94 -160 0 -160 Z"/></clipPath>
+    <clipPath id="catHeadClip"><path d="M0 -128 C72 -128 128 -94 140 -36 C146 -6 150 24 156 44 C142 46 140 52 146 64 C132 66 128 74 128 84 C104 124 56 146 0 146 C-56 146 -104 124 -128 84 C-128 74 -132 66 -146 64 C-140 52 -142 46 -156 44 C-150 24 -146 -6 -140 -36 C-128 -94 -72 -128 0 -128 Z"/></clipPath>
+    <clipPath id="plumClip"><path d="M-30 935 C110 915 280 925 370 958 C435 982 458 1040 450 1110 C446 1160 436 1200 430 1230 L-30 1230 Z"/></clipPath>
+    <clipPath id="yarnClip"><circle cx="1130" cy="1050" r="58"/></clipPath>
+  </defs>
+
+  <!-- SOFA BACK with diamond tufting -->
+  <rect x="-10" y="-10" width="1630" height="420" fill="#f3dfb3"/>
+  <g clip-path="url(#backClip)" stroke="#dcc28c" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M-454 -10 L9 400 M-254 -10 L209 400 M-54 -10 L409 400 M146 -10 L609 400 M346 -10 L809 400 M546 -10 L1009 400 M746 -10 L1209 400 M946 -10 L1409 400 M1146 -10 L1609 400 M1346 -10 L1809 400 M1546 -10 L2009 400"/>
+    <path d="M54 -10 L-409 400 M254 -10 L-209 400 M454 -10 L-9 400 M654 -10 L191 400 M854 -10 L391 400 M1054 -10 L591 400 M1254 -10 L791 400 M1454 -10 L991 400 M1654 -10 L1191 400 M1854 -10 L1391 400 M2054 -10 L1591 400"/>
+  </g>
+  <g>
+    <use xlink:href="#tuft" x="0" y="50"/><use xlink:href="#tuft" x="200" y="50"/><use xlink:href="#tuft" x="400" y="50"/><use xlink:href="#tuft" x="600" y="50"/><use xlink:href="#tuft" x="800" y="50"/><use xlink:href="#tuft" x="1000" y="50"/><use xlink:href="#tuft" x="1200" y="50"/><use xlink:href="#tuft" x="1400" y="50"/><use xlink:href="#tuft" x="1600" y="50"/>
+    <use xlink:href="#tuft" x="100" y="160"/><use xlink:href="#tuft" x="300" y="160"/><use xlink:href="#tuft" x="500" y="160"/><use xlink:href="#tuft" x="700" y="160"/><use xlink:href="#tuft" x="900" y="160"/><use xlink:href="#tuft" x="1100" y="160"/><use xlink:href="#tuft" x="1300" y="160"/><use xlink:href="#tuft" x="1500" y="160"/>
+    <use xlink:href="#tuft" x="1200" y="270"/><use xlink:href="#tuft" x="1400" y="270"/><use xlink:href="#tuft" x="1600" y="270"/>
+  </g>
+
+  <!-- SOFA SEAT with soft channel stripes -->
+  <path d="M-10 400 L1060 345 C1250 322 1430 312 1620 306 L1620 400 L1205 1230 L-10 1230 Z" fill="#f8ecd0"/>
+  <g clip-path="url(#seatClip)" fill="none" stroke="#e8d3a3" stroke-width="6" stroke-linecap="round">
+    <path d="M1590 300 Q1341 765 1125 1230 M1510 300 Q1261 765 1045 1230 M1430 300 Q1181 765 965 1230 M1350 300 Q1101 765 885 1230 M1270 300 Q1021 765 805 1230 M1190 300 Q941 765 725 1230 M1110 300 Q861 765 645 1230 M1030 300 Q781 765 565 1230 M950 300 Q701 765 485 1230 M870 300 Q621 765 405 1230 M790 300 Q541 765 325 1230 M710 300 Q461 765 245 1230 M630 300 Q381 765 165 1230 M550 300 Q301 765 85 1230 M470 300 Q221 765 5 1230"/>
+  </g>
+  <!-- where the seat meets the back -->
+  <path d="M1060 345 C1250 322 1430 312 1620 306 L1620 334 C1430 340 1250 350 1060 374 Z" fill="#ead6a8"/>
+  <path d="M1060 345 C1250 322 1430 312 1620 306" fill="none" stroke="#26232e" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- the front of the seat cushion, the wood floor and the rug -->
+  <path d="M1620 400 L1205 1230 L1275 1230 L1620 540 Z" fill="#ecd7a8"/>
+  <g>
+    <use xlink:href="#tuft" x="1575" y="560"/><use xlink:href="#tuft" x="1505" y="700"/><use xlink:href="#tuft" x="1435" y="840"/><use xlink:href="#tuft" x="1365" y="980"/><use xlink:href="#tuft" x="1295" y="1120"/>
+  </g>
+  <path d="M1620 540 L1275 1230 L1320 1230 L1620 630 Z" fill="#c98d55"/>
+  <path d="M1620 585 L1297 1230 M1540 700 L1562 700 M1472 880 L1495 880 M1355 1050 L1377 1050 M1312 1180 L1345 1180" stroke="#a46c3e" stroke-width="4" stroke-linecap="round"/>
+  <path d="M1620 630 L1320 1230 L1365 1230 L1620 720 Z" fill="#d6453d"/>
+  <path d="M1620 720 L1365 1230 L1381 1230 L1620 752 Z" fill="#f6e7c6"/>
+  <path d="M1620 752 L1381 1230 L1620 1230 Z" fill="#2c4a8c"/>
+  <g clip-path="url(#redClip)" fill="#f6e7c6" stroke="#26232e" stroke-width="3" stroke-linejoin="round">
+    <path d="M1587 727 L1598 740 L1587 753 L1576 740 Z M1557 787 L1568 800 L1557 813 L1546 800 Z M1527 847 L1538 860 L1527 873 L1516 860 Z M1497 907 L1508 920 L1497 933 L1486 920 Z M1467 967 L1478 980 L1467 993 L1456 980 Z M1437 1027 L1448 1040 L1437 1053 L1426 1040 Z M1407 1087 L1418 1100 L1407 1113 L1396 1100 Z M1377 1147 L1388 1160 L1377 1173 L1366 1160 Z M1347 1207 L1358 1220 L1347 1233 L1336 1220 Z"/>
+  </g>
+  <g clip-path="url(#navyClip)" fill="none" stroke="#f6e7c6" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M1630 780 L1640 805 L1605 830 L1615 855 L1580 880 L1590 905 L1555 930 L1565 955 L1530 980 L1540 1005 L1505 1030 L1515 1055 L1480 1080 L1490 1105 L1455 1130 L1465 1155 L1430 1180 L1440 1205 L1405 1230"/>
+    <path d="M1620 892 L1451 1230"/>
+  </g>
+  <g fill="#f6e7c6">
+    <circle cx="1590" cy="1011" r="6"/><circle cx="1590" cy="1029" r="6"/><circle cx="1581" cy="1020" r="6"/><circle cx="1599" cy="1020" r="6"/>
+    <circle cx="1550" cy="1091" r="6"/><circle cx="1550" cy="1109" r="6"/><circle cx="1541" cy="1100" r="6"/><circle cx="1559" cy="1100" r="6"/>
+    <circle cx="1510" cy="1171" r="6"/><circle cx="1510" cy="1189" r="6"/><circle cx="1501" cy="1180" r="6"/><circle cx="1519" cy="1180" r="6"/>
+  </g>
+  <g fill="#d6453d"><circle cx="1590" cy="1020" r="4"/><circle cx="1550" cy="1100" r="4"/><circle cx="1510" cy="1180" r="4"/></g>
+  <g fill="none" stroke="#26232e" stroke-linecap="round">
+    <path d="M1620 400 L1205 1230 M1620 540 L1275 1230 M1620 630 L1320 1230" stroke-width="6"/>
+    <path d="M1620 720 L1365 1230 M1620 752 L1381 1230" stroke-width="4"/>
+  </g>
+
+  <!-- soft shadows on the seat -->
+  <g fill="#e8d1a0">
+    <ellipse cx="625" cy="1142" rx="205" ry="16"/>
+    <ellipse cx="1000" cy="928" rx="160" ry="22"/>
+    <ellipse cx="1395" cy="786" rx="85" ry="14"/>
+    <ellipse cx="1135" cy="1110" rx="62" ry="12"/>
+    <ellipse cx="980" cy="1180" rx="120" ry="12"/>
+  </g>
+
+  <!-- crocheted granny-square blanket over the sofa arm -->
+  <path d="M-30 270 L260 270 L260 852 Q242 884 224 852 Q206 884 188 852 Q170 884 152 852 Q134 884 116 852 Q98 884 80 852 Q62 884 44 852 Q26 884 8 852 Q-10 884 -28 852 Z" fill="#e8343a"/>
+  <g clip-path="url(#afghanClip)">
+    <use xlink:href="#gsq1" x="-30" y="280"/><use xlink:href="#gsq2" x="40" y="280"/><use xlink:href="#gsq3" x="110" y="280"/><use xlink:href="#gsq4" x="180" y="280"/>
+    <use xlink:href="#gsq3" x="-30" y="350"/><use xlink:href="#gsq5" x="40" y="350"/><use xlink:href="#gsq1" x="110" y="350"/><use xlink:href="#gsq2" x="180" y="350"/>
+    <use xlink:href="#gsq4" x="-30" y="420"/><use xlink:href="#gsq1" x="40" y="420"/><use xlink:href="#gsq2" x="110" y="420"/><use xlink:href="#gsq5" x="180" y="420"/>
+    <use xlink:href="#gsq2" x="-30" y="490"/><use xlink:href="#gsq3" x="40" y="490"/><use xlink:href="#gsq5" x="110" y="490"/><use xlink:href="#gsq1" x="180" y="490"/>
+    <use xlink:href="#gsq5" x="-30" y="560"/><use xlink:href="#gsq4" x="40" y="560"/><use xlink:href="#gsq1" x="110" y="560"/><use xlink:href="#gsq3" x="180" y="560"/>
+    <use xlink:href="#gsq1" x="-30" y="630"/><use xlink:href="#gsq2" x="40" y="630"/><use xlink:href="#gsq3" x="110" y="630"/><use xlink:href="#gsq4" x="180" y="630"/>
+    <use xlink:href="#gsq3" x="-30" y="700"/><use xlink:href="#gsq5" x="40" y="700"/><use xlink:href="#gsq4" x="110" y="700"/><use xlink:href="#gsq2" x="180" y="700"/>
+    <use xlink:href="#gsq4" x="-30" y="770"/><use xlink:href="#gsq1" x="40" y="770"/><use xlink:href="#gsq2" x="110" y="770"/><use xlink:href="#gsq5" x="180" y="770"/>
+  </g>
+  <path d="M-30 270 L260 270 L260 852 Q242 884 224 852 Q206 884 188 852 Q170 884 152 852 Q134 884 116 852 Q98 884 80 852 Q62 884 44 852 Q26 884 8 852 Q-10 884 -28 852 Z" fill="none" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- teal striped pillow in the corner -->
+  <g transform="translate(100 135) rotate(-8)">
+    <path d="M-165 -140 C-60 -120 60 -120 165 -145 C148 -50 148 50 168 145 C60 125 -60 125 -165 150 C-146 50 -146 -50 -165 -140 Z" fill="#36b3ae"/>
+    <g clip-path="url(#pillowClip)" fill="#ffffff">
+      <rect x="-144" y="-170" width="28" height="340"/><rect x="-84" y="-170" width="28" height="340"/><rect x="-24" y="-170" width="28" height="340"/><rect x="36" y="-170" width="28" height="340"/><rect x="96" y="-170" width="28" height="340"/>
+    </g>
+    <path d="M-165 -140 C-60 -120 60 -120 165 -145 C148 -50 148 50 168 145 C60 125 -60 125 -165 150 C-146 50 -146 -50 -165 -140 Z" fill="none" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M-14 -12 L-24 -22 M14 -12 L24 -22 M-14 12 L-24 22 M14 12 L24 22" stroke="#26232e" stroke-width="4" stroke-linecap="round"/>
+    <circle r="11" fill="#ffd23f" stroke="#26232e" stroke-width="4"/>
+  </g>
+
+  <!-- THE DOG: feathery tail along the back of the sofa -->
+  <path d="M960 110 C1014.8 91.7 1078 79.7 1142.8 74.4 Q1150.6 57.4 1171.3 50.6 Q1170.6 67.2 1178 72.2 Q1186.4 55.5 1207.4 49.5 Q1206 66.1 1213.2 71.4 C1235.5 71.3 1257.7 71.9 1279.5 73.5 Q1289.8 57.8 1311.4 54.2 Q1308.1 70.5 1314.6 76.6 Q1325.6 61.5 1347.3 58.9 Q1343.3 75 1349.6 81.4 C1356.5 82.5 1363.3 83.7 1370 85 C1386.2 88.1 1401.7 91.7 1416.5 95.9 Q1428.6 82.4 1447.3 82.6 Q1440.9 97.8 1445 104.9 Q1457.9 92.2 1476.6 93.7 Q1469.2 108.5 1472.7 115.8 C1484.1 120.7 1494.9 126.1 1504.8 131.7 Q1518.4 122.6 1534.4 126.8 Q1525.2 138.7 1527 145.8 Q1541.5 138.2 1556.9 144.1 Q1546.5 155 1547.5 162.2 C1558.9 172.5 1568.1 183.5 1575 195 C1588 218 1572 234 1550 228 Q1544 254 1516 248 Q1500 274 1470 260 Q1450 284 1420 268 Q1396 288 1366 270 Q1338 288 1310 268 Q1282 286 1254 266 Q1226 282 1200 262 Q1172 276 1148 254 Q1118 266 1096 242 L1070 230 Z" fill="#f0b14a"/>
+  <g clip-path="url(#tailClip)">
+    <path d="M1060 205 C1200 196 1400 188 1590 196 L1590 300 L1060 300 Z" fill="#f9d48a"/>
+    <use xlink:href="#lockD" transform="translate(1100 150) rotate(-4)"/>
+    <use xlink:href="#lockL" transform="translate(1180 120) rotate(-2)"/>
+    <use xlink:href="#lockD" transform="translate(1290 140) rotate(4)"/>
+    <use xlink:href="#lockL" transform="translate(1380 118) rotate(10)"/>
+    <use xlink:href="#lockD" transform="translate(1440 170) rotate(22) scale(0.9)"/>
+    <use xlink:href="#lockL" transform="translate(1490 150) rotate(30) scale(0.8)"/>
+  </g>
+  <path d="M960 110 C1014.8 91.7 1078 79.7 1142.8 74.4 Q1150.6 57.4 1171.3 50.6 Q1170.6 67.2 1178 72.2 Q1186.4 55.5 1207.4 49.5 Q1206 66.1 1213.2 71.4 C1235.5 71.3 1257.7 71.9 1279.5 73.5 Q1289.8 57.8 1311.4 54.2 Q1308.1 70.5 1314.6 76.6 Q1325.6 61.5 1347.3 58.9 Q1343.3 75 1349.6 81.4 C1356.5 82.5 1363.3 83.7 1370 85 C1386.2 88.1 1401.7 91.7 1416.5 95.9 Q1428.6 82.4 1447.3 82.6 Q1440.9 97.8 1445 104.9 Q1457.9 92.2 1476.6 93.7 Q1469.2 108.5 1472.7 115.8 C1484.1 120.7 1494.9 126.1 1504.8 131.7 Q1518.4 122.6 1534.4 126.8 Q1525.2 138.7 1527 145.8 Q1541.5 138.2 1556.9 144.1 Q1546.5 155 1547.5 162.2 C1558.9 172.5 1568.1 183.5 1575 195 C1588 218 1572 234 1550 228 Q1544 254 1516 248 Q1500 274 1470 260 Q1450 284 1420 268 Q1396 288 1366 270 Q1338 288 1310 268 Q1282 286 1254 266 Q1226 282 1200 262 Q1172 276 1148 254 Q1118 266 1096 242 L1070 230" fill="none" stroke="#26232e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="none" stroke="#d48a2c" stroke-width="5" stroke-linecap="round">
+    <path d="M1240 108 c14 -6 30 -6 44 0 M1340 190 c14 -6 30 -6 44 0 M1160 200 c14 -6 30 -6 44 0"/>
+  </g>
+
+  <!-- the dog's big curled body: fluffy back, folded hind leg at the top, fluffy chest by the cat -->
+  <path d="M360 960 C330 940 297.4 907.4 269.3 866.1 Q245.1 863.4 221.7 836.6 Q240 829.2 239.7 815.8 Q216 810 196.4 780.3 Q215.5 775.4 217 762.1 C212.3 748.4 208.3 734.4 205 720 C202.3 708.3 199.9 696.3 197.8 684.1 Q175 672.4 163.3 638.5 Q184.5 638.5 189.9 626 Q168.1 612.5 159.2 577.7 Q180.3 579.5 186.6 567.4 C186.4 547.9 187 528.3 188.6 508.8 Q169.8 491.5 167.6 455.7 Q188 461.4 196.6 450.7 Q180 431.2 182.2 395.4 Q201.8 403.6 211.5 394.1 C215.5 382.5 220 371.1 225 360 C232.9 342.7 242.1 325.9 252.5 309.7 Q245.8 283.7 264.4 247.4 Q279.1 262.7 292.8 256.2 Q289.6 229.5 312.9 196 Q325.5 213.2 339.9 208.6 C354.1 196 369 183.9 384.5 172.5 Q384.4 149.1 406.5 126.5 Q415.2 144.1 427.4 143.7 Q429.1 120.4 452.9 99.5 Q460.3 117.8 472.5 118.4 C481.5 113.7 490.7 109.3 500 105 C523.7 95.1 548.2 86.8 573.2 80 Q582.4 59.4 612.8 46.4 Q614.2 64.5 626.1 68 Q636.9 48.3 668.3 37.7 Q668.1 55.9 679.7 60.3 C748.1 53.4 816.8 56.8 880 70 C969.1 87.8 1042.4 137.4 1075 204.7 Q1092.7 204.5 1103.6 216.9 Q1087.8 221.9 1084.6 228.7 C1084.7 229.1 1084.9 229.6 1085 230 C1085.3 231 1085.5 232 1085.7 233.1 Q1106.2 241.4 1115.1 265.6 Q1095.5 265.4 1089.9 274.4 Q1107.2 288.1 1109.1 313.7 Q1090.3 308.2 1082.4 315.1 C1074.2 338.6 1059.4 357.8 1040 370 C980 400 900 390 850 420 C810 450 790 520 790 600 L780 720 L640 980 Z" fill="#f0b14a"/>
+  <g clip-path="url(#bodyClip)">
+    <path d="M222 600 C218 470 268 350 358 262 C438 186 540 130 650 104 C662 102 664 112 654 116 C548 148 452 206 396 284 C330 374 282 480 266 600 Z" fill="#f9d48a"/>
+    <path d="M790 132 C860 96 960 102 1030 162 C1046 176 1040 192 1020 182 C950 142 870 136 810 162 C790 170 778 146 790 132 Z" fill="#f9d48a"/>
+    <path d="M200 690 C230 800 290 880 370 940 L330 1000 L150 1000 L150 690 Z" fill="#dc9636"/>
+    <path d="M745 285 C770 330 800 360 840 378 L836 404 C790 384 752 350 726 300 Z" fill="#dc9636"/>
+    <use xlink:href="#lockD" transform="translate(232 712) rotate(-95) scale(0.9)"/>
+    <use xlink:href="#lockL" transform="translate(222 572) rotate(-88) scale(0.9)"/>
+    <use xlink:href="#lockD" transform="translate(236 440) rotate(-70) scale(0.9)"/>
+    <use xlink:href="#lockL" transform="translate(300 340) rotate(-55)"/>
+    <use xlink:href="#lockD" transform="translate(316 530) rotate(-80)"/>
+    <use xlink:href="#lockL" transform="translate(340 680) rotate(-85)"/>
+    <use xlink:href="#lockD" transform="translate(400 240) rotate(-40)"/>
+    <use xlink:href="#lockL" transform="translate(420 410) rotate(-60)"/>
+    <use xlink:href="#lockD" transform="translate(440 600) rotate(-70)"/>
+    <use xlink:href="#lockL" transform="translate(520 160) rotate(-20)"/>
+    <use xlink:href="#lockD" transform="translate(522 320) rotate(-45)"/>
+    <use xlink:href="#lockL" transform="translate(540 480) rotate(-55)"/>
+    <use xlink:href="#lockD" transform="translate(560 620) rotate(-60) scale(0.9)"/>
+    <use xlink:href="#lockD" transform="translate(640 120) rotate(-5)"/>
+    <use xlink:href="#lockL" transform="translate(640 250) rotate(-30)"/>
+    <use xlink:href="#lockD" transform="translate(650 390) rotate(-45)"/>
+    <use xlink:href="#lockL" transform="translate(680 520) rotate(-50) scale(0.8)"/>
+    <use xlink:href="#lockL" transform="translate(800 210) rotate(10)"/>
+    <use xlink:href="#lockD" transform="translate(880 270) rotate(25)"/>
+    <use xlink:href="#lockD" transform="translate(890 160) rotate(15) scale(0.9)"/>
+    <use xlink:href="#lockL" transform="translate(980 230) rotate(50) scale(0.9)"/>
+    <use xlink:href="#lockL" transform="translate(800 320) rotate(15) scale(0.8)"/>
+  </g>
+  <!-- fluffy chest fur tucked against the cat -->
+  <g clip-path="url(#bodyClip)">
+    <path d="M605 672 Q591 627 637.5 634 Q623 589 670 596 Q656 551 702.5 558.5 Q688 514 735 521 Q721 476 767.5 483 Q753 438 800 445 L840 440 L840 740 L600 740 Z" fill="#f9d48a"/>
+    <g fill="none" stroke="#e4ae5c" stroke-width="5" stroke-linecap="round">
+      <path d="M690 620 c8 12 18 16 28 14 M736 570 c8 12 18 16 28 14 M760 640 c8 12 18 16 28 14 M770 520 c6 10 14 14 22 12"/>
+    </g>
+  </g>
+  <path d="M605 672 Q591 627 637.5 634 Q623 589 670 596 Q656 551 702.5 558.5 Q688 514 735 521 Q721 476 767.5 483 Q753 438 800 445" fill="none" stroke="#26232e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M360 960 C330 940 297.4 907.4 269.3 866.1 Q245.1 863.4 221.7 836.6 Q240 829.2 239.7 815.8 Q216 810 196.4 780.3 Q215.5 775.4 217 762.1 C212.3 748.4 208.3 734.4 205 720 C202.3 708.3 199.9 696.3 197.8 684.1 Q175 672.4 163.3 638.5 Q184.5 638.5 189.9 626 Q168.1 612.5 159.2 577.7 Q180.3 579.5 186.6 567.4 C186.4 547.9 187 528.3 188.6 508.8 Q169.8 491.5 167.6 455.7 Q188 461.4 196.6 450.7 Q180 431.2 182.2 395.4 Q201.8 403.6 211.5 394.1 C215.5 382.5 220 371.1 225 360 C232.9 342.7 242.1 325.9 252.5 309.7 Q245.8 283.7 264.4 247.4 Q279.1 262.7 292.8 256.2 Q289.6 229.5 312.9 196 Q325.5 213.2 339.9 208.6 C354.1 196 369 183.9 384.5 172.5 Q384.4 149.1 406.5 126.5 Q415.2 144.1 427.4 143.7 Q429.1 120.4 452.9 99.5 Q460.3 117.8 472.5 118.4 C481.5 113.7 490.7 109.3 500 105 C523.7 95.1 548.2 86.8 573.2 80 Q582.4 59.4 612.8 46.4 Q614.2 64.5 626.1 68 Q636.9 48.3 668.3 37.7 Q668.1 55.9 679.7 60.3 C748.1 53.4 816.8 56.8 880 70 C969.1 87.8 1042.4 137.4 1075 204.7 Q1092.7 204.5 1103.6 216.9 Q1087.8 221.9 1084.6 228.7 C1084.7 229.1 1084.9 229.6 1085 230 C1085.3 231 1085.5 232 1085.7 233.1 Q1106.2 241.4 1115.1 265.6 Q1095.5 265.4 1089.9 274.4 Q1107.2 288.1 1109.1 313.7 Q1090.3 308.2 1082.4 315.1 C1074.2 338.6 1059.4 357.8 1040 370 C980 400 900 390 850 420 C810 450 790 520 790 600" fill="none" stroke="#26232e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- the folded hind thigh -->
+  <path d="M1040 370 C930 395 800 370 745 285 C705 220 712 135 768 57" fill="none" stroke="#26232e" stroke-width="6" stroke-linecap="round"/>
+  <g fill="none" stroke="#d48a2c" stroke-width="5" stroke-linecap="round">
+    <path d="M270 480 c10 12 22 16 34 12 M370 440 c10 12 22 16 34 12 M470 330 c10 12 22 16 34 12 M480 520 c10 12 22 16 34 12 M590 400 c10 12 22 16 34 12 M600 190 c10 12 22 16 34 12 M360 590 c10 12 22 16 34 12 M260 640 c10 12 22 16 34 12"/>
+    <path d="M940 200 c10 12 22 16 34 12 M840 250 c10 12 22 16 34 12 M960 320 c8 12 18 18 30 16"/>
+  </g>
+
+  <!-- the dog's back leg and paw stretched out on the right -->
+  <path d="M1200 560 C1280 575 1340 620 1396 696 L1360 780 Q1334 792 1316 772 Q1296 794 1272 770 Q1250 788 1230 762 Q1206 776 1190 748 Q1166 756 1150 730 L1150 600 Z" fill="#f0b14a"/>
+  <g clip-path="url(#legClip)">
+    <path d="M1140 715 C1220 735 1300 750 1380 752 L1380 800 L1140 800 Z" fill="#f9d48a"/>
+    <use xlink:href="#lockD" transform="translate(1270 640) rotate(30) scale(0.9)"/>
+    <use xlink:href="#lockL" transform="translate(1300 700) rotate(22) scale(0.8)"/>
+  </g>
+  <path d="M1200 560 C1280 575 1340 620 1396 696 M1360 780 Q1334 792 1316 772 Q1296 794 1272 770 Q1250 788 1230 762 Q1206 776 1190 748 Q1166 756 1150 730" fill="none" stroke="#26232e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M1340 712 C1370 690 1430 694 1456 716 C1478 736 1470 772 1440 782 C1410 792 1360 790 1340 772 C1322 756 1324 726 1340 712 Z" fill="#f9d48a" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M1446 726 C1440 738 1440 754 1446 766 M1426 716 C1420 730 1420 748 1426 762" fill="none" stroke="#26232e" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- THE CAT: striped tail curling over the dog's paw -->
+  <g fill="none">
+    <path d="M1200 500 C1290 470 1370 490 1415 545 C1450 590 1458 645 1438 700" stroke="#26232e" stroke-width="62" stroke-linecap="round"/>
+    <path d="M1200 500 C1290 470 1370 490 1415 545 C1450 590 1458 645 1438 700" stroke="#7a6a5d" stroke-width="50" stroke-linecap="round"/>
+    <path d="M1200 500 C1290 470 1370 490 1415 545 C1450 590 1458 645 1438 700" stroke="#3f3330" stroke-width="50" stroke-linecap="round" stroke-dasharray="0 335 300"/>
+    <path d="M1200 500 C1290 470 1370 490 1415 545 C1450 590 1458 645 1438 700" stroke="#f39a3a" stroke-width="50" stroke-dasharray="0 255 80 400"/>
+    <path d="M1200 500 C1290 470 1370 490 1415 545 C1450 590 1458 645 1438 700" stroke="#3f3330" stroke-width="50" stroke-dasharray="0 140 24 32 24 400"/>
+  </g>
+
+  <!-- the cat's curled calico body -->
+  <path d="M795 480 C815 390 920 335 1040 332 C1160 330 1250 390 1274 480 C1294 560 1274 650 1228 716 C1192 766 1152 830 1128 886 C1052 912 942 914 872 898 C820 860 790 790 782 712 C776 630 780 550 795 480 Z" fill="#7a6a5d"/>
+  <g clip-path="url(#catClip)">
+    <path d="M840 760 C900 738 1060 738 1150 768 C1162 820 1142 870 1122 902 L860 906 C845 870 835 810 840 760 Z" fill="#ffffff"/>
+    <path d="M818 432 C858 372 938 342 1000 346 C1020 386 995 432 950 452 C900 470 845 467 818 432 Z" fill="#f39a3a"/>
+    <path d="M1000 338 C1040 328 1095 335 1115 360 C1122 400 1090 432 1050 432 C1018 426 996 380 1000 338 Z" fill="#3f3330"/>
+    <path d="M1125 365 C1180 365 1240 410 1260 465 C1266 515 1240 548 1196 552 C1154 540 1124 492 1118 440 Z" fill="#f39a3a"/>
+    <path d="M1236 560 C1268 584 1278 640 1256 690 C1236 702 1220 664 1220 624 C1220 596 1224 572 1236 560 Z" fill="#3f3330"/>
+    <g fill="none" stroke="#4a3b33" stroke-width="6" stroke-linecap="round">
+      <path d="M790 540 c16 -4 32 -2 46 6 M786 600 c16 -4 32 -2 46 6 M788 660 c16 -4 32 -2 46 6 M800 720 c14 -4 28 -2 40 6"/>
+      <path d="M1180 600 c14 -8 28 -8 40 0 M1176 660 c14 -8 28 -8 40 0 M1170 720 c12 -6 24 -6 36 0"/>
+      <path d="M960 474 c10 -8 22 -12 36 -10 M1040 470 c12 -4 26 -2 36 6"/>
+    </g>
+    <g fill="none" stroke="#d9782a" stroke-width="5" stroke-linecap="round">
+      <path d="M880 400 c10 10 22 14 34 12 M1150 400 c10 10 22 14 34 12 M1170 470 c10 10 22 14 34 12"/>
+    </g>
+  </g>
+  <path d="M795 480 C815 390 920 335 1040 332 C1160 330 1250 390 1274 480 C1294 560 1274 650 1228 716 C1192 766 1152 830 1128 886 C1052 912 942 914 872 898 C820 860 790 790 782 712 C776 630 780 550 795 480 Z" fill="none" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <!-- tucked front paws -->
+  <path d="M905 900 C907 878 945 870 975 876 C1003 882 1009 912 995 926 C979 940 927 940 911 928 C901 920 901 908 905 900 Z" fill="#7a6a5d" stroke="#26232e" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M1010 902 C1014 880 1050 874 1078 880 C1104 886 1108 914 1094 928 C1078 940 1030 940 1016 930 C1008 922 1006 910 1010 902 Z" fill="#ffffff" stroke="#26232e" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M965 932 C963 922 963 914 966 906 M983 928 C982 918 983 910 986 903 M1068 934 C1066 924 1066 916 1069 908 M1086 930 C1085 920 1086 912 1089 905" fill="none" stroke="#26232e" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- the dog's two front legs stretched forward, chin resting on the paws -->
+  <path d="M340 940 C390 980 440 1030 466 1086 L560 1076 C530 1010 480 950 430 900 Z" fill="#f0b14a"/>
+  <path d="M340 940 C390 980 440 1030 466 1086" fill="none" stroke="#26232e" stroke-width="6" stroke-linecap="round"/>
+  <path d="M720 900 L770 900 C790 930 806 960 812 990 Q830 1000 816 1014 Q832 1026 814 1040 Q826 1054 804 1062 L690 1066 Z" fill="#f0b14a"/>
+  <path d="M770 900 C790 930 806 960 812 990 Q830 1000 816 1014 Q832 1026 814 1040 Q826 1054 804 1062" fill="none" stroke="#26232e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M632 1062 C650 1036 732 1032 770 1046 C798 1058 802 1098 778 1116 C756 1130 672 1132 646 1118 C624 1104 618 1078 632 1062 Z" fill="#f9d48a" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M676 1128 C673 1116 674 1106 678 1098 M716 1130 C715 1118 716 1108 718 1100 M754 1124 C754 1112 756 1102 758 1094" fill="none" stroke="#26232e" stroke-width="4" stroke-linecap="round"/>
+  <path d="M462 1078 C480 1052 560 1048 598 1062 C626 1074 630 1114 606 1132 C584 1146 500 1148 474 1134 C452 1120 448 1094 462 1078 Z" fill="#f9d48a" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M506 1144 C503 1132 504 1122 508 1114 M546 1146 C545 1134 546 1124 548 1116 M584 1140 C584 1128 586 1118 588 1110" fill="none" stroke="#26232e" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- the dog's head -->
+  <g transform="translate(565 862) rotate(-8) scale(1.32)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0 -160 C94 -160 162 -100 166 -20 C170 58 132 120 72 148 C40 162 -40 162 -72 148 C-132 120 -170 58 -166 -20 C-162 -100 -94 -160 0 -160 Z" fill="#f2bf62"/>
+    <g clip-path="url(#dogHeadClip)">
+      <path d="M-96 -150 C-60 -166 -10 -168 30 -158 C-10 -150 -54 -136 -84 -114 C-100 -104 -112 -140 -96 -150 Z" fill="#f8d48c"/>
+      <path d="M-22 -150 C-10 -110 -12 -60 -22 -20 L22 -20 C12 -60 10 -110 22 -150 Z" fill="#f8d48c"/>
+    </g>
+    <path d="M0 -160 C94 -160 162 -100 166 -20 C170 58 132 120 72 148 C40 162 -40 162 -72 148 C-132 120 -170 58 -166 -20 C-162 -100 -94 -160 0 -160 Z" fill="none" stroke="#26232e" stroke-width="4.5"/>
+    <!-- pale muzzle, cheeks, nose and a soft closed smile -->
+    <path d="M0 2 C58 0 102 38 104 82 C106 122 68 146 26 144 C14 142 6 138 0 134 C-6 138 -14 142 -26 144 C-68 146 -106 122 -104 82 C-102 38 -58 0 0 2 Z" fill="#fdf0d4"/>
+    <ellipse cx="-92" cy="88" rx="17" ry="10" fill="#f9ad9f"/>
+    <ellipse cx="92" cy="88" rx="17" ry="10" fill="#f9ad9f"/>
+    <path d="M0 80 L0 98 M-44 92 C-32 112 -10 112 0 98 C10 112 32 112 44 92" fill="none" stroke="#26232e" stroke-width="4.5"/>
+    <path d="M-36 38 C-24 22 24 22 36 38 C46 52 28 76 0 80 C-28 76 -46 52 -36 38 Z" fill="#26232e" stroke="#26232e" stroke-width="3"/>
+    <ellipse cx="-12" cy="36" rx="10" ry="5" fill="#77707f"/>
+    <!-- big clear brown eyes with friendly brows -->
+    <g transform="translate(-60 -30)">
+      <ellipse rx="25" ry="28" fill="#6b3e1f" stroke="#26232e" stroke-width="4.5"/>
+      <circle cx="0" cy="3" r="16" fill="#26232e"/>
+      <circle cx="-8" cy="-8" r="7.5" fill="#ffffff"/>
+      <circle cx="9" cy="10" r="3.5" fill="#ffffff"/>
+    </g>
+    <g transform="translate(60 -30)">
+      <ellipse rx="25" ry="28" fill="#6b3e1f" stroke="#26232e" stroke-width="4.5"/>
+      <circle cx="0" cy="3" r="16" fill="#26232e"/>
+      <circle cx="-8" cy="-8" r="7.5" fill="#ffffff"/>
+      <circle cx="9" cy="10" r="3.5" fill="#ffffff"/>
+    </g>
+    <path d="M-82 -74 C-70 -84 -52 -84 -40 -76 M40 -76 C52 -84 70 -84 82 -74" fill="none" stroke="#c87b22" stroke-width="4.5"/>
+    <!-- floppy ears -->
+    <g stroke="#26232e" stroke-width="4.5">
+      <path d="M-100 -120 C-148 -132 -188 -106 -204 -58 C-220 -10 -220 48 -208 88 Q-198 114 -178 104 Q-162 126 -144 106 Q-126 118 -118 92 C-110 56 -114 6 -106 -32 C-100 -62 -78 -102 -100 -120 Z" fill="#e59a38"/>
+      <path d="M100 -120 C148 -132 188 -106 204 -58 C220 -10 220 48 208 88 Q198 114 178 104 Q162 126 144 106 Q126 118 118 92 C110 56 114 6 106 -32 C100 -62 78 -102 100 -120 Z" fill="#e59a38"/>
+    </g>
+    <g fill="none" stroke="#c87b22" stroke-width="3">
+      <path d="M-168 -76 C-182 -30 -184 24 -174 70 M-140 -86 C-148 -36 -148 24 -142 74"/>
+      <path d="M168 -76 C182 -30 184 24 174 70 M140 -86 C148 -36 148 24 142 74"/>
+    </g>
+  </g>
+
+  <!-- the cat's head, snuggled against the dog -->
+  <g transform="translate(1015 640) rotate(-4)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-136 -20 C-146 -96 -140 -156 -120 -196 C-116 -204 -108 -206 -102 -200 C-70 -178 -46 -150 -28 -120 Z" fill="#7a6a5d" stroke="#26232e" stroke-width="6"/>
+    <path d="M-118 -60 C-124 -106 -120 -146 -110 -172 C-90 -156 -72 -138 -58 -118 Z" fill="#f9ad9f"/>
+    <path d="M136 -20 C146 -96 140 -156 120 -196 C116 -204 108 -206 102 -200 C70 -178 46 -150 28 -120 Z" fill="#f39a3a" stroke="#26232e" stroke-width="6"/>
+    <path d="M118 -60 C124 -106 120 -146 110 -172 C90 -156 72 -138 58 -118 Z" fill="#f9ad9f"/>
+    <path d="M0 -128 C72 -128 128 -94 140 -36 C146 -6 150 24 156 44 C142 46 140 52 146 64 C132 66 128 74 128 84 C104 124 56 146 0 146 C-56 146 -104 124 -128 84 C-128 74 -132 66 -146 64 C-140 52 -142 46 -156 44 C-150 24 -146 -6 -140 -36 C-128 -94 -72 -128 0 -128 Z" fill="#ffffff"/>
+    <g clip-path="url(#catHeadClip)">
+      <path d="M-170 40 C-170 -90 -90 -150 0 -150 C90 -150 170 -90 170 40 C140 20 112 4 88 -2 C60 -8 40 -34 26 -66 C18 -86 8 -96 0 -96 C-8 -96 -18 -86 -26 -66 C-40 -34 -60 -8 -88 -2 C-112 4 -140 20 -170 40 Z" fill="#7a6a5d"/>
+      <path d="M10 -160 C90 -160 170 -110 180 -20 L130 -30 C110 -70 80 -96 40 -110 C30 -130 20 -150 10 -160 Z" fill="#f39a3a"/>
+      <g fill="none" stroke="#4a3b33" stroke-width="6">
+        <path d="M-14 -126 L-9 -104 M14 -126 L9 -104 M-44 -118 L-34 -96 M-72 -104 L-58 -84"/>
+        <path d="M-156 2 C-142 6 -128 6 -114 0 M-154 24 C-142 28 -130 28 -118 22 M156 2 C142 6 128 6 114 0"/>
+      </g>
+      <path d="M44 -118 L36 -96 M72 -104 L60 -84" fill="none" stroke="#d9782a" stroke-width="6"/>
+    </g>
+    <path d="M0 -128 C72 -128 128 -94 140 -36 C146 -6 150 24 156 44 C142 46 140 52 146 64 C132 66 128 74 128 84 C104 124 56 146 0 146 C-56 146 -104 124 -128 84 C-128 74 -132 66 -146 64 C-140 52 -142 46 -156 44 C-150 24 -146 -6 -140 -36 C-128 -94 -72 -128 0 -128 Z" fill="none" stroke="#26232e" stroke-width="6"/>
+    <!-- green eyes -->
+    <g stroke="#26232e">
+      <ellipse cx="-54" cy="-12" rx="27" ry="30" fill="#a6cf4f" stroke-width="5"/>
+      <ellipse cx="54" cy="-12" rx="27" ry="30" fill="#a6cf4f" stroke-width="5"/>
+    </g>
+    <ellipse cx="-54" cy="-9" rx="11" ry="18" fill="#26232e"/>
+    <ellipse cx="54" cy="-9" rx="11" ry="18" fill="#26232e"/>
+    <circle cx="-63" cy="-22" r="7" fill="#ffffff"/><circle cx="-45" cy="0" r="3.5" fill="#ffffff"/>
+    <circle cx="45" cy="-22" r="7" fill="#ffffff"/><circle cx="63" cy="0" r="3.5" fill="#ffffff"/>
+    <!-- cheeks, pink nose, smile and whiskers -->
+    <ellipse cx="-86" cy="50" rx="16" ry="10" fill="#f9ad9f"/>
+    <ellipse cx="86" cy="50" rx="16" ry="10" fill="#f9ad9f"/>
+    <path d="M-16 26 C-8 20 8 20 16 26 C14 36 6 44 0 46 C-6 44 -14 36 -16 26 Z" fill="#f78fa7" stroke="#26232e" stroke-width="4"/>
+    <path d="M0 46 L0 56 M-22 58 C-12 70 -2 68 0 56 C2 68 12 70 22 58" fill="none" stroke="#26232e" stroke-width="4"/>
+    <path d="M-44 48 L-112 36 M-44 58 L-114 62 M-44 68 L-106 86 M44 48 L112 36 M44 58 L114 62 M44 68 L106 86" fill="none" stroke="#26232e" stroke-width="3"/>
+  </g>
+
+  <!-- plum polka-dot cushion in the front corner -->
+  <path d="M-30 935 C110 915 280 925 370 958 C435 982 458 1040 450 1110 C446 1160 436 1200 430 1230 L-30 1230 Z" fill="#9b3d72"/>
+  <g clip-path="url(#plumClip)">
+    <path d="M-30 955 C100 940 240 945 340 970 C270 998 100 1000 -30 1012 Z" fill="#b4528a"/>
+    <g fill="#f3a6cc">
+      <circle cx="50" cy="1020" r="13"/><circle cx="155" cy="1004" r="13"/><circle cx="260" cy="1010" r="13"/><circle cx="360" cy="1022" r="13"/>
+      <circle cx="100" cy="1088" r="13"/><circle cx="205" cy="1080" r="13"/><circle cx="310" cy="1088" r="13"/><circle cx="410" cy="1098" r="13"/>
+      <circle cx="50" cy="1156" r="13"/><circle cx="155" cy="1152" r="13"/><circle cx="260" cy="1156" r="13"/><circle cx="365" cy="1166" r="13"/>
+      <circle cx="100" cy="1220" r="13"/><circle cx="205" cy="1220" r="13"/><circle cx="310" cy="1222" r="13"/>
+    </g>
+  </g>
+  <path d="M-30 935 C110 915 280 925 370 958 C435 982 458 1040 450 1110 C446 1160 436 1200 430 1230" fill="none" stroke="#26232e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- a ball of pink yarn with knitting needles -->
+  <g stroke-linecap="round" fill="none">
+    <path d="M1170 1092 C1196 1120 1170 1160 1196 1190 C1210 1206 1206 1218 1196 1226" stroke="#26232e" stroke-width="11"/>
+    <path d="M1170 1092 C1196 1120 1170 1160 1196 1190 C1210 1206 1206 1218 1196 1226" stroke="#ff7eb6" stroke-width="5"/>
+    <path d="M1108 1022 L1072 966 M1150 1020 L1192 950" stroke="#26232e" stroke-width="14"/>
+    <path d="M1108 1022 L1072 966 M1150 1020 L1192 950" stroke="#e0aa72" stroke-width="7"/>
+  </g>
+  <circle cx="1068" cy="960" r="11" fill="#3a7fd8" stroke="#26232e" stroke-width="4"/>
+  <circle cx="1196" cy="944" r="11" fill="#3a7fd8" stroke="#26232e" stroke-width="4"/>
+  <circle cx="1130" cy="1050" r="58" fill="#ff7eb6"/>
+  <g clip-path="url(#yarnClip)" fill="none" stroke="#d94f8c" stroke-width="5" stroke-linecap="round">
+    <path d="M1082 1022 C1110 1002 1150 1004 1178 1028 M1076 1052 C1110 1028 1160 1030 1186 1058 M1084 1084 C1114 1062 1156 1064 1180 1088 M1102 998 C1086 1032 1088 1072 1110 1104 M1140 994 C1122 1032 1124 1074 1148 1108"/>
+  </g>
+  <circle cx="1130" cy="1050" r="58" fill="none" stroke="#26232e" stroke-width="6"/>
+
+  <g transform="translate(175 -12)">
+  <!-- a knotted rope chew toy -->
+  <g stroke="#26232e" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M700 1166 L662 1150 L668 1164 L652 1170 L668 1180 L658 1196 L700 1192 Z" fill="#fff7e6" stroke-width="4"/>
+    <path d="M912 1152 L950 1138 L944 1152 L960 1158 L944 1168 L954 1184 L912 1178 Z" fill="#fff7e6" stroke-width="4"/>
+  </g>
+  <g fill="none">
+    <path d="M720 1176 C770 1158 840 1154 892 1164" stroke="#26232e" stroke-width="40" stroke-linecap="round"/>
+    <path d="M720 1176 C770 1158 840 1154 892 1164" stroke="#fff7e6" stroke-width="28" stroke-linecap="round"/>
+    <path d="M720 1176 C770 1158 840 1154 892 1164" stroke="#e8343a" stroke-width="28" stroke-dasharray="12 24"/>
+    <path d="M720 1176 C770 1158 840 1154 892 1164" stroke="#3a7fd8" stroke-width="28" stroke-dasharray="12 24" stroke-dashoffset="-18"/>
+  </g>
+  <circle cx="714" cy="1178" r="24" fill="#3a7fd8" stroke="#26232e" stroke-width="6"/>
+  <circle cx="898" cy="1164" r="24" fill="#3a7fd8" stroke="#26232e" stroke-width="6"/>
+  <path d="M702 1166 C710 1176 710 1186 702 1194 M910 1152 C918 1162 918 1172 910 1180" fill="none" stroke="#26232e" stroke-width="4" stroke-linecap="round"/>
+</g>
+</svg>

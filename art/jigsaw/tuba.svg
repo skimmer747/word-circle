@@ -1,0 +1,327 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1200" viewBox="0 0 1600 1200">
+  <defs>
+    <!-- one fold of the back curtain: a light stripe and a dark crease -->
+    <g id="fold">
+      <path d="M0 0 C8 400 -6 800 4 1210 L46 1210 C36 800 52 400 46 0 Z" fill="#b46c3e"/>
+      <path d="M82 0 C90 400 76 800 86 1210 L110 1210 C100 800 114 400 108 0 Z" fill="#83462b"/>
+      <path d="M82 0 C90 400 76 800 86 1210" fill="none" stroke="#6a3622" stroke-width="4"/>
+    </g>
+    <!-- a little gold tassel, hung from its top -->
+    <g id="tassel" stroke="#26232e" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M0 0 V18" fill="none" stroke-width="4"/>
+      <circle cx="0" cy="24" r="9" fill="#f4bd3a" stroke-width="4"/>
+      <path d="M-8 32 L-14 64 C-6 70 6 70 14 64 L8 32 Z" fill="#f4bd3a" stroke-width="4"/>
+      <path d="M-4 40 L-6 62 M4 40 L6 62" fill="none" stroke="#c8871c" stroke-width="3"/>
+      <rect x="-10" y="30" width="20" height="7" rx="3" fill="#d6961f" stroke-width="3"/>
+    </g>
+    <!-- side drape, gathered with a gold rope tie -->
+    <g id="drape" stroke="#26232e" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-10 -10 L180 -10 C170 200 125 470 78 612 L78 662 C118 800 176 960 205 1112 L-10 1112 Z" fill="#8a3a2a" stroke-width="6"/>
+      <path d="M40 -10 C46 240 44 450 34 612 L56 612 C76 450 96 240 104 -10 Z" fill="#a24b35" stroke="none"/>
+      <path d="M34 662 C44 800 70 960 86 1112 L132 1112 C112 960 80 800 56 662 Z" fill="#a24b35" stroke="none"/>
+      <path d="M130 -10 C120 240 96 450 70 612 M18 -10 C20 240 16 450 12 612 M70 662 C100 800 140 960 162 1112 M14 662 C18 800 30 960 36 1112" fill="none" stroke="#5e2519" stroke-width="4"/>
+      <path d="M-10 -10 L180 -10 C170 200 125 470 78 612 L78 662 C118 800 176 960 205 1112 L-10 1112 Z" fill="none" stroke-width="6"/>
+      <rect x="-14" y="608" width="104" height="58" rx="22" fill="#f4bd3a" stroke-width="6"/>
+      <path d="M6 613 L22 661 M30 613 L46 661 M54 613 L70 661" fill="none" stroke="#c8871c" stroke-width="5"/>
+      <use xlink:href="#tassel" transform="translate(66 664) scale(1.6)"/>
+    </g>
+    <!-- music notes: head colour comes from the "color" of each use -->
+    <g id="note8" stroke="#26232e" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M14 -6 V-84" fill="none" stroke-width="6"/>
+      <path d="M14 -84 C24 -70 46 -64 44 -38 C42 -30 38 -26 34 -24 C38 -40 30 -52 14 -56 Z" fill="#26232e" stroke-width="4"/>
+      <ellipse cx="0" cy="0" rx="18" ry="13" transform="rotate(-22)" fill="currentColor" stroke-width="5"/>
+    </g>
+    <g id="note2" stroke="#26232e" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M14 -6 V-80 M70 -18 V-92" fill="none" stroke-width="6"/>
+      <path d="M11 -86 L73 -98 L73 -80 L11 -68 Z" fill="currentColor" stroke-width="5"/>
+      <ellipse cx="0" cy="0" rx="18" ry="13" transform="rotate(-22)" fill="currentColor" stroke-width="5"/>
+      <ellipse cx="56" cy="-12" rx="18" ry="13" transform="rotate(-22 56 -12)" fill="currentColor" stroke-width="5"/>
+    </g>
+    <!-- flowers -->
+    <g id="tulip" stroke="#26232e" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M0 24 V110" fill="none" stroke="#2f7d22" stroke-width="6"/>
+      <path d="M-18 -6 C-20 14 -10 26 0 26 C10 26 20 14 18 -6 L10 4 L5 -14 L0 2 L-5 -14 L-10 4 Z" fill="currentColor" stroke-width="4"/>
+    </g>
+    <g id="daisy" stroke="#26232e" stroke-width="3.5" stroke-linejoin="round">
+      <path d="M0 20 V110" fill="none" stroke="#2f7d22" stroke-width="6" stroke-linecap="round"/>
+      <g fill="currentColor">
+        <ellipse cx="0" cy="-15" rx="8" ry="13"/>
+        <ellipse cx="0" cy="-15" rx="8" ry="13" transform="rotate(45)"/>
+        <ellipse cx="0" cy="-15" rx="8" ry="13" transform="rotate(90)"/>
+        <ellipse cx="0" cy="-15" rx="8" ry="13" transform="rotate(135)"/>
+        <ellipse cx="0" cy="-15" rx="8" ry="13" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-15" rx="8" ry="13" transform="rotate(225)"/>
+        <ellipse cx="0" cy="-15" rx="8" ry="13" transform="rotate(270)"/>
+        <ellipse cx="0" cy="-15" rx="8" ry="13" transform="rotate(315)"/>
+      </g>
+      <circle r="9" fill="#f08c2e"/>
+    </g>
+    <!-- a footlight sitting on the stage edge -->
+    <g id="lamp" stroke="#26232e" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-36 -50 L-45 -61 M0 -58 V-72 M36 -50 L45 -61" fill="none" stroke-width="11"/>
+      <path d="M-36 -50 L-45 -61 M0 -58 V-72 M36 -50 L45 -61" fill="none" stroke="#ffe066" stroke-width="4.5"/>
+      <path d="M-32 -14 C-32 -54 32 -54 32 -14 Z" fill="#ffe066" stroke-width="5"/>
+      <ellipse cx="-12" cy="-32" rx="7" ry="5" fill="#fffbe0" stroke="none"/>
+      <rect x="-44" y="-18" width="88" height="18" rx="6" fill="#4a4756" stroke-width="5"/>
+    </g>
+  </defs>
+
+  <!-- back curtain with soft folds -->
+  <rect width="1600" height="1200" fill="#9b5632"/>
+  <use xlink:href="#fold" x="-40"/>
+  <use xlink:href="#fold" x="90"/>
+  <use xlink:href="#fold" x="220"/>
+  <use xlink:href="#fold" x="350"/>
+  <use xlink:href="#fold" x="480"/>
+  <use xlink:href="#fold" x="610"/>
+  <use xlink:href="#fold" x="740"/>
+  <use xlink:href="#fold" x="870"/>
+  <use xlink:href="#fold" x="1000"/>
+  <use xlink:href="#fold" x="1130"/>
+  <use xlink:href="#fold" x="1260"/>
+  <use xlink:href="#fold" x="1390"/>
+  <use xlink:href="#fold" x="1520"/>
+
+  <!-- side drapes tied back with gold rope -->
+  <use xlink:href="#drape"/>
+  <use xlink:href="#drape" transform="translate(1600 0) scale(-1 1)"/>
+
+  <!-- scalloped valance with gold braid and tassels -->
+  <path d="M-10 -10 H1610 V60 H1600 A80 34 0 0 1 1440 60 A80 34 0 0 1 1280 60 A80 34 0 0 1 1120 60 A80 34 0 0 1 960 60 A80 34 0 0 1 800 60 A80 34 0 0 1 640 60 A80 34 0 0 1 480 60 A80 34 0 0 1 320 60 A80 34 0 0 1 160 60 A80 34 0 0 1 0 60 H-10 Z" fill="#7e3527"/>
+  <g fill="#96432f">
+    <ellipse cx="80" cy="48" rx="44" ry="18"/><ellipse cx="240" cy="48" rx="44" ry="18"/><ellipse cx="400" cy="48" rx="44" ry="18"/>
+    <ellipse cx="560" cy="48" rx="44" ry="18"/><ellipse cx="720" cy="48" rx="44" ry="18"/><ellipse cx="880" cy="48" rx="44" ry="18"/>
+    <ellipse cx="1040" cy="48" rx="44" ry="18"/><ellipse cx="1200" cy="48" rx="44" ry="18"/><ellipse cx="1360" cy="48" rx="44" ry="18"/>
+    <ellipse cx="1520" cy="48" rx="44" ry="18"/>
+  </g>
+  <path d="M160 0 V60 M320 0 V60 M480 0 V60 M640 0 V60 M800 0 V60 M960 0 V60 M1120 0 V60 M1280 0 V60 M1440 0 V60" fill="none" stroke="#5e261c" stroke-width="4"/>
+  <path id="braid" d="M1610 60 H1600 A80 34 0 0 1 1440 60 A80 34 0 0 1 1280 60 A80 34 0 0 1 1120 60 A80 34 0 0 1 960 60 A80 34 0 0 1 800 60 A80 34 0 0 1 640 60 A80 34 0 0 1 480 60 A80 34 0 0 1 320 60 A80 34 0 0 1 160 60 A80 34 0 0 1 0 60 H-10" fill="none" stroke="#26232e" stroke-width="22" stroke-linejoin="round"/>
+  <path d="M1610 60 H1600 A80 34 0 0 1 1440 60 A80 34 0 0 1 1280 60 A80 34 0 0 1 1120 60 A80 34 0 0 1 960 60 A80 34 0 0 1 800 60 A80 34 0 0 1 640 60 A80 34 0 0 1 480 60 A80 34 0 0 1 320 60 A80 34 0 0 1 160 60 A80 34 0 0 1 0 60 H-10" fill="none" stroke="#f4bd3a" stroke-width="10" stroke-linejoin="round"/>
+  <use xlink:href="#tassel" transform="translate(160 66)"/>
+  <use xlink:href="#tassel" transform="translate(320 66)"/>
+  <use xlink:href="#tassel" transform="translate(480 66)"/>
+  <use xlink:href="#tassel" transform="translate(640 66)"/>
+  <use xlink:href="#tassel" transform="translate(800 66)"/>
+  <use xlink:href="#tassel" transform="translate(960 66)"/>
+  <use xlink:href="#tassel" transform="translate(1120 66)"/>
+  <use xlink:href="#tassel" transform="translate(1280 66)"/>
+  <use xlink:href="#tassel" transform="translate(1440 66)"/>
+
+  <!-- MUSIC STAND with two pages of music -->
+  <g stroke="#26232e" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="1082" y="660" width="16" height="420" fill="#423f4f" stroke-width="5"/>
+    <rect x="1074" y="800" width="32" height="24" rx="6" fill="#5c5970" stroke-width="4"/>
+    <path d="M952 482 L1228 470 L1236 660 L944 670 Z" fill="#423f4f" stroke-width="6"/>
+    <path d="M966 470 L1092 478 L1094 652 L960 658 Z" fill="#fbfaf5" stroke-width="4"/>
+    <path d="M1092 478 L1214 462 L1222 648 L1094 652 Z" fill="#fbfaf5" stroke-width="4"/>
+    <g fill="none" stroke="#8a8796" stroke-width="2.5">
+      <path d="M974 500 L1086 507 M974 508 L1086 515 M974 516 L1086 523 M974 524 L1086 531 M974 532 L1086 539"/>
+      <path d="M974 572 L1086 579 M974 580 L1086 587 M974 588 L1086 595 M974 596 L1086 603 M974 604 L1086 611"/>
+      <path d="M1100 506 L1208 492 M1100 514 L1208 500 M1100 522 L1208 508 M1100 530 L1208 516 M1100 538 L1208 524"/>
+      <path d="M1100 576 L1208 562 M1100 584 L1208 570 M1100 592 L1208 578 M1100 600 L1208 586 M1100 608 L1208 594"/>
+    </g>
+    <g fill="#26232e" stroke="none">
+      <ellipse cx="992" cy="521" rx="7" ry="5"/><ellipse cx="1018" cy="515" rx="7" ry="5"/><ellipse cx="1044" cy="525" rx="7" ry="5"/><ellipse cx="1068" cy="518" rx="7" ry="5"/>
+      <ellipse cx="994" cy="589" rx="7" ry="5"/><ellipse cx="1022" cy="597" rx="7" ry="5"/><ellipse cx="1048" cy="585" rx="7" ry="5"/><ellipse cx="1072" cy="594" rx="7" ry="5"/>
+      <ellipse cx="1118" cy="520" rx="7" ry="5"/><ellipse cx="1144" cy="509" rx="7" ry="5"/><ellipse cx="1170" cy="514" rx="7" ry="5"/><ellipse cx="1194" cy="502" rx="7" ry="5"/>
+      <ellipse cx="1120" cy="590" rx="7" ry="5"/><ellipse cx="1146" cy="578" rx="7" ry="5"/><ellipse cx="1172" cy="586" rx="7" ry="5"/><ellipse cx="1196" cy="574" rx="7" ry="5"/>
+    </g>
+    <g fill="none" stroke-width="3">
+      <path d="M998 519 V495 M1024 513 V489 M1050 523 V499 M1074 516 V492"/>
+      <path d="M1000 587 V563 M1028 595 V571 M1054 583 V559 M1078 592 V568"/>
+      <path d="M1124 518 V494 M1150 507 V483 M1176 512 V488 M1200 500 V476"/>
+      <path d="M1126 588 V564 M1152 576 V552 M1178 584 V560 M1202 572 V548"/>
+    </g>
+    <path d="M938 662 L1242 652 L1244 676 L936 686 Z" fill="#5c5970" stroke-width="5"/>
+  </g>
+
+  <!-- music notes floating out of the horn -->
+  <use xlink:href="#note8" transform="translate(1010 330)" color="#e5484d"/>
+  <use xlink:href="#note2" transform="translate(1080 210)" color="#3b7ddd"/>
+  <use xlink:href="#note8" transform="translate(1230 370)" color="#8b5cc7"/>
+  <use xlink:href="#note8" transform="translate(1330 220) rotate(10)" color="#3fa34d"/>
+  <use xlink:href="#note2" transform="translate(1290 580)" color="#f08c2e"/>
+  <use xlink:href="#note8" transform="translate(1330 830)" color="#e5484d"/>
+  <use xlink:href="#note8" transform="translate(930 860)" color="#3fa34d"/>
+  <use xlink:href="#note8" transform="translate(240 260) rotate(-8)" color="#3b7ddd"/>
+
+  <!-- THE BOY -->
+  <g stroke="#26232e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- neck -->
+    <path d="M418 380 V470 H472 V380 Z" fill="#f8cda6"/>
+    <path d="M421 398 C436 418 456 418 469 398 V420 C456 436 436 436 421 420 Z" fill="#eab48d" stroke="none"/>
+
+    <!-- both arms, first drawn whole behind the shirt -->
+    <path d="M292 548 L228 792 L458 692" fill="none" stroke-width="80"/>
+    <path d="M292 548 L228 792 L458 692" fill="none" stroke="#7ec3ef" stroke-width="68"/>
+    <path d="M690 548 L792 770 L678 836" fill="none" stroke-width="80"/>
+    <path d="M690 548 L792 770 L678 836" fill="none" stroke="#7ec3ef" stroke-width="68"/>
+
+    <!-- shirt -->
+    <path d="M262 520 C292 482 352 462 414 452 L476 452 C540 462 610 478 668 505 C712 530 728 600 735 700 L745 1022 L286 1022 C282 860 272 680 262 520 Z" fill="#7ec3ef"/>
+    <path d="M668 505 C712 530 728 600 735 700 L745 1022 L696 1022 C694 860 686 700 664 590 C660 560 656 530 640 494 Z" fill="#62a9df" stroke="none"/>
+    <path d="M262 520 C292 482 352 462 414 452 L476 452 C540 462 610 478 668 505 C712 530 728 600 735 700 L745 1022 L286 1022 C282 860 272 680 262 520 Z" fill="none"/>
+    <path d="M330 930 C345 955 350 985 348 1012 M684 880 C694 920 698 965 696 1012" fill="none" stroke="#4b8fc6" stroke-width="4"/>
+    <!-- pocket, buttons -->
+    <path d="M338 586 H404 V640 C404 650 396 656 386 656 H356 C346 656 338 650 338 640 Z" fill="#7ec3ef" stroke-width="4"/>
+    <path d="M338 602 H404" fill="none" stroke-width="4"/>
+    <path d="M446 530 V1012" fill="none" stroke="#4b8fc6" stroke-width="4"/>
+    <g fill="#ffffff" stroke-width="3">
+      <circle cx="452" cy="575" r="6"/><circle cx="452" cy="645" r="6"/><circle cx="452" cy="790" r="6"/><circle cx="452" cy="870" r="6"/><circle cx="452" cy="950" r="6"/>
+    </g>
+    <!-- dark T-shirt in the open collar, then the big pointed collar -->
+    <path d="M414 450 L445 535 L476 450 Z" fill="#2c3d72"/>
+    <path d="M416 440 C398 470 372 505 348 546 C372 531 396 519 414 517 L440 478 Z" fill="#a6d8f8"/>
+    <path d="M474 440 C492 470 518 505 542 546 C518 531 494 519 476 517 L450 478 Z" fill="#a6d8f8"/>
+
+    <!-- forearms drawn again in front of the shirt -->
+    <path d="M256 780 L458 692" fill="none" stroke-width="80" stroke-linecap="butt"/>
+    <path d="M256 780 L458 692" fill="none" stroke="#7ec3ef" stroke-width="68" stroke-linecap="butt"/>
+    <path d="M775 780 L678 836" fill="none" stroke-width="80" stroke-linecap="butt"/>
+    <path d="M775 780 L678 836" fill="none" stroke="#7ec3ef" stroke-width="68" stroke-linecap="butt"/>
+    <rect x="404" y="674" width="24" height="76" rx="8" transform="rotate(-23.5 416 712)" fill="#a6d8f8" stroke-width="5"/>
+    <rect x="690" y="785" width="24" height="74" rx="8" transform="rotate(-30 702 822)" fill="#a6d8f8" stroke-width="5"/>
+
+    <!-- jeans and belt -->
+    <rect x="286" y="1040" width="460" height="70" fill="#3f62a8"/>
+    <path d="M516 1046 V1100" fill="none" stroke="#2f4c88" stroke-width="4"/>
+    <rect x="282" y="1010" width="468" height="36" rx="4" fill="#7a4a28"/>
+    <rect x="580" y="1008" width="40" height="40" rx="6" fill="#f4bd3a" stroke-width="5"/>
+    <rect x="592" y="1020" width="16" height="16" rx="3" fill="#7a4a28" stroke-width="3"/>
+
+    <!-- head with puffed-out cheeks -->
+    <path d="M445 178 C503 178 545 214 548 268 C566 292 568 340 544 368 C520 396 484 404 445 404 C406 404 370 396 346 368 C322 340 324 292 342 268 C345 214 387 178 445 178 Z" fill="#f8cda6"/>
+    <!-- shaggy brown hair with bangs -->
+    <path d="M334 300 C318 220 352 150 445 148 C538 150 572 220 556 300 C548 288 544 274 542 258 C528 262 512 258 500 248 C486 260 466 262 450 252 C436 262 414 262 400 250 C388 260 366 262 350 256 C348 272 342 288 334 300 Z" fill="#8a5629"/>
+    <path d="M378 194 C404 170 446 162 478 168 C452 176 414 188 392 208 Z" fill="#a8703a" stroke="none"/>
+    <path d="M400 250 L404 230 M450 252 L452 230 M500 248 L496 228" fill="none" stroke-width="4"/>
+    <path d="M397 273 C404 264 419 263 428 269 M462 269 C471 263 486 264 493 273" fill="none" stroke="#6e4424" stroke-width="5"/>
+  </g>
+  <g>
+    <ellipse cx="412" cy="298" rx="10" ry="14" fill="#26232e"/>
+    <ellipse cx="478" cy="298" rx="10" ry="14" fill="#26232e"/>
+    <circle cx="415" cy="293" r="4" fill="#ffffff"/>
+    <circle cx="481" cy="293" r="4" fill="#ffffff"/>
+    <ellipse cx="378" cy="340" rx="21" ry="14" fill="#f6a08e"/>
+    <ellipse cx="512" cy="340" rx="21" ry="14" fill="#f6a08e"/>
+    <path d="M441 318 C437 328 447 332 453 326" fill="none" stroke="#26232e" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="446" cy="368" rx="13" ry="11" fill="#e2716b" stroke="#26232e" stroke-width="4"/>
+  </g>
+
+  <!-- THE HORN: outlines first, then gold on top so the tubes join cleanly -->
+  <g fill="none" stroke="#26232e" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="545" cy="760" rx="350" ry="115" transform="rotate(-50 545 760)" stroke-width="52"/>
+    <path d="M472 722 H714" stroke-width="34"/>
+    <path d="M484 370 C518 376 552 424 574 570" stroke-width="30"/>
+    <path d="M716 352 C740 410 752 452 750 505 L796 505 C796 452 810 410 840 352 Z" fill="#26232e" stroke-width="12"/>
+  </g>
+  <g fill="none" stroke="#f4bd3a" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="545" cy="760" rx="350" ry="115" transform="rotate(-50 545 760)" stroke-width="40"/>
+    <path d="M472 722 H714" stroke-width="22"/>
+    <path d="M484 370 C518 376 552 424 574 570" stroke-width="18"/>
+    <path d="M716 352 C740 410 752 452 750 505 L796 505 C796 452 810 410 840 352 Z" fill="#f4bd3a" stroke="none"/>
+  </g>
+  <!-- shine and shade on the tubes -->
+  <ellipse cx="545" cy="760" rx="338" ry="103" transform="rotate(-50 545 760)" fill="none" stroke="#d6961f" stroke-width="10"/>
+  <ellipse cx="545" cy="760" rx="360" ry="125" transform="rotate(-50 545 760)" fill="none" stroke="#fff3b8" stroke-width="7" stroke-linecap="round" stroke-dasharray="210 670 200 150 200 263" stroke-dashoffset="-120"/>
+  <path d="M490 363 C516 368 542 400 558 466" fill="none" stroke="#fff3b8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M490 716 H700" fill="none" stroke="#ffe27a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M742 395 C752 430 760 465 760 500 L770 500 C770 465 764 430 756 395 Z" fill="#ffe27a"/>
+  <path d="M806 388 C794 430 788 470 788 503 L796 503 C796 452 808 418 828 386 Z" fill="#d6961f"/>
+
+  <!-- three valves with pearly finger buttons -->
+  <g stroke="#26232e" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="555" y="628" width="10" height="24" fill="#d9d9e0" stroke-width="4"/>
+    <rect x="595" y="628" width="10" height="24" fill="#d9d9e0" stroke-width="4"/>
+    <rect x="635" y="628" width="10" height="24" fill="#d9d9e0" stroke-width="4"/>
+    <ellipse cx="560" cy="624" rx="15" ry="8" fill="#fff6e6" stroke-width="4"/>
+    <ellipse cx="600" cy="624" rx="15" ry="8" fill="#fff6e6" stroke-width="4"/>
+    <ellipse cx="640" cy="624" rx="15" ry="8" fill="#fff6e6" stroke-width="4"/>
+    <rect x="544" y="664" width="32" height="96" rx="8" fill="#f4bd3a" stroke-width="5"/>
+    <rect x="584" y="664" width="32" height="96" rx="8" fill="#f4bd3a" stroke-width="5"/>
+    <rect x="624" y="664" width="32" height="96" rx="8" fill="#f4bd3a" stroke-width="5"/>
+    <g fill="#ffe27a" stroke="none">
+      <rect x="550" y="672" width="7" height="80" rx="3"/><rect x="590" y="672" width="7" height="80" rx="3"/><rect x="630" y="672" width="7" height="80" rx="3"/>
+    </g>
+    <rect x="539" y="650" width="42" height="18" rx="5" fill="#d6961f" stroke-width="5"/>
+    <rect x="579" y="650" width="42" height="18" rx="5" fill="#d6961f" stroke-width="5"/>
+    <rect x="619" y="650" width="42" height="18" rx="5" fill="#d6961f" stroke-width="5"/>
+    <rect x="541" y="756" width="38" height="16" rx="6" fill="#d6961f" stroke-width="5"/>
+    <rect x="581" y="756" width="38" height="16" rx="6" fill="#d6961f" stroke-width="5"/>
+    <rect x="621" y="756" width="38" height="16" rx="6" fill="#d6961f" stroke-width="5"/>
+  </g>
+
+  <!-- the big round bell above his head -->
+  <g stroke="#26232e" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-10 775 212)">
+    <ellipse cx="775" cy="212" rx="188" ry="176" fill="#f4bd3a" stroke-width="6"/>
+    <path d="M612 170 C630 100 700 52 780 46 C730 70 676 110 648 176 Z" fill="#ffe27a" stroke="none"/>
+    <ellipse cx="785" cy="222" rx="146" ry="134" fill="#d9981f" stroke-width="5"/>
+    <ellipse cx="800" cy="236" rx="102" ry="94" fill="#bd7b16" stroke="none"/>
+    <ellipse cx="812" cy="248" rx="54" ry="50" fill="#7a4a12" stroke-width="4"/>
+    <path d="M680 200 C690 150 730 118 780 110 C745 135 715 165 702 210 Z" fill="#f4c24e" stroke="none"/>
+    <ellipse cx="640" cy="118" rx="11" ry="6" transform="rotate(-40 640 118)" fill="#fffbe6" stroke="none"/>
+    <ellipse cx="897" cy="327" rx="8" ry="4" transform="rotate(-45 897 327)" fill="#fffbe6" stroke="none"/>
+  </g>
+
+  <!-- mouthpiece at his lips -->
+  <g stroke="#26232e" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M459 351 L490 362 L490 376 L459 385 Z" fill="#f4bd3a" stroke-width="4"/>
+    <ellipse cx="459" cy="368" rx="6" ry="17" fill="#ffe27a" stroke-width="4"/>
+  </g>
+
+  <!-- hands holding the horn -->
+  <g stroke="#26232e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M440 664 C456 650 486 654 496 672 C506 692 498 716 476 722 C456 728 436 718 432 700 C428 686 432 672 440 664 Z" fill="#f8cda6"/>
+    <path d="M478 666 C490 672 494 680 490 688 M482 688 C494 694 496 704 490 712" fill="none" stroke-width="3.5"/>
+    <path d="M626 804 C642 792 670 796 680 812 C690 830 682 852 660 858 C640 862 620 852 616 836 C612 822 618 810 626 804 Z" fill="#f8cda6"/>
+    <path d="M630 812 C620 818 618 828 624 834 M628 834 C618 840 618 848 626 852" fill="none" stroke-width="3.5"/>
+  </g>
+
+  <!-- STAGE EDGE -->
+  <g stroke="#26232e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="-10" y="1124" width="1620" height="90" fill="#b8743f"/>
+    <path d="M200 1124 V1210 M440 1124 V1210 M680 1124 V1210 M920 1124 V1210 M1160 1124 V1210 M1400 1124 V1210" fill="none" stroke="#8f5730" stroke-width="4"/>
+    <path d="M70 1150 C90 1146 110 1150 130 1146 M290 1176 C315 1172 340 1176 365 1172 M540 1152 C560 1148 585 1152 605 1148 M780 1180 C805 1176 830 1180 850 1176 M1020 1150 C1045 1146 1070 1150 1090 1146 M1250 1178 C1275 1174 1300 1178 1325 1174 M1480 1152 C1500 1148 1525 1152 1545 1148" fill="none" stroke="#9a5f33" stroke-width="4"/>
+    <rect x="-10" y="1098" width="1620" height="26" fill="#e2aa6a"/>
+  </g>
+  <use xlink:href="#lamp" transform="translate(497 1100)"/>
+  <use xlink:href="#lamp" transform="translate(672 1100)"/>
+  <use xlink:href="#lamp" transform="translate(824 1100)"/>
+
+  <!-- flower box on the stage edge -->
+  <g stroke="#26232e" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M896 1050 C900 1010 930 990 950 984 C940 1010 930 1030 920 1050 Z M1250 1050 C1248 1012 1222 994 1200 988 C1212 1012 1222 1030 1228 1050 Z M1060 1050 C1062 1010 1085 994 1104 990 C1096 1014 1088 1032 1084 1050 Z" fill="#3f9b3a" stroke-width="4"/>
+  </g>
+  <use xlink:href="#tulip" transform="translate(912 960)" color="#e5484d"/>
+  <use xlink:href="#daisy" transform="translate(960 990)" fill="#ffd23f" color="#ffd23f"/>
+  <use xlink:href="#tulip" transform="translate(1004 952)" color="#f08c2e"/>
+  <use xlink:href="#daisy" transform="translate(1050 984)" fill="#ffffff" color="#ffffff"/>
+  <use xlink:href="#tulip" transform="translate(1098 966)" color="#e5484d"/>
+  <use xlink:href="#daisy" transform="translate(1146 990)" fill="#ffd23f" color="#ffd23f"/>
+  <use xlink:href="#tulip" transform="translate(1192 956)" color="#f08c2e"/>
+  <use xlink:href="#daisy" transform="translate(1240 984)" fill="#ffffff" color="#ffffff"/>
+  <g stroke="#26232e" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="878" y="1040" width="394" height="64" rx="6" fill="#c27a42" stroke-width="6"/>
+    <path d="M884 1072 H1266 M1010 1040 V1072 M1140 1040 V1072 M945 1072 V1104 M1075 1072 V1104 M1205 1072 V1104" fill="none" stroke="#9a5a2c" stroke-width="4"/>
+  </g>
+
+  <!-- white basket of flowers -->
+  <path d="M1312 1000 C1308 830 1512 830 1508 1000" fill="none" stroke="#26232e" stroke-width="28" stroke-linecap="round"/>
+  <path d="M1312 1000 C1308 830 1512 830 1508 1000" fill="none" stroke="#f5f1e6" stroke-width="16" stroke-linecap="round"/>
+  <path d="M1312 1000 C1308 830 1512 830 1508 1000" fill="none" stroke="#d8d0bd" stroke-width="16" stroke-dasharray="6 14"/>
+  <use xlink:href="#daisy" transform="translate(1342 962)" fill="#ffffff" color="#ffffff"/>
+  <use xlink:href="#tulip" transform="translate(1386 944)" color="#e5484d"/>
+  <use xlink:href="#daisy" transform="translate(1432 956)" fill="#ffd23f" color="#ffd23f"/>
+  <use xlink:href="#tulip" transform="translate(1478 948)" color="#f08c2e"/>
+  <use xlink:href="#daisy" transform="translate(1408 984)" fill="#f78fb3" color="#f78fb3"/>
+  <g stroke="#26232e" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M1292 990 L1528 990 L1508 1102 L1312 1102 Z" fill="#f5f1e6" stroke-width="6"/>
+    <g fill="none" stroke="#cfc6b0" stroke-width="4">
+      <path d="M1300 1032 H1520 M1305 1062 H1515 M1310 1090 H1510"/>
+      <path d="M1330 1004 V1030 M1370 1004 V1030 M1410 1004 V1030 M1450 1004 V1030 M1490 1004 V1030"/>
+      <path d="M1350 1034 V1060 M1390 1034 V1060 M1430 1034 V1060 M1470 1034 V1060"/>
+      <path d="M1330 1064 V1088 M1370 1064 V1088 M1410 1064 V1088 M1450 1064 V1088 M1490 1064 V1088"/>
+    </g>
+    <rect x="1284" y="978" width="252" height="26" rx="12" fill="#f5f1e6" stroke-width="6"/>
+  </g>
+</svg>

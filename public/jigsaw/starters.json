@@ -131,108 +131,144 @@
     "id": "looking-sharp",
     "file": "looking-sharp.jpg",
     "thumb": "looking-sharp.thumb.jpg",
-    "caption": "Looking sharp"
+    "caption": "Looking sharp",
+    "cartoon": "looking-sharp.cartoon.png",
+    "cartoonThumb": "looking-sharp.cartoon.thumb.png"
   },
   {
     "id": "playing-the-organ",
     "file": "playing-the-organ.jpg",
     "thumb": "playing-the-organ.thumb.jpg",
-    "caption": "Playing the organ"
+    "caption": "Playing the organ",
+    "cartoon": "playing-the-organ.cartoon.png",
+    "cartoonThumb": "playing-the-organ.cartoon.thumb.png"
   },
   {
     "id": "all-the-kids",
     "file": "all-the-kids.jpg",
     "thumb": "all-the-kids.thumb.jpg",
-    "caption": "All the kids together"
+    "caption": "All the kids together",
+    "cartoon": "all-the-kids.cartoon.png",
+    "cartoonThumb": "all-the-kids.cartoon.thumb.png"
   },
   {
     "id": "family-by-the-fountain",
     "file": "family-by-the-fountain.jpg",
     "thumb": "family-by-the-fountain.thumb.jpg",
-    "caption": "Family by the fountain"
+    "caption": "Family by the fountain",
+    "cartoon": "family-by-the-fountain.cartoon.png",
+    "cartoonThumb": "family-by-the-fountain.cartoon.thumb.png"
   },
   {
     "id": "water-ski-show",
     "file": "water-ski-show.jpg",
     "thumb": "water-ski-show.thumb.jpg",
-    "caption": "Water ski show"
+    "caption": "Water ski show",
+    "cartoon": "water-ski-show.cartoon.png",
+    "cartoonThumb": "water-ski-show.cartoon.thumb.png"
   },
   {
     "id": "doubles-water-skiing",
     "file": "doubles-water-skiing.jpg",
     "thumb": "doubles-water-skiing.thumb.jpg",
-    "caption": "Doubles water skiing"
+    "caption": "Doubles water skiing",
+    "cartoon": "doubles-water-skiing.cartoon.png",
+    "cartoonThumb": "doubles-water-skiing.cartoon.thumb.png"
   },
   {
     "id": "day-out",
     "file": "day-out.jpg",
     "thumb": "day-out.thumb.jpg",
-    "caption": "A day out together"
+    "caption": "A day out together",
+    "cartoon": "day-out.cartoon.png",
+    "cartoonThumb": "day-out.cartoon.thumb.png"
   },
   {
     "id": "graduation-day",
     "file": "graduation-day.jpg",
     "thumb": "graduation-day.thumb.jpg",
-    "caption": "Graduation day"
+    "caption": "Graduation day",
+    "cartoon": "graduation-day.cartoon.png",
+    "cartoonThumb": "graduation-day.cartoon.thumb.png"
   },
   {
     "id": "t-rex",
     "file": "t-rex.jpg",
     "thumb": "t-rex.thumb.jpg",
-    "caption": "Eaten by a T. rex!"
+    "caption": "Eaten by a T. rex!",
+    "cartoon": "t-rex.cartoon.png",
+    "cartoonThumb": "t-rex.cartoon.thumb.png"
   },
   {
     "id": "half-marathon",
     "file": "half-marathon.jpg",
     "thumb": "half-marathon.thumb.jpg",
-    "caption": "Half marathon finishers"
+    "caption": "Half marathon finishers",
+    "cartoon": "half-marathon.cartoon.png",
+    "cartoonThumb": "half-marathon.cartoon.thumb.png"
   },
   {
     "id": "tuba",
     "file": "tuba.jpg",
     "thumb": "tuba.thumb.jpg",
-    "caption": "Playing the tuba"
+    "caption": "Playing the tuba",
+    "cartoon": "tuba.cartoon.png",
+    "cartoonThumb": "tuba.cartoon.thumb.png"
   },
   {
     "id": "back-in-the-day",
     "file": "back-in-the-day.jpg",
     "thumb": "back-in-the-day.thumb.jpg",
-    "caption": "Back in the day"
+    "caption": "Back in the day",
+    "cartoon": "back-in-the-day.cartoon.png",
+    "cartoonThumb": "back-in-the-day.cartoon.thumb.png"
   },
   {
     "id": "best-friends",
     "file": "best-friends.jpg",
     "thumb": "best-friends.thumb.jpg",
-    "caption": "Best friends"
+    "caption": "Best friends",
+    "cartoon": "best-friends.cartoon.png",
+    "cartoonThumb": "best-friends.cartoon.thumb.png"
   },
   {
     "id": "cliff-edge",
     "file": "cliff-edge.jpg",
     "thumb": "cliff-edge.thumb.jpg",
-    "caption": "Hanging on at the cliff edge"
+    "caption": "Hanging on at the cliff edge",
+    "cartoon": "cliff-edge.cartoon.png",
+    "cartoonThumb": "cliff-edge.cartoon.thumb.png"
   },
   {
     "id": "tour-bus",
     "file": "tour-bus.jpg",
     "thumb": "tour-bus.thumb.jpg",
-    "caption": "Everyone on the tour bus"
+    "caption": "Everyone on the tour bus",
+    "cartoon": "tour-bus.cartoon.png",
+    "cartoonThumb": "tour-bus.cartoon.thumb.png"
   },
   {
     "id": "wedding-by-the-waterfall",
     "file": "wedding-by-the-waterfall.jpg",
     "thumb": "wedding-by-the-waterfall.thumb.jpg",
-    "caption": "Wedding by the waterfall"
+    "caption": "Wedding by the waterfall",
+    "cartoon": "wedding-by-the-waterfall.cartoon.png",
+    "cartoonThumb": "wedding-by-the-waterfall.cartoon.thumb.png"
   },
   {
     "id": "above-the-clouds",
     "file": "above-the-clouds.jpg",
     "thumb": "above-the-clouds.thumb.jpg",
-    "caption": "Above the clouds"
+    "caption": "Above the clouds",
+    "cartoon": "above-the-clouds.cartoon.png",
+    "cartoonThumb": "above-the-clouds.cartoon.thumb.png"
   },
   {
     "id": "chairlift",
     "file": "chairlift.jpg",
     "thumb": "chairlift.thumb.jpg",
-    "caption": "Snowy chairlift ride"
+    "caption": "Snowy chairlift ride",
+    "cartoon": "chairlift.cartoon.png",
+    "cartoonThumb": "chairlift.cartoon.thumb.png"
   }
 ]

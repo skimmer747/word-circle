@@ -1,0 +1,424 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1200" viewBox="0 0 1600 1200">
+  <defs>
+    <!-- puffy cloud -->
+    <g id="cloud">
+      <path d="M0 52 C-4 32 16 20 36 26 C46 4 80 -6 102 10 C120 -6 152 0 162 22 C184 18 202 34 196 52 C194 60 188 64 180 64 L12 64 C2 64 -2 58 0 52 Z" fill="#ffffff" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M16 56 C70 50 140 50 186 56 C182 60 178 60 172 60 L24 60 C20 60 18 58 16 56 Z" fill="#d6ecfa"/>
+    </g>
+
+    <!-- little fir with a snowy tip; body fill comes from each use -->
+    <g id="tf" stroke="#26232e" stroke-linejoin="round">
+      <path d="M0 -50 L13 -30 L7 -30 L18 -12 L10 -12 L21 4 L-21 4 L-10 -12 L-18 -12 L-7 -30 L-13 -30 Z" stroke-width="3.5"/>
+      <path d="M0 -50 L7 -39 L3 -37 L0 -40 L-3 -37 L-7 -39 Z M-18 -12 L18 -12 L15 -7 L9 -9 L3 -6 L-3 -9 L-9 -6 L-15 -8 Z" fill="#ffffff" stroke-width="2.5"/>
+    </g>
+
+    <!-- big snowy pine, origin at the foot of the trunk -->
+    <g id="pine" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-12 -4 V24 H12 V-4 Z" fill="#7a5638" stroke="#26232e" stroke-width="5"/>
+      <path d="M0 -220 L50 -150 L28 -150 L76 -80 L44 -80 L96 0 L-96 0 L-44 -80 L-76 -80 L-28 -150 L-50 -150 Z" fill="#2e8b4a"/>
+      <path d="M0 -220 L50 -150 L28 -150 L76 -80 L44 -80 L96 0 L0 0 Z" fill="#24763c"/>
+      <path d="M-50 -150 L50 -150 L41 -163 C32 -155 22 -165 12 -158 C3 -166 -6 -157 -15 -165 C-24 -156 -33 -165 -41 -163 Z" fill="#ffffff"/>
+      <path d="M-76 -80 L76 -80 L66 -95 C56 -86 45 -97 34 -89 C24 -98 13 -88 2 -96 C-9 -88 -20 -98 -30 -90 C-41 -98 -52 -88 -66 -95 Z" fill="#ffffff"/>
+      <path d="M-96 0 L96 0 L84 -16 C72 -7 61 -18 49 -9 C38 -19 26 -9 14 -17 C2 -9 -10 -19 -22 -9 C-34 -19 -46 -9 -58 -17 C-70 -8 -78 -17 -84 -16 Z" fill="#ffffff"/>
+      <path d="M0 -220 L22 -189 C15 -183 9 -190 2 -184 C-5 -190 -12 -183 -22 -189 Z" fill="#ffffff"/>
+      <path d="M41 -163 C32 -155 22 -165 12 -158 C3 -166 -6 -157 -15 -165 C-24 -156 -33 -165 -41 -163 M66 -95 C56 -86 45 -97 34 -89 C24 -98 13 -88 2 -96 C-9 -88 -20 -98 -30 -90 C-41 -98 -52 -88 -66 -95 M84 -16 C72 -7 61 -18 49 -9 C38 -19 26 -9 14 -17 C2 -9 -10 -19 -22 -9 C-34 -19 -46 -9 -58 -17 C-70 -8 -78 -17 -84 -16 M22 -189 C15 -183 9 -190 2 -184 C-5 -190 -12 -183 -22 -189" fill="none" stroke="#26232e" stroke-width="3.5"/>
+      <path d="M0 -220 L50 -150 L28 -150 L76 -80 L44 -80 L96 0 L-96 0 L-44 -80 L-76 -80 L-28 -150 L-50 -150 Z" fill="none" stroke="#26232e" stroke-width="6"/>
+    </g>
+
+    <!-- falling snowflakes -->
+    <g id="flake" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 -17 V17 M-14.7 -8.5 L14.7 8.5 M-14.7 8.5 L14.7 -8.5 M-5 -14 L0 -9 L5 -14 M-5 14 L0 9 L5 14" stroke="#26232e" stroke-width="9"/>
+      <path d="M0 -17 V17 M-14.7 -8.5 L14.7 8.5 M-14.7 8.5 L14.7 -8.5 M-5 -14 L0 -9 L5 -14 M-5 14 L0 9 L5 14" stroke="#ffffff" stroke-width="4"/>
+    </g>
+    <circle id="dot" r="7" fill="#ffffff" stroke="#26232e" stroke-width="3"/>
+
+    <!-- helmet shells (used for clipping the fleece linings) -->
+    <path id="shellA" d="M70 700 C46 690 30 660 26 600 C14 480 12 360 28 250 C44 130 150 10 330 -4 C500 -4 610 110 630 240 C650 360 652 480 642 600 C638 660 624 690 600 700 Z"/>
+    <clipPath id="clipShellA"><use xlink:href="#shellA"/></clipPath>
+    <path id="shellB" d="M722 702 C702 694 690 674 688 640 C676 540 674 430 705 340 C740 270 820 238 900 238 C980 238 1060 270 1095 340 C1126 430 1124 540 1112 640 C1110 674 1098 694 1078 702 Z"/>
+    <clipPath id="clipShellB"><use xlink:href="#shellB"/></clipPath>
+
+    <!-- goggle lenses (for clipping their shine) -->
+    <path id="lensA" d="M76 154 C74 92 120 46 198 42 L462 36 C522 36 552 72 552 124 L550 186 C548 218 528 232 502 230 C462 228 430 210 396 196 C360 182 306 184 274 200 C230 222 150 236 108 226 C84 220 78 196 76 154 Z"/>
+    <clipPath id="clipLensA"><use xlink:href="#lensA"/></clipPath>
+    <path id="lensB" d="M712 318 C712 268 748 236 805 234 L985 230 C1028 230 1038 266 1038 304 L1036 388 C1034 420 1010 432 978 430 C952 428 938 408 900 408 C862 408 848 428 822 430 C770 434 714 424 714 390 Z"/>
+    <clipPath id="clipLensB"><use xlink:href="#lensB"/></clipPath>
+
+    <path id="faceA" d="M116 508 A218 240 0 1 0 552 508 A218 240 0 1 0 116 508 Z"/>
+    <clipPath id="clipFaceA"><use xlink:href="#faceA"/></clipPath>
+    <path id="faceB" d="M760 582 A140 158 0 1 0 1040 582 A140 158 0 1 0 760 582 Z"/>
+    <clipPath id="clipFaceB"><use xlink:href="#faceB"/></clipPath>
+
+    <path id="sleeveA" d="M1520 1210 C1482 1132 1422 1072 1332 1022 C1180 952 980 922 800 926 C620 930 450 960 330 1000 L290 1210 Z"/>
+    <clipPath id="clipSleeveA"><use xlink:href="#sleeveA"/></clipPath>
+  </defs>
+
+  <!-- ================= SKY ================= -->
+  <rect width="1600" height="1200" fill="#9fd6f6"/>
+  <use xlink:href="#cloud" transform="translate(690 26)"/>
+  <use xlink:href="#cloud" transform="translate(905 120) scale(0.7)"/>
+  <use xlink:href="#cloud" transform="translate(1360 70) scale(0.95)"/>
+  <use xlink:href="#cloud" transform="translate(-60 470) scale(0.8)"/>
+
+  <!-- far blue mountains with snowy tops -->
+  <path d="M530 470 L640 398 L720 446 L820 362 L930 440 L1040 372 L1150 430 L1260 342 L1380 418 L1480 350 L1610 412 L1610 720 L530 720 Z" fill="#a9b9e3" stroke="#26232e" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="#ffffff" stroke="#26232e" stroke-width="4" stroke-linejoin="round">
+    <path d="M640 398 L672 418 L660 426 L648 416 L636 428 L622 420 L612 416 Z"/>
+    <path d="M1260 342 L1300 368 L1286 378 L1272 366 L1258 380 L1244 368 L1228 368 Z"/>
+    <path d="M1480 350 L1524 370 L1510 382 L1496 370 L1482 384 L1468 372 L1450 374 Z"/>
+  </g>
+
+  <!-- wooded band of little snowy firs -->
+  <path d="M530 520 C800 506 1100 492 1610 478 L1610 720 L530 720 Z" fill="#3f8f6a" stroke="#26232e" stroke-width="5" stroke-linejoin="round"/>
+  <g>
+    <use xlink:href="#tf" fill="#4f9f7a" transform="translate(600 524) scale(1.1)"/>
+    <use xlink:href="#tf" fill="#3c8a66" transform="translate(640 522) scale(0.95)"/>
+    <use xlink:href="#tf" fill="#4f9f7a" transform="translate(680 520) scale(1.1)"/>
+    <use xlink:href="#tf" fill="#3c8a66" transform="translate(720 518) scale(0.95)"/>
+    <use xlink:href="#tf" fill="#4f9f7a" transform="translate(760 516) scale(1.1)"/>
+    <use xlink:href="#tf" fill="#3c8a66" transform="translate(620 556) scale(1)"/>
+    <use xlink:href="#tf" fill="#46966f" transform="translate(660 554) scale(1.1)"/>
+    <use xlink:href="#tf" fill="#3c8a66" transform="translate(700 552) scale(1)"/>
+    <use xlink:href="#tf" fill="#46966f" transform="translate(740 550) scale(1.1)"/>
+    <use xlink:href="#tf" fill="#4f9f7a" transform="translate(1280 486) scale(1.1)"/>
+    <use xlink:href="#tf" fill="#3c8a66" transform="translate(1320 485) scale(0.95)"/>
+    <use xlink:href="#tf" fill="#4f9f7a" transform="translate(1360 484) scale(1.1)"/>
+    <use xlink:href="#tf" fill="#3c8a66" transform="translate(1400 483) scale(0.95)"/>
+    <use xlink:href="#tf" fill="#4f9f7a" transform="translate(1440 482) scale(1.1)"/>
+    <use xlink:href="#tf" fill="#3c8a66" transform="translate(1480 481) scale(0.95)"/>
+    <use xlink:href="#tf" fill="#4f9f7a" transform="translate(1520 480) scale(1.1)"/>
+    <use xlink:href="#tf" fill="#3c8a66" transform="translate(1560 479) scale(0.95)"/>
+    <use xlink:href="#tf" fill="#4f9f7a" transform="translate(1600 478) scale(1.1)"/>
+    <use xlink:href="#tf" fill="#46966f" transform="translate(1300 522) scale(1.1)"/>
+    <use xlink:href="#tf" fill="#3c8a66" transform="translate(1340 521) scale(1)"/>
+    <use xlink:href="#tf" fill="#46966f" transform="translate(1380 520) scale(1.1)"/>
+    <use xlink:href="#tf" fill="#3c8a66" transform="translate(1420 519) scale(1)"/>
+    <use xlink:href="#tf" fill="#46966f" transform="translate(1460 518) scale(1.1)"/>
+    <use xlink:href="#tf" fill="#3c8a66" transform="translate(1500 517) scale(1)"/>
+    <use xlink:href="#tf" fill="#46966f" transform="translate(1540 516) scale(1.1)"/>
+    <use xlink:href="#tf" fill="#3c8a66" transform="translate(1580 515) scale(1)"/>
+  </g>
+
+  <!-- snowy slope in the distance -->
+  <path d="M530 600 C800 590 1100 578 1610 566 L1610 900 L530 900 Z" fill="#ffffff" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <g fill="#dceaf8">
+    <path d="M530 612 C800 602 1100 590 1610 578 L1610 600 C1300 612 1000 626 760 630 C640 632 580 636 530 640 Z"/>
+    <path d="M1300 690 C1360 676 1440 678 1500 692 C1440 704 1360 704 1300 690 Z"/>
+  </g>
+
+  <!-- bare winter tree with snow on its branches -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1336 680 C1338 600 1336 520 1332 430 M1336 600 C1316 572 1302 548 1294 512 M1337 560 C1358 532 1372 508 1380 474 M1333 480 C1320 456 1312 434 1310 404 M1333 470 C1342 446 1350 424 1352 394 M1294 512 L1278 498 M1380 474 L1396 462 M1310 404 L1298 388 M1352 394 L1364 378" stroke="#26232e" stroke-width="15"/>
+    <path d="M1336 680 C1338 600 1336 520 1332 430 M1336 600 C1316 572 1302 548 1294 512 M1337 560 C1358 532 1372 508 1380 474 M1333 480 C1320 456 1312 434 1310 404 M1333 470 C1342 446 1350 424 1352 394 M1294 512 L1278 498 M1380 474 L1396 462 M1310 404 L1298 388 M1352 394 L1364 378" stroke="#8a6a52" stroke-width="6"/>
+  </g>
+  <path d="M1326 690 C1328 620 1328 560 1326 500 L1342 500 C1344 560 1344 620 1348 690 Z" fill="#8a6a52" stroke="#26232e" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="#ffffff" stroke="#26232e" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M1286 506 C1290 494 1304 494 1306 506 Z"/>
+    <path d="M1370 476 C1374 464 1390 464 1392 476 Z"/>
+    <path d="M1300 402 C1304 390 1318 390 1320 402 Z"/>
+    <path d="M1344 396 C1348 384 1362 384 1364 396 Z"/>
+    <path d="M1322 432 C1326 420 1340 420 1342 432 Z"/>
+  </g>
+
+  <!-- big snowy pine on the right -->
+  <use xlink:href="#pine" transform="translate(1540 790) scale(1.55)"/>
+
+  <!-- a little skier coming down the hill -->
+  <g transform="translate(1440 690)" stroke="#26232e" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-40 -6 L34 2 C42 3 46 0 50 -6 C55 -1 50 12 36 10 L-40 2 C-46 1 -46 -7 -40 -6 Z" fill="#ffd02e" stroke-width="3"/>
+    <path d="M-26 -50 L-40 -2 M20 -48 L30 4" fill="none" stroke-width="4"/>
+    <path d="M-8 -34 L-12 -6 M8 -32 L10 -2" fill="none" stroke-width="13"/>
+    <path d="M-8 -34 L-12 -6 M8 -32 L10 -2" fill="none" stroke="#3d3b4f" stroke-width="7"/>
+    <path d="M-14 -62 L-24 -48 M14 -62 L20 -46" fill="none" stroke-width="11"/>
+    <path d="M-14 -62 L-24 -48 M14 -62 L20 -46" fill="none" stroke="#e5343a" stroke-width="5"/>
+    <path d="M-15 -66 C-10 -71 10 -71 15 -66 L19 -32 C8 -28 -8 -28 -19 -32 Z" fill="#e5343a" stroke-width="3.5"/>
+    <circle cy="-80" r="11" fill="#f8cda6" stroke-width="3.5"/>
+    <path d="M-11 -82 C-11 -96 11 -96 11 -82 Z" fill="#7d4fd1" stroke-width="3.5"/>
+    <circle cy="-95" r="4.5" fill="#ffffff" stroke-width="3"/>
+  </g>
+
+  <!-- lift cables -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M-10 215 L1610 30 M-10 360 L1610 160" stroke="#26232e" stroke-width="9"/>
+    <path d="M-10 215 L1610 30 M-10 360 L1610 160" stroke="#c9d2dc" stroke-width="3"/>
+  </g>
+  <!-- a chair going by with a rider waving -->
+  <g stroke="#26232e" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M1400 186 V300" fill="none" stroke-width="11"/>
+    <path d="M1400 186 V300" fill="none" stroke="#9aa3b5" stroke-width="4"/>
+    <path d="M1388 178 H1412 V196 H1388 Z" fill="#3a3848" stroke-width="4"/>
+    <path d="M1362 236 L1338 210 L1330 218" fill="none" stroke-width="10"/>
+    <path d="M1362 236 L1338 210 L1330 218" fill="none" stroke="#2f6fd6" stroke-width="4"/>
+    <circle cx="1328" cy="214" r="7" fill="#f8cda6" stroke-width="3"/>
+    <circle cx="1376" cy="222" r="12" fill="#f8cda6" stroke-width="3.5"/>
+    <path d="M1364 220 C1364 204 1388 204 1388 220 Z" fill="#ffd02e" stroke-width="3.5"/>
+    <path d="M1362 236 C1364 232 1388 232 1390 236 L1392 266 L1360 266 Z" fill="#2f6fd6" stroke-width="3.5"/>
+    <path d="M1342 300 H1458 V312 H1342 Z" fill="#e5343a" stroke-width="4"/>
+    <path d="M1348 262 H1452 V276 H1348 Z" fill="#e5343a" stroke-width="4"/>
+    <path d="M1352 276 V300 M1448 276 V300" fill="none" stroke-width="4"/>
+    <path d="M1362 300 L1358 324 M1380 300 L1378 326" fill="none" stroke-width="10"/>
+    <path d="M1362 300 L1358 324 M1380 300 L1378 326" fill="none" stroke="#3d3b4f" stroke-width="4"/>
+  </g>
+
+  <!-- ================= RIGHT MAN: grey beard, dark helmet, blue goggles, blue jacket ================= -->
+  <!-- blue jacket -->
+  <path d="M680 1210 L682 800 C690 760 730 735 780 728 L1100 700 C1200 706 1300 722 1420 756 C1500 778 1560 798 1610 812 L1610 1210 Z" fill="#2f6fd6" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M684 800 C690 770 712 750 740 740 C726 800 722 880 724 960 L682 980 Z" fill="#2558b0"/>
+  <path d="M1300 740 C1360 752 1420 770 1480 790 C1430 788 1360 772 1300 760 Z" fill="#5b93ea"/>
+  <!-- sleeve seam, dark arm band and an elbow crease -->
+  <path d="M1420 758 C1400 900 1394 1050 1402 1210" fill="none" stroke="#26232e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M1470 838 L1610 852 L1610 912 L1462 898 Z" fill="#2c3d72" stroke="#26232e" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M1470 1040 C1500 1050 1540 1052 1570 1044 M1480 1090 C1510 1098 1540 1098 1566 1090" fill="none" stroke="#2558b0" stroke-width="6" stroke-linecap="round"/>
+  <!-- chest pocket with a zip -->
+  <path d="M1292 880 L1392 868 L1396 884 L1296 896 Z" fill="#2558b0" stroke="#26232e" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M1384 884 H1398 V914 H1384 Z" fill="#c9d2dc" stroke="#26232e" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- white piping along the zip -->
+  <path d="M866 752 C920 796 990 846 1090 922" fill="none" stroke="#26232e" stroke-width="20" stroke-linecap="round"/>
+  <path d="M866 752 C920 796 990 846 1090 922" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+  <!-- stand-up collar with a light blue neck warmer inside -->
+  <path d="M772 742 C772 706 790 682 825 676 L985 668 C1040 666 1085 680 1098 712 L1094 748 C1000 768 860 772 772 742 Z" fill="#2f6fd6" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M985 676 C1030 672 1062 682 1078 700 L1066 730 C1044 714 1014 706 984 706 Z" fill="#8fd0f2" stroke="#26232e" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M790 730 C860 748 980 748 1086 730" fill="none" stroke="#2558b0" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- helmet, fleece lining, face -->
+  <use xlink:href="#shellB" fill="#34323f" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <g clip-path="url(#clipShellB)">
+    <ellipse cx="900" cy="590" rx="178" ry="196" fill="#9e9ca6" stroke="#26232e" stroke-width="5"/>
+    <path d="M736 520 c6 -6 14 -6 18 0 M740 580 c6 -6 14 -6 18 0 M1046 520 c6 -6 14 -6 18 0 M1042 580 c6 -6 14 -6 18 0 M744 630 c6 -6 14 -6 18 0 M1040 630 c6 -6 14 -6 18 0 M752 676 c6 -6 14 -6 18 0 M1032 676 c6 -6 14 -6 18 0" fill="none" stroke="#7f7d88" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <path d="M1060 300 C1090 340 1108 400 1112 470 C1100 420 1084 370 1056 330 Z" fill="#4b495a"/>
+  <use xlink:href="#faceB" fill="#f8cda6"/>
+  <g clip-path="url(#clipFaceB)">
+    <path d="M1000 430 C1040 480 1052 560 1036 640 C1024 690 996 724 960 744 L1060 744 L1060 420 Z" fill="#efb88f"/>
+  </g>
+  <use xlink:href="#faceB" fill="none" stroke="#26232e" stroke-width="6"/>
+  <!-- grey hair curling out by the temples -->
+  <g stroke="#26232e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M766 462 C748 496 744 540 758 580 C766 566 774 556 786 548 C782 528 786 506 798 486 C790 478 778 470 766 462 Z" fill="#b5b2ae"/>
+    <path d="M1034 462 C1052 496 1056 540 1042 580 C1034 566 1026 556 1014 548 C1018 528 1014 506 1002 486 C1010 478 1022 470 1034 462 Z" fill="#b5b2ae"/>
+    <path d="M766 500 C772 512 774 526 772 540 M1034 500 C1028 512 1026 526 1028 540" fill="none" stroke="#8f8b87" stroke-width="4"/>
+  </g>
+  <!-- chin strap -->
+  <path d="M786 668 C798 690 812 706 832 720 M1014 668 C1002 690 988 706 968 720" fill="none" stroke="#26232e" stroke-width="12" stroke-linecap="round"/>
+  <!-- eyes, brows, nose, cheeks -->
+  <path d="M822 500 C836 489 858 487 874 494 M928 494 C944 487 966 489 980 500" fill="none" stroke="#8f8b87" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="848" cy="530" rx="12" ry="16" fill="#26232e"/>
+  <ellipse cx="954" cy="530" rx="12" ry="16" fill="#26232e"/>
+  <circle cx="851" cy="525" r="3.8" fill="#ffffff"/>
+  <circle cx="957" cy="525" r="3.8" fill="#ffffff"/>
+  <path d="M832 552 C842 558 856 558 866 552 M938 552 C948 558 962 558 972 552" fill="none" stroke="#d99a78" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="808" cy="590" rx="18" ry="11" fill="#f6a08e"/>
+  <ellipse cx="994" cy="590" rx="18" ry="11" fill="#f6a08e"/>
+  <path d="M898 556 C888 584 904 594 918 586" fill="none" stroke="#26232e" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- grey beard, smile, mustache -->
+  <path d="M804 588 C810 680 848 744 902 758 C956 744 994 680 1000 588 C992 612 980 630 962 638 L842 638 C824 630 812 612 804 588 Z" fill="#e4e2de" stroke="#26232e" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M968 644 C982 636 992 620 998 602 C994 672 966 724 926 748 C954 718 966 684 968 644 Z" fill="#cbc7c1"/>
+  <path d="M852 640 C880 648 924 648 952 640 C946 686 858 686 852 640 Z" fill="#7d2432" stroke="#26232e" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M857 643 C884 651 920 651 947 643 L944 654 C920 660 884 660 860 654 Z" fill="#ffffff"/>
+  <path d="M875 671 C890 663 914 663 930 671 C916 678 890 678 875 671 Z" fill="#f07474"/>
+  <path d="M836 642 C850 614 880 606 902 618 C924 606 954 614 968 642 C946 634 922 630 902 633 C882 630 858 634 836 642 Z" fill="#e4e2de" stroke="#26232e" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M872 700 C880 708 890 712 900 712 M904 726 C912 728 920 726 926 720" fill="none" stroke="#b5b1ab" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- goggles pushed up on the helmet: olive frame, shiny blue lens -->
+  <g stroke="#26232e" stroke-linejoin="round">
+    <path d="M1056 290 L1116 322 L1120 384 L1056 372 Z" fill="#5f6d3b" stroke-width="5"/>
+    <path d="M692 300 L678 330 L676 392 L694 392 Z" fill="#5f6d3b" stroke-width="5"/>
+    <path d="M688 310 C688 250 735 212 800 210 L990 206 C1045 206 1060 250 1060 300 L1058 395 C1056 440 1020 458 975 454 C945 450 930 428 900 428 C870 428 855 450 825 454 C765 460 690 445 690 400 Z" fill="#5f6d3b" stroke-width="6"/>
+    <path d="M720 228 C750 216 780 214 820 214" fill="none" stroke="#7d8c52" stroke-width="7" stroke-linecap="round"/>
+    <use xlink:href="#lensB" fill="#2f6fd6"/>
+    <g clip-path="url(#clipLensB)" stroke="none">
+      <path d="M690 352 L1060 296 L1060 346 L690 404 Z" fill="#2fbf71"/>
+      <path d="M690 404 L1060 346 L1060 366 L690 424 Z" fill="#7d4fd1"/>
+      <path d="M776 230 L836 230 L762 334 L716 334 Z" fill="#9be7ff"/>
+      <path d="M850 230 L874 230 L800 334 L782 334 Z" fill="#9be7ff"/>
+      <path d="M960 240 C990 244 1010 262 1016 290 L1004 292 C998 270 982 256 958 252 Z" fill="#ffffff"/>
+    </g>
+    <use xlink:href="#lensB" fill="none" stroke-width="5"/>
+  </g>
+
+  <!-- ================= RED LIFT POLE ================= -->
+  <g stroke="#26232e" stroke-linejoin="round">
+    <path d="M1112 -10 H1272 V1080 H1112 Z" fill="#e5343a" stroke-width="6"/>
+    <path d="M1232 -7 H1269 V1077 H1232 Z" fill="#c4262c" stroke="none"/>
+    <path d="M1138 0 H1158 V1070 H1138 Z" fill="#ff7a7d" stroke="none"/>
+    <path d="M1112 -10 H1272 V1080 H1112 Z" fill="none" stroke-width="6"/>
+    <path d="M1100 150 H1284 V188 H1100 Z" fill="#c4262c" stroke-width="5"/>
+    <path d="M1100 590 H1284 V628 H1100 Z" fill="#c4262c" stroke-width="5"/>
+    <path d="M1100 150 H1284 L1282 142 C1270 132 1258 144 1246 136 C1234 146 1222 134 1210 142 C1198 132 1186 144 1174 136 C1162 146 1150 134 1138 142 C1126 132 1114 144 1102 142 Z" fill="#ffffff" stroke-width="4"/>
+    <path d="M1100 590 H1284 L1282 582 C1270 572 1258 584 1246 576 C1234 586 1222 574 1210 582 C1198 572 1186 584 1174 576 C1162 586 1150 574 1138 582 C1126 572 1114 584 1102 582 Z" fill="#ffffff" stroke-width="4"/>
+    <circle cx="1126" cy="170" r="6" fill="#9aa3b5" stroke-width="3.5"/>
+    <circle cx="1258" cy="170" r="6" fill="#9aa3b5" stroke-width="3.5"/>
+    <circle cx="1126" cy="610" r="6" fill="#9aa3b5" stroke-width="3.5"/>
+    <circle cx="1258" cy="610" r="6" fill="#9aa3b5" stroke-width="3.5"/>
+  </g>
+
+  <!-- ================= LEFT MAN: glasses, dark helmet, white goggles, green jacket ================= -->
+  <!-- grey fleece neck warmer -->
+  <path d="M-10 640 C70 630 150 650 210 664 C300 676 420 676 520 668 C590 662 640 664 680 676 L696 820 L-10 820 Z" fill="#a6a4ad" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M30 680 c8 -6 16 -6 22 0 M110 700 c8 -6 16 -6 22 0 M200 740 c8 -6 16 -6 22 0 M600 760 c8 -6 16 -6 22 0" fill="none" stroke="#86848e" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- green jacket body -->
+  <path d="M-10 760 C100 770 250 785 400 795 C520 800 600 795 660 790 C760 805 860 830 960 865 C1100 920 1250 995 1380 1075 C1440 1112 1490 1160 1520 1210 L-10 1210 Z" fill="#7a9a3a" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <!-- collar seam and shading -->
+  <path d="M-10 806 C100 816 250 830 400 838 C520 842 600 838 664 832" fill="none" stroke="#4f6a22" stroke-width="5" stroke-linecap="round"/>
+  <path d="M-7 812 C40 816 80 822 104 828 C86 920 70 1040 62 1207 L-7 1207 Z" fill="#63812c"/>
+  <path d="M104 828 C86 920 70 1040 62 1207" fill="none" stroke="#4f6a22" stroke-width="5" stroke-linecap="round"/>
+  <path d="M700 812 C800 830 880 858 940 880 C860 870 780 850 700 832 Z" fill="#94b450"/>
+  <!-- shoulder seam -->
+  <path d="M660 800 C700 860 760 900 820 924" fill="none" stroke="#4f6a22" stroke-width="5" stroke-linecap="round"/>
+  <!-- front zip with a pull -->
+  <path d="M472 800 C480 860 486 920 492 980" fill="none" stroke="#26232e" stroke-width="12" stroke-linecap="round"/>
+  <path d="M472 800 C480 860 486 920 492 980" fill="none" stroke="#c9d2dc" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 8"/>
+  <path d="M464 838 H490 V896 C490 904 464 904 464 896 Z" fill="#3a3848" stroke="#26232e" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M472 852 H482 V884 H472 Z" fill="#c9d2dc" stroke="#26232e" stroke-width="3" stroke-linejoin="round"/>
+  <!-- chest pocket flap with a snap -->
+  <path d="M150 874 L360 880 L356 940 C290 948 210 944 146 934 Z" fill="#6f8f33" stroke="#26232e" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="254" cy="914" r="11" fill="#3a3848" stroke="#26232e" stroke-width="4"/>
+  <path d="M164 890 L344 895" fill="none" stroke="#4f6a22" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="10 8"/>
+
+  <!-- hand and watch coming out of the sleeve (bottom left) -->
+  <path d="M360 1020 C280 1025 205 1048 155 1084 C105 1120 76 1166 66 1210 L340 1210 Z" fill="#f8cda6" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M110 1210 C120 1180 140 1160 166 1148 M180 1210 C186 1190 198 1176 214 1168" fill="none" stroke="#d99a78" stroke-width="4" stroke-linecap="round"/>
+  <path d="M322 1022 C302 1072 294 1140 298 1210 L250 1210 C246 1140 254 1076 276 1028 Z" fill="#3a3848" stroke="#26232e" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M262 1060 C276 1046 300 1048 310 1062 L304 1108 C290 1120 268 1118 256 1104 Z" fill="#c9d2dc" stroke="#26232e" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M268 1068 C278 1060 294 1060 302 1070 L298 1100 C288 1108 274 1108 266 1098 Z" fill="#ffffff" stroke="#26232e" stroke-width="3"/>
+  <path d="M284 1084 L286 1072 M284 1084 L294 1088" fill="none" stroke="#26232e" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- the arm stretched out to take the picture -->
+  <use xlink:href="#sleeveA" fill="#7a9a3a"/>
+  <g clip-path="url(#clipSleeveA)">
+    <path d="M1310 1032 C1150 966 950 946 780 949 C650 951 540 968 440 994 L430 970 C540 950 650 934 780 932 C960 930 1160 956 1340 1020 Z" fill="#94b450"/>
+    <path d="M700 1210 C760 1140 900 1100 1060 1110 C1200 1120 1320 1160 1400 1210 Z" fill="#63812c"/>
+    <path d="M760 1010 C800 1030 850 1040 900 1040 M1000 1030 C1050 1050 1100 1064 1150 1066 M1250 1080 C1290 1100 1320 1124 1340 1150 M1300 1064 C1330 1078 1356 1100 1372 1122" fill="none" stroke="#4f6a22" stroke-width="5" stroke-linecap="round"/>
+    <!-- cuff with a strap -->
+    <path d="M330 1000 C400 978 480 962 560 952 C548 1040 535 1130 525 1210 L290 1210 Z" fill="#63812c" stroke="#26232e" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M346 1022 C400 1004 470 994 530 990 L536 1064 C480 1068 410 1078 360 1094 Z" fill="#7a9a3a" stroke="#26232e" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M364 1036 C410 1022 466 1012 518 1008 M372 1080 C418 1068 470 1058 522 1052" fill="none" stroke="#4f6a22" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="10 8"/>
+  </g>
+  <use xlink:href="#sleeveA" fill="none" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- helmet, fleece lining, face -->
+  <use xlink:href="#shellA" fill="#3a3848" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <g clip-path="url(#clipShellA)">
+    <ellipse cx="334" cy="520" rx="262" ry="290" fill="#a6a4ad" stroke="#26232e" stroke-width="5"/>
+    <path d="M84 470 c8 -7 18 -7 24 0 M80 560 c8 -7 18 -7 24 0 M88 640 c8 -7 18 -7 24 0 M564 470 c8 -7 18 -7 24 0 M566 560 c8 -7 18 -7 24 0 M558 640 c8 -7 18 -7 24 0" fill="none" stroke="#86848e" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <path d="M70 700 H600" fill="none" stroke="#26232e" stroke-width="6" stroke-linecap="round"/>
+  <use xlink:href="#faceA" fill="#f8cda6"/>
+  <g clip-path="url(#clipFaceA)">
+    <path d="M470 300 C540 360 566 460 552 560 C540 650 500 714 440 750 L580 750 L580 290 Z" fill="#efb88f"/>
+    <!-- short stubble -->
+    <path d="M150 560 C162 650 232 744 334 748 C436 744 506 650 518 560 C494 590 462 600 432 598 C402 590 370 584 334 584 C298 584 266 590 236 598 C206 600 174 590 150 560 Z" fill="#ebbd9f"/>
+  </g>
+  <use xlink:href="#faceA" fill="none" stroke="#26232e" stroke-width="6"/>
+  <!-- chin strap with a buckle -->
+  <path d="M588 600 C592 650 590 700 578 748 M80 610 C84 660 96 706 116 744" fill="none" stroke="#26232e" stroke-width="13" stroke-linecap="round"/>
+  <path d="M570 682 H604 V716 H570 Z" fill="#3a3848" stroke="#26232e" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M578 690 H596 V708 H578 Z" fill="#9aa3b5" stroke="#26232e" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- face -->
+  <path d="M196 392 C218 380 252 378 282 386 M386 386 C416 378 450 380 472 392" fill="none" stroke="#a77b4f" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="243" cy="456" rx="15" ry="20" fill="#26232e"/>
+  <ellipse cx="425" cy="456" rx="15" ry="20" fill="#26232e"/>
+  <circle cx="247" cy="450" r="4.5" fill="#ffffff"/>
+  <circle cx="429" cy="450" r="4.5" fill="#ffffff"/>
+  <!-- thin glasses -->
+  <g fill="none" stroke="#26232e" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="170" y="408" width="146" height="94" rx="34" stroke-width="5"/>
+    <rect x="352" y="408" width="146" height="94" rx="34" stroke-width="5"/>
+    <path d="M316 440 C326 428 342 428 352 440 M170 440 L126 430 M498 440 L542 430" stroke-width="5"/>
+    <path d="M190 428 L206 418 M372 428 L388 418" stroke="#ffffff" stroke-width="5"/>
+  </g>
+  <ellipse cx="196" cy="560" rx="30" ry="17" fill="#f6a08e"/>
+  <ellipse cx="472" cy="560" rx="30" ry="17" fill="#f6a08e"/>
+  <path d="M330 506 C318 540 336 554 356 542" fill="none" stroke="#26232e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M244 610 C290 626 378 626 424 610 C416 684 252 684 244 610 Z" fill="#7d2432" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M251 615 C296 630 372 630 417 615 L412 634 C370 646 298 646 256 634 Z" fill="#ffffff"/>
+  <path d="M286 662 C310 648 358 648 382 662 C362 674 306 674 286 662 Z" fill="#f07474"/>
+
+  <!-- front of the helmet over the forehead -->
+  <g clip-path="url(#clipShellA)">
+    <path d="M0 470 C80 380 200 330 334 330 C468 330 588 380 668 470 L668 -20 L0 -20 Z" fill="#3a3848"/>
+    <path d="M60 438 C140 366 230 344 334 344 C438 344 528 366 608 438" fill="none" stroke="#4d4a5e" stroke-width="16"/>
+    <path d="M0 470 C80 380 200 330 334 330 C468 330 588 380 668 470" fill="none" stroke="#26232e" stroke-width="6"/>
+    <path d="M470 270 C530 290 580 330 610 390 C600 340 580 300 560 272 Z" fill="#504d63"/>
+  </g>
+  <path d="M70 700 C46 690 30 660 26 600 C14 480 12 360 28 250 C44 130 150 10 330 -4 C500 -4 610 110 630 240 C650 360 652 480 642 600 C638 660 624 690 600 700" fill="none" stroke="#26232e" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- big white goggles with a red lens, pushed up -->
+  <g stroke="#26232e" stroke-linejoin="round">
+    <path d="M52 160 L36 192 L36 272 L60 250 Z" fill="#ffffff" stroke-width="5"/>
+    <path d="M582 150 L614 186 L620 270 L584 216 Z" fill="#ffffff" stroke-width="5"/>
+    <path d="M42 214 L56 206 M598 226 L612 236" fill="none" stroke-width="5"/>
+    <path d="M46 150 C42 66 104 14 196 8 L466 2 C544 2 586 52 586 122 L582 196 C578 242 548 262 508 260 C456 258 420 236 388 222 C360 210 310 210 282 226 C236 252 140 270 88 254 C56 244 48 206 46 150 Z" fill="#ffffff" stroke-width="6"/>
+    <g fill="#26232e" stroke="none">
+      <path d="M120 22 L150 16 L142 32 L112 38 Z"/>
+      <path d="M230 8 L262 6 L254 22 L222 24 Z"/>
+      <path d="M340 4 L372 3 L364 19 L332 20 Z"/>
+      <path d="M450 4 L480 4 L474 20 L444 20 Z"/>
+      <path d="M556 60 L572 84 L560 92 L548 70 Z"/>
+      <path d="M560 160 L576 170 L570 206 L556 196 Z"/>
+      <path d="M58 120 L72 104 L72 132 L60 144 Z"/>
+      <path d="M62 196 L78 206 L84 236 L66 228 Z"/>
+      <path d="M154 238 L180 236 L172 250 L146 254 Z"/>
+      <path d="M470 236 L496 244 L490 256 L462 250 Z"/>
+    </g>
+    <use xlink:href="#lensA" fill="#e5343a"/>
+    <g clip-path="url(#clipLensA)" stroke="none">
+      <path d="M60 196 C200 200 400 170 560 150 L560 240 L60 240 Z" fill="#b81f26"/>
+      <path d="M150 40 L210 40 L130 200 L84 200 Z" fill="#ff8a8a"/>
+      <path d="M232 40 L254 40 L176 196 L158 196 Z" fill="#ff8a8a"/>
+      <path d="M430 56 C480 56 516 74 528 108 L514 112 C502 84 474 70 430 70 Z" fill="#ffffff"/>
+    </g>
+    <use xlink:href="#lensA" fill="none" stroke-width="5"/>
+  </g>
+
+  <!-- ================= FALLING SNOW ================= -->
+  <g>
+    <use xlink:href="#flake" transform="translate(640 70)"/>
+    <use xlink:href="#flake" transform="translate(1000 50) scale(0.9)"/>
+    <use xlink:href="#flake" transform="translate(1080 210) scale(0.8)"/>
+    <use xlink:href="#flake" transform="translate(1320 120) scale(1.1)"/>
+    <use xlink:href="#flake" transform="translate(1560 240)"/>
+    <use xlink:href="#flake" transform="translate(1500 420) scale(0.8)"/>
+    <use xlink:href="#flake" transform="translate(660 330) scale(0.8)"/>
+    <use xlink:href="#flake" transform="translate(24 120) scale(0.9)"/>
+    <use xlink:href="#flake" transform="translate(1190 300)"/>
+    <use xlink:href="#flake" transform="translate(1200 820) scale(0.9)"/>
+    <use xlink:href="#flake" transform="translate(220 1020) scale(1.1)"/>
+    <use xlink:href="#flake" transform="translate(620 880)"/>
+    <use xlink:href="#flake" transform="translate(860 1080) scale(1.2)"/>
+    <use xlink:href="#flake" transform="translate(1260 1140)"/>
+    <use xlink:href="#flake" transform="translate(1520 980) scale(1.1)"/>
+    <use xlink:href="#flake" transform="translate(800 790) scale(0.8)"/>
+    <use xlink:href="#flake" transform="translate(1340 820) scale(0.9)"/>
+    <use xlink:href="#flake" transform="translate(60 900)"/>
+    <use xlink:href="#flake" transform="translate(410 1150) scale(0.9)"/>
+    <use xlink:href="#flake" transform="translate(1070 1000) scale(0.8)"/>
+    <use xlink:href="#dot" transform="translate(760 150)"/>
+    <use xlink:href="#dot" transform="translate(900 30)"/>
+    <use xlink:href="#dot" transform="translate(1220 40)"/>
+    <use xlink:href="#dot" transform="translate(1460 60)"/>
+    <use xlink:href="#dot" transform="translate(1590 130)"/>
+    <use xlink:href="#dot" transform="translate(1290 380)"/>
+    <use xlink:href="#dot" transform="translate(1420 560)"/>
+    <use xlink:href="#dot" transform="translate(700 470)"/>
+    <use xlink:href="#dot" transform="translate(16 300)"/>
+    <use xlink:href="#dot" transform="translate(14 560)"/>
+    <use xlink:href="#dot" transform="translate(1180 460)"/>
+    <use xlink:href="#dot" transform="translate(1230 720)"/>
+    <use xlink:href="#dot" transform="translate(740 1150)"/>
+    <use xlink:href="#dot" transform="translate(980 1180)"/>
+    <use xlink:href="#dot" transform="translate(1440 1170)"/>
+    <use xlink:href="#dot" transform="translate(1580 1060)"/>
+    <use xlink:href="#dot" transform="translate(1300 960)"/>
+    <use xlink:href="#dot" transform="translate(920 820)"/>
+    <use xlink:href="#dot" transform="translate(360 970)"/>
+    <use xlink:href="#dot" transform="translate(130 1060)"/>
+    <use xlink:href="#dot" transform="translate(40 820)"/>
+    <use xlink:href="#dot" transform="translate(560 880)"/>
+    <use xlink:href="#dot" transform="translate(700 990)"/>
+    <use xlink:href="#dot" transform="translate(1590 700)"/>
+    <use xlink:href="#dot" transform="translate(620 600)"/>
+  </g>
+</svg>
