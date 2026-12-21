@@ -100,6 +100,20 @@ describe('the starter pictures list', () => {
     expect(keepAt('top-left')).toEqual({ x: 0, y: 0 });
   });
 
+  it('takes an exact place as "N% down" or "N% across", alone or with words', () => {
+    expect(keepAt('40% down')).toEqual({ x: 0.5, y: 0.4 });
+    expect(keepAt('10% across')).toEqual({ x: 0.1, y: 0.25 });
+    expect(keepAt('left, 35% down')).toEqual({ x: 0, y: 0.35 });
+    expect(keepAt('12.5% Down, 80% across')).toEqual({ x: 0.8, y: 0.125 });
+    // Past either end goes to that end, like the frame can't leave the photo.
+    expect(keepAt('150% down')).toEqual({ x: 0.5, y: 1 });
+  });
+
+  it('zooms in with "zoom N%", to trim a white border off a screenshot', () => {
+    expect(keepAt('zoom 115%, 33% across')).toEqual({ x: 0.33, y: 0.25, zoom: 1.15 });
+    expect(keepAt('top, Zoom 150%')).toEqual({ x: 0.5, y: 0, zoom: 1.5 });
+  });
+
   it('drops accents from ids, precomposed or decomposed', () => {
     expect(slug('Café.jpg')).toBe('cafe');
     expect(slug('Café.jpg')).toBe('cafe');

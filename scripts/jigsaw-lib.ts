@@ -1,4 +1,4 @@
-import { START_CROP, type CropAt } from '../src/jigsaw/crop';
+import { clamp01, START_CROP, type CropAt } from '../src/jigsaw/crop';
 
 /** What captions.txt says about one photo. */
 export interface StarterNote {
@@ -6,10 +6,15 @@ export interface StarterNote {
   keep: CropAt;
 }
 
-/** Which part of a photo to keep, from words like "top", "bottom left", "top-left" or "middle". */
+/**
+ * Which part of a photo to keep, from words like "top", "bottom left", "top-left" or "middle", or an exact place
+ * such as "40% down" or "10% across" (0% is the top or left, 100% the bottom or right) for a tall or wide photo
+ * where the words land too far off. "zoom 115%" keeps a smaller part, such as to trim a screenshot's white border.
+ */
 export function keepAt(words: string): CropAt {
   const keep = { ...START_CROP };
-  for (const word of words.toLowerCase().split(/[^a-z]+/)) {
+  const lower = words.toLowerCase();
+  for (const word of lower.split(/[^a-z]+/)) {
     if (word === 'left') keep.x = 0;
     else if (word === 'center') keep.x = 0.5;
     else if (word === 'right') keep.x = 1;
@@ -17,6 +22,11 @@ export function keepAt(words: string): CropAt {
     else if (word === 'middle') keep.y = 0.5;
     else if (word === 'bottom') keep.y = 1;
   }
+  for (const [, percent, way] of lower.matchAll(/(\d+(?:\.\d+)?)\s*%\s*(down|across)/g)) {
+    keep[way === 'down' ? 'y' : 'x'] = clamp01(Number(percent) / 100);
+  }
+  const zoom = lower.match(/zoom\s*(\d+(?:\.\d+)?)\s*%/);
+  if (zoom) return { ...keep, zoom: Number(zoom[1]) / 100 };
   return keep;
 }
 
