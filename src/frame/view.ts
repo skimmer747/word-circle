@@ -18,6 +18,10 @@ export interface CelebrationLine {
 
 /** What a game puts on the "Well done!" card. */
 export interface CelebrationCard {
+  /** In place of "Well done, …!"; a line break splits it over two lines. */
+  title?: string;
+  /** Today's real Wordle: bigger print in a thick black frame, like its page. */
+  wordle?: boolean;
   /** Shown in green squares under "Well done!" (Word Guess). */
   word?: string;
   lines: CelebrationLine[];
@@ -35,10 +39,17 @@ export interface CelebrationCard {
 /** A card telling her something, with a Close button. */
 export interface NoticeCard {
   /** Shown beside the title. */
-  icon: string;
+  icon?: string;
+  /** A line break splits it over two lines. */
   title: string;
   /** Short sentences, one paragraph each. */
   lines: string[];
+  /** On its button in place of "Close". */
+  closeLabel?: string;
+  /** Stays until she taps its button. Other cards close by themselves after a while. */
+  stays?: boolean;
+  /** Today's real Wordle: bigger print in a thick black frame, like its page. */
+  wordle?: boolean;
 }
 
 /** A game's card in the Games pop-up. */
@@ -192,8 +203,8 @@ export class FrameView {
   showCelebration(card: CelebrationCard, layout: FrameLayout, title: string): void {
     this.celebrate.replaceChildren();
     el('div', 'celebrate-dim', this.celebrate);
-    const box = el('div', card.word ? 'card with-word' : 'card', this.celebrate);
-    el('div', 'card-title', box).textContent = title;
+    const box = el('div', `card${card.word ? ' with-word' : ''}${card.wordle ? ' wordle' : ''}`, this.celebrate);
+    el('div', 'card-title', box).textContent = card.title ?? title;
     if (card.word) {
       const word = el('div', 'card-word', box);
       for (const letter of card.word) el('span', '', word).textContent = letter.toUpperCase();
@@ -389,14 +400,15 @@ export class FrameView {
   showNotice(notice: NoticeCard, layout: FrameLayout): void {
     this.noticePopup.replaceChildren();
     el('div', 'celebrate-dim', this.noticePopup);
-    const card = el('div', 'notice-card', this.noticePopup);
+    const card = el('div', notice.wordle ? 'notice-card wordle' : 'notice-card', this.noticePopup);
     const title = el('div', 'notice-title', card);
-    title.innerHTML = `${notice.icon}<span></span>`;
+    title.innerHTML = `${notice.icon ?? ''}<span></span>`;
     title.querySelector('span')!.textContent = notice.title;
     for (const line of notice.lines) el('p', 'notice-line', card).textContent = line;
     const close = el('button', 'next close', this.noticePopup);
     close.type = 'button';
-    close.innerHTML = `${CLOSE_ICON}<span>Close</span>`;
+    close.innerHTML = notice.closeLabel ? '<span></span>' : `${CLOSE_ICON}<span>Close</span>`;
+    if (notice.closeLabel) close.querySelector('span')!.textContent = notice.closeLabel;
     this.noticePopup.classList.add('visible');
     this.placeNotice(layout);
   }

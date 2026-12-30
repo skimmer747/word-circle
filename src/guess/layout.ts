@@ -12,19 +12,39 @@ const WIDE_KEY = 1.5;
 const BOARD_GAP = 24;
 const SQUARE_GAP = 8;
 const SQUARE_MAX = 110;
-const SQUARE_LETTER_SCALE = 0.62;
-const KEY_LETTER_SCALE = 0.55;
-/** Yellow letters in a square's corners: at least 24 px, on a little yellow square a bit bigger than the letter. */
-const CORNER_MIN_FONT = 24;
-const CORNER_FONT_SCALE = 0.35;
-const CORNER_TILE_SCALE = 1.15;
-const CORNER_INSET = 2;
-/** Space between the left column (Hint, All letters, Yellow help, Today's Wordle) and the board. */
+/** Every square and key has a thin black edge, and a checked letter has a thick colored band inside it. */
+const EDGE = 3;
+const SQUARE_BAND_SCALE = 0.08;
+const KEY_BAND_SCALE = 0.07;
+const BAND_MIN = 5;
+/** Letters are as big as they can be with a W (the widest: 0.88 of its font size) still inside the band. */
+const WIDEST_LETTER = 0.89;
+/** Keys are wider than they're tall, so this share of the font size has to fit in their height. */
+const KEY_LETTER_HEIGHT = 0.8;
+/** "Enter" is 2.55 times its font size wide; the space either side of it on its key. */
+const ENTER_WIDTH = 2.6;
+const WIDE_KEY_PADDING = 11;
+/** Yellow letters in a square's corners: four little squares that just fit inside the orange border of her next square. */
+const CURSOR_BORDER = 6;
+const CORNER_INSET = 1;
+/** Space between the left column (Hint, All letters, Yellow help, Share) and the board. */
 const COLUMN_GAP = 24;
 /** Space between the board and the top-right buttons. */
 const CORNER_CLEARANCE = 16;
 const BUTTON_GAP = 16;
-const DAILY_MAX_HEIGHT = 180;
+const SHARE_MAX_HEIGHT = 180;
+/** The sign right of the board: the space around it, and its border and padding. */
+const SIGN_GAP = 20;
+const SIGN_TOP_GAP = 16;
+/** Clear of the real Wordle's black frame around the screen. */
+const SIGN_EDGE_GAP = 26;
+const SIGN_PADDING = 24;
+/** Its longest big line ("Today's") and small line ("today's Wordle"), as shares of their font sizes... */
+const SIGN_BIG_WIDTH = 3.55;
+const SIGN_SMALL_WIDTH = 7.2;
+/** ...and the height of three big lines, and of two small ones with a gap above them. */
+const SIGN_BIG_HEIGHT = 3.3;
+const SIGN_SMALL_HEIGHT = 3.3;
 
 export interface Key {
   /** "key:a" … "key:z", "key:enter" or "key:back". */
@@ -39,18 +59,31 @@ export interface GuessLayout {
   squareSize: number;
   squareGap: number;
   squareFont: number;
+  /** The colored band inside a checked square's edge. */
+  squareBand: number;
   /** The yellow letters in the corners of the row she's typing: their size, their little squares, and the space around them. */
   cornerFont: number;
   cornerSize: number;
   cornerInset: number;
   keys: Key[];
   keyFont: number;
+  keyBand: number;
+  /** "Enter" and "Back". */
+  wideKeyFont: number;
   hintButton: Rect;
   allLettersButton: Rect;
   /** Turns the yellow letters in the corners on and off. */
   yellowHelpButton: Rect;
-  /** Today's Wordle label, or Share today's Wordle. */
-  dailyButton: Rect;
+  /** Share today's Wordle. */
+  shareButton: Rect;
+  /**
+   * The sign saying which word this is. It fills the space right of the board, thumb zone included, as there's nothing
+   * on it to tap.
+   */
+  sign: Rect;
+  signPadding: number;
+  signFont: number;
+  signSmallFont: number;
   /** Next, over the keyboard, while she looks back at a finished word. */
   reviewButton: Rect;
 }
@@ -79,11 +112,14 @@ export function computeGuessLayout(frame: FrameLayout): GuessLayout {
   const byHeight = (boardBottom - play.y - 5 * SQUARE_GAP) / 6;
   const byWidth = (regionRight - regionLeft - 4 * SQUARE_GAP) / 5;
   const squareSize = Math.floor(Math.min(SQUARE_MAX, byHeight, byWidth));
-  const cornerFont = Math.max(CORNER_MIN_FONT, Math.round(squareSize * CORNER_FONT_SCALE));
+  const squareBand = Math.max(BAND_MIN, Math.round(squareSize * SQUARE_BAND_SCALE));
+  const keyBand = Math.max(BAND_MIN, Math.round(keyH * KEY_BAND_SCALE));
+  const keyEdge = 2 * (EDGE + keyBand);
+  const cornerSize = Math.floor((squareSize - 2 * CURSOR_BORDER - 3 * CORNER_INSET) / 2);
   const boardW = 5 * squareSize + 4 * SQUARE_GAP;
   const boardH = 6 * squareSize + 5 * SQUARE_GAP;
-  const centered = play.x + play.w / 2 - boardW / 2;
-  const boardX = Math.min(Math.max(centered, regionLeft), regionRight - boardW);
+  // As far left as it goes, to leave the most room for the sign.
+  const boardX = regionLeft;
   const boardY = play.y + (boardBottom - play.y - boardH) / 2;
   const rows: Rect[] = Array.from({ length: 6 }, (_, i) => ({
     x: boardX,
@@ -94,24 +130,39 @@ export function computeGuessLayout(frame: FrameLayout): GuessLayout {
 
   const allLettersButton: Rect = { ...hintButton, y: hintButton.y + hintButton.h + BUTTON_GAP };
   const yellowHelpButton: Rect = { ...hintButton, y: allLettersButton.y + allLettersButton.h + BUTTON_GAP };
-  const dailyY = yellowHelpButton.y + yellowHelpButton.h + BUTTON_GAP;
-  const dailyButton: Rect = { x: hintButton.x, y: dailyY, w: hintButton.w, h: Math.min(DAILY_MAX_HEIGHT, boardBottom - dailyY) };
+  const shareY = yellowHelpButton.y + yellowHelpButton.h + BUTTON_GAP;
+  const shareButton: Rect = { x: hintButton.x, y: shareY, w: hintButton.w, h: Math.min(SHARE_MAX_HEIGHT, boardBottom - shareY) };
+
+  const signX = boardX + boardW + SIGN_GAP;
+  const signY = frame.corner.y + frame.corner.h + SIGN_TOP_GAP;
+  const sign: Rect = { x: signX, y: signY, w: frame.width - SIGN_EDGE_GAP - signX, h: boardY + boardH - signY };
+  const signWidth = sign.w - 2 * SIGN_PADDING;
+  const bigByWidth = signWidth / SIGN_BIG_WIDTH;
+  const smallByWidth = signWidth / SIGN_SMALL_WIDTH;
+  const signScale = Math.min(1, (sign.h - 2 * SIGN_PADDING) / (bigByWidth * SIGN_BIG_HEIGHT + smallByWidth * SIGN_SMALL_HEIGHT));
 
   return {
     frame,
     rows,
     squareSize,
     squareGap: SQUARE_GAP,
-    squareFont: Math.round(squareSize * SQUARE_LETTER_SCALE),
-    cornerFont,
-    cornerSize: Math.floor(cornerFont * CORNER_TILE_SCALE),
+    squareFont: Math.floor((squareSize - 2 * (EDGE + squareBand)) / WIDEST_LETTER),
+    squareBand,
+    cornerFont: Math.min(cornerSize - 1, Math.floor((cornerSize - 4) / WIDEST_LETTER)),
+    cornerSize,
     cornerInset: CORNER_INSET,
     keys,
-    keyFont: Math.round(keyH * KEY_LETTER_SCALE),
+    keyFont: Math.floor(Math.min((keyW - keyEdge) / WIDEST_LETTER, (keyH - keyEdge) / KEY_LETTER_HEIGHT)),
+    keyBand,
+    wideKeyFont: Math.floor((wideW - 2 * WIDE_KEY_PADDING) / ENTER_WIDTH),
     hintButton,
     allLettersButton,
     yellowHelpButton,
-    dailyButton,
+    shareButton,
+    sign,
+    signPadding: SIGN_PADDING,
+    signFont: Math.floor(bigByWidth * signScale),
+    signSmallFont: Math.floor(smallByWidth * signScale),
     reviewButton: reviewButtonIn({ x: play.x, y: keyboardTop, w: play.w, h: bottomY + keyH - keyboardTop }),
   };
 }

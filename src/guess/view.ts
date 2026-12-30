@@ -1,9 +1,10 @@
 import type { Rect } from '../frame/layout';
 import { el, place, restartAnimation, wait } from '../ui/dom';
-import { BACK_ICON, CHECK_ICON, CORNERS_ICON, ENTER_ICON, HINT_ICON, KEYBOARD_ICON, NEWS_ICON, SHARE_ICON } from '../ui/icons';
+import { CHECK_ICON, CORNERS_ICON, HINT_ICON, KEYBOARD_ICON, SHARE_ICON } from '../ui/icons';
 import { flyHintStar, landHintLetter } from '../ui/hint-star';
 import type { GuessLayout } from './layout';
 import type { Corner, KeyState, Mark } from './rules';
+import type { SignText } from './sign';
 
 /** How one board square looks: empty, where her next letter goes (orange), typed but not checked, or checked. */
 export type SquareLook = 'empty' | 'cursor' | 'typed' | Mark;
@@ -15,16 +16,15 @@ export interface SquareView {
   corners?: readonly Corner[];
 }
 
-/** The left column's third button: nothing, the Today's Wordle label, or Share today's Wordle. */
-export type DailyMode = 'none' | 'label' | 'share';
-
 export interface GuessScreenState {
   /** The six board rows, top to bottom. */
   rows: SquareView[][];
   keys: ReadonlyMap<string, KeyState>;
   allLetters: boolean;
   yellowHelp: boolean;
-  daily: DailyMode;
+  /** Share today's Wordle is offered. */
+  share: boolean;
+  sign: SignText;
 }
 
 /** Time for each square to color in when a guess is checked. */
@@ -42,7 +42,7 @@ export class GuessView {
   private hintButton: HTMLElement | null = null;
   private allButton: HTMLElement | null = null;
   private yellowButton: HTMLElement | null = null;
-  private dailyButton: HTMLElement | null = null;
+  private shareButton: HTMLElement | null = null;
 
   /** Draws into `layer`. Buttons are drawn here but tapped through the touch tracker, which works with a resting thumb. */
   constructor(private readonly layer: HTMLElement) {}
@@ -50,7 +50,10 @@ export class GuessView {
   render(layout: GuessLayout, state: GuessScreenState, animateIn: boolean): void {
     this.layout = layout;
     const board = document.createElement('div');
-    board.className = 'board guess';
+    // The real Wordle has a page of its own: white, in a thick black frame.
+    board.className = state.sign.real ? 'board guess real' : 'board guess';
+    board.style.setProperty('--square-band', `${layout.squareBand}px`);
+    board.style.setProperty('--key-band', `${layout.keyBand}px`);
     this.layer.replaceChildren(board);
     this.board = board;
 
@@ -78,12 +81,10 @@ export class GuessView {
       key.type = 'button';
       key.dataset.letter = letter;
       key.style.fontSize = `${layout.keyFont}px`;
-      if (letter === 'enter') {
+      if (letter === 'enter' || letter === 'back') {
         key.classList.add('wide');
-        key.innerHTML = `${ENTER_ICON}<span>Enter</span>`;
-      } else if (letter === 'back') {
-        key.classList.add('wide');
-        key.innerHTML = `${BACK_ICON}<span>Back</span>`;
+        key.style.fontSize = `${layout.wideKeyFont}px`;
+        key.textContent = letter === 'enter' ? 'Enter' : 'Back';
       } else {
         key.textContent = letter.toUpperCase();
       }
@@ -95,10 +96,11 @@ export class GuessView {
     this.hintButton = this.buildButton(board, 'hint', HINT_ICON, 'Hint', layout.hintButton);
     this.allButton = this.buildButton(board, 'all-letters', KEYBOARD_ICON, 'All letters', layout.allLettersButton);
     this.yellowButton = this.buildButton(board, 'yellow-help', CORNERS_ICON, 'Yellow help', layout.yellowHelpButton);
-    this.dailyButton = this.buildButton(board, 'daily', NEWS_ICON, "Today's Wordle", layout.dailyButton);
+    this.shareButton = this.buildButton(board, 'share-today', SHARE_ICON, "Share today's Wordle", layout.shareButton);
+    this.buildSign(board, state.sign);
     this.setAllLetters(state.allLetters);
     this.setYellowHelp(state.yellowHelp);
-    this.setDaily(state.daily);
+    this.setShare(state.share);
 
     if (animateIn) {
       board.classList.add('entering');
@@ -219,12 +221,19 @@ export class GuessView {
     this.yellowButton.innerHTML = `${on ? CHECK_ICON : CORNERS_ICON}<span>Yellow help</span>`;
   }
 
-  setDaily(mode: DailyMode): void {
-    const button = this.dailyButton;
-    if (!button) return;
-    button.classList.toggle('hidden', mode === 'none');
-    button.classList.toggle('share', mode === 'share');
-    button.innerHTML = mode === 'share' ? `${SHARE_ICON}<span>Share today's Wordle</span>` : `${NEWS_ICON}<span>Today's Wordle</span>`;
+  setShare(on: boolean): void {
+    this.shareButton?.classList.toggle('hidden', !on);
+  }
+
+  /** The sign right of the board. It isn't a button: there's nothing on it to tap. */
+  private buildSign(board: HTMLElement, text: SignText): void {
+    const { sign: rect, signFont, signSmallFont } = this.layout;
+    const sign = el('div', text.real ? 'sign real' : 'sign', board);
+    place(sign, rect);
+    sign.style.setProperty('--big', `${signFont}px`);
+    sign.style.setProperty('--small', `${signSmallFont}px`);
+    for (const line of text.big) el('div', 'sign-big', sign).textContent = line;
+    for (const line of text.small) el('div', 'sign-small', sign).textContent = line;
   }
 
   private buildButton(board: HTMLElement, kind: string, icon: string, label: string, rect: Rect): HTMLElement {

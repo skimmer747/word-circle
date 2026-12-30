@@ -180,13 +180,14 @@ export class Frame implements FrameHost {
     });
   }
 
-  notice(card: NoticeCard): void {
-    if (this.blocked() || !this.layout) return;
+  notice(card: NoticeCard): boolean {
+    if (this.blocked() || !this.layout) return false;
     this.hideHelp();
     this.noticeOpen = true;
     this.view.showNotice(card, this.layout);
-    this.noticeAutoClose = window.setTimeout(() => this.closeNotice(), NOTICE_OPEN_MS);
+    if (!card.stays) this.noticeAutoClose = window.setTimeout(() => this.closeNotice(), NOTICE_OPEN_MS);
     this.updateTouchTargets();
+    return true;
   }
 
   redraw(animateIn: boolean): void {

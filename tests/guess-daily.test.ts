@@ -69,25 +69,42 @@ describe('fetching daily-word.txt', () => {
 
 describe("bringing in today's word", () => {
   it('takes the place of a list word she has not touched, keeping her place in the list', () => {
-    expect(swapInDaily(ON_LIST, TODAY, true)).toEqual({ ...ON_LIST, word: 'pious', daily: { date: '2026-10-20', number: 1949 } });
+    expect(swapInDaily(ON_LIST, TODAY)).toEqual({ ...ON_LIST, word: 'pious', daily: { date: '2026-10-20', number: 1949 } });
   });
 
-  it('never interrupts a word she has started', () => {
-    expect(swapInDaily(ON_LIST, TODAY, false)).toBeNull();
+  it('comes first even if she has started another word, which is set aside for afterwards', () => {
+    const started: SavedGuess = { ...ON_LIST, guesses: ['stale'], hinted: [2], elapsedMs: 5000 };
+    expect(swapInDaily(started, TODAY)).toEqual({
+      ...ON_LIST,
+      word: 'pious',
+      daily: { date: '2026-10-20', number: 1949 },
+      aside: { word: 'slate', daily: null, guesses: ['stale'], hinted: [2], elapsedMs: 5000 },
+    });
+  });
+
+  it("sets aside an earlier day's Wordle she started, in place of any older word", () => {
+    const stale: SavedGuess = { ...ON_DAILY, daily: { date: '2026-10-19', number: 1948 }, aside: { word: 'slate', daily: null, guesses: ['house'], hinted: [] } };
+    expect(swapInDaily(stale, TODAY)?.aside).toEqual({ word: 'pious', daily: { date: '2026-10-19', number: 1948 }, guesses: ['stare'], hinted: [] });
+  });
+
+  it('keeps a word already set aside when there is nothing new to set aside', () => {
+    const aside = { word: 'slate', daily: null, guesses: ['house'], hinted: [] };
+    const stale: SavedGuess = { ...ON_LIST, word: 'crane', daily: { date: '2026-10-19', number: 1948 }, aside };
+    expect(swapInDaily(stale, TODAY)?.aside).toEqual(aside);
   });
 
   it('does nothing without a word for today', () => {
-    expect(swapInDaily(ON_LIST, null, true)).toBeNull();
+    expect(swapInDaily(ON_LIST, null)).toBeNull();
   });
 
   it('does nothing once she has played it, or while she is on it', () => {
-    expect(swapInDaily({ ...ON_LIST, dailyDone: { date: '2026-10-20', share: 'x' } }, TODAY, true)).toBeNull();
-    expect(swapInDaily({ ...ON_DAILY, guesses: [] }, TODAY, true)).toBeNull();
+    expect(swapInDaily({ ...ON_LIST, dailyDone: { date: '2026-10-20', share: 'x' } }, TODAY)).toBeNull();
+    expect(swapInDaily({ ...ON_DAILY, guesses: [] }, TODAY)).toBeNull();
   });
 
   it("replaces an earlier day's daily word she never started", () => {
     const stale: SavedGuess = { ...ON_LIST, word: 'crane', daily: { date: '2026-10-19', number: 1948 } };
-    expect(swapInDaily(stale, TODAY, true)?.daily).toEqual({ date: '2026-10-20', number: 1949 });
+    expect(swapInDaily(stale, TODAY)?.daily).toEqual({ date: '2026-10-20', number: 1949 });
   });
 });
 
@@ -121,6 +138,19 @@ describe('after she finishes a word', () => {
     });
   });
 
+  it("goes back to the word set aside for today's, where she left it", () => {
+    const aside = { word: 'slate', daily: null, guesses: ['stale'], hinted: [2], elapsedMs: 5000 };
+    const next = finishWord({ ...ON_DAILY, elapsedMs: 9000, aside }, WORDS, '2026-10-20', 'Wordle 1,949 2/6', TODAY);
+    expect(next).toEqual({ ...ON_LIST, guesses: ['stale'], hinted: [2], elapsedMs: 5000, dailyDone: { date: '2026-10-20', share: 'Wordle 1,949 2/6' } });
+    // It's only given back once: after it comes the next list word.
+    expect(finishWord(next, WORDS, '2026-10-20', '', TODAY)).toMatchObject({ index: 2, word: 'house', guesses: [] });
+  });
+
+  it('gives a word set aside no time if it had none', () => {
+    const aside = { word: 'slate', daily: null, guesses: ['stale'], hinted: [] };
+    expect(finishWord({ ...ON_DAILY, elapsedMs: 9000, aside }, WORDS, '2026-10-20', 'x', TODAY).elapsedMs).toBeUndefined();
+  });
+
   it('wraps to the start of the list', () => {
     expect(finishWord({ ...ON_LIST, index: 2, word: 'house' }, WORDS, '2026-10-20', '', null)).toMatchObject({ index: 0, word: 'crane' });
   });
@@ -134,7 +164,7 @@ describe('finishWord with words she should never see', () => {
 
 describe('play time and the daily word', () => {
   it('starts the daily word at no time', () => {
-    expect(swapInDaily({ ...ON_LIST, elapsedMs: 5000 }, TODAY, true)?.elapsedMs).toBeUndefined();
+    expect(swapInDaily({ ...ON_LIST, elapsedMs: 5000 }, TODAY)?.elapsedMs).toBeUndefined();
   });
 });
 

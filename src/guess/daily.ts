@@ -63,12 +63,23 @@ export async function refreshDailyWords(fetchText: () => Promise<string>, store:
 }
 
 /**
- * Puts today's daily word in place of a word she hasn't touched (her place in the list stays where it is).
- * Null if nothing changes: no word today, she has started her word, or she has already played today's.
+ * Puts today's daily word ahead of the word she's on (her place in the list stays where it is). A word she has
+ * started is set aside, and she goes back to it afterwards; only the last one is kept.
+ * Null if nothing changes: no word today, she's already on it, or she has already played it.
  */
-export function swapInDaily(saved: SavedGuess, today: DailyWord | null, untouched: boolean): SavedGuess | null {
-  if (!today || !untouched || saved.daily?.date === today.date || saved.dailyDone?.date === today.date) return null;
-  return { ...saved, word: today.word, daily: { date: today.date, number: today.number }, guesses: [], hinted: [], elapsedMs: undefined };
+export function swapInDaily(saved: SavedGuess, today: DailyWord | null): SavedGuess | null {
+  if (!today || saved.daily?.date === today.date || saved.dailyDone?.date === today.date) return null;
+  const { word, daily, guesses, hinted, elapsedMs } = saved;
+  const started = guesses.length > 0 || hinted.length > 0;
+  return {
+    ...saved,
+    word: today.word,
+    daily: { date: today.date, number: today.number },
+    guesses: [],
+    hinted: [],
+    elapsedMs: undefined,
+    aside: started ? { word, daily, guesses, hinted, elapsedMs } : saved.aside,
+  };
 }
 
 /** Whether Share is offered: she finished `day`'s Wordle and hasn't sent it yet. */
@@ -85,7 +96,7 @@ export function markShared(saved: SavedGuess, day: string): SavedGuess {
 
 /**
  * After she finishes her word on `day`: remembers a finished daily word (with its share text) and picks what
- * comes next, which is today's daily word if she hasn't played it, otherwise the next list word.
+ * comes next: today's daily word if she hasn't played it, then a word set aside for it, then the next list word.
  */
 export function finishWord(
   saved: SavedGuess,
@@ -98,6 +109,8 @@ export function finishWord(
   const finishedToday = saved.daily?.date === day;
   const index = saved.daily === null ? saved.index + 1 : saved.index;
   const dailyDone = finishedToday ? { date: day, share } : saved.dailyDone;
-  const next = listWord({ ...saved, dailyDone }, words, index, avoided);
-  return swapInDaily(next, today, true) ?? next;
+  const next = saved.aside
+    ? { ...saved, elapsedMs: undefined, ...saved.aside, aside: undefined, dailyDone }
+    : listWord({ ...saved, dailyDone }, words, index, avoided);
+  return swapInDaily(next, today) ?? next;
 }

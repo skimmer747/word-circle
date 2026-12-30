@@ -72,7 +72,7 @@ A line with a typo is simply skipped. You can also just ask Claude to change it.
 
 Every morning at about 4–5 AM Eastern, GitHub fetches the real Wordle word from the New York Times and republishes the site with it, so you don't need to do anything.
 Her iPad picks it up within about 10 minutes when it has Wi-Fi.
-The first new word she starts that day is today's Wordle, marked **Today's Wordle**. When she gets it, the **Share** button texts her result in Wordle's own format (`Wordle 1,948 4/6` and the colored squares).
+It's always her first word of the day: a full-screen card says **Today's REAL Wordle**, the screen turns white with a black frame while she plays it, and a big sign beside the board says so too. Every other word is marked **Practice word**. If she was in the middle of one, it's kept for afterward. When she gets it, the **Share** button texts her result in Wordle's own format (`Wordle 1,948 4/6` and the colored squares).
 
 - **If it ever stops:** she simply gets words from our own list, and nothing breaks. The NYT address it uses is unofficial and could change.
 - **GitHub pauses the morning job after 60 days with no commits** to this repository. It emails you first. To turn it back on, open the repository's **Actions** tab, pick **Deploy**, and tap **Enable workflow**.

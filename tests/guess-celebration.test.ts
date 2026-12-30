@@ -18,16 +18,14 @@ describe("Word Guess's good news", () => {
     expect(texts({ ...BASE, typed: false })).toEqual(['1 word today', 'Word number 7']);
   });
 
-  it("puts today's Wordle first, highlighted, with her tries", () => {
-    const lines = guessLines({ ...BASE, daily: true });
-    expect(lines[0]).toMatchObject({ kind: 'row-daily', text: "Today's Wordle in 4 tries", highlight: true });
-    expect(lines).toHaveLength(3);
-    expect(guessLines({ ...BASE, daily: true, tries: 9 })[0].text).toBe("That was today's Wordle");
+  it("keeps today's Wordle to her tries and days in a row, as the title says the rest", () => {
+    expect(texts({ ...BASE, daily: true })).toEqual(['In 4 tries']);
+    expect(texts({ ...BASE, daily: true, tries: 1, streakDays: 5, todaySolved: 3 })).toEqual(['In 1 try', '5 days in a row']);
+    expect(texts({ ...BASE, daily: true, tries: 9 })).toEqual([]);
   });
 
   it('shows days in a row from the second day, and never more than four lines', () => {
-    const lines = guessLines({ ...BASE, daily: true, streakDays: 5, todaySolved: 3 });
-    expect(lines.map((line) => line.text)).toEqual(["Today's Wordle in 4 tries", '5 days in a row', '3 words today', 'Word number 7']);
+    expect(texts({ ...BASE, streakDays: 5, todaySolved: 3 })).toEqual(['Got it in 4 tries', '5 days in a row', '3 words today', 'Word number 7']);
   });
 
   it('highlights milestones', () => {

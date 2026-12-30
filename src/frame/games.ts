@@ -38,8 +38,8 @@ export interface FrameHost {
    * finished puzzle first, so the game leaves it on screen (not redrawn) until this resolves.
    */
   celebrate(card: CelebrationCard): Promise<void>;
-  /** Shows a card telling her something (e.g. why Hint does nothing) until she taps Close. */
-  notice(card: NoticeCard): void;
+  /** Shows a card telling her something (e.g. why Hint does nothing) until she taps Close. False if something else is in the way. */
+  notice(card: NoticeCard): boolean;
   /** Redraws the game (and tells the touch tracker about its new targets). */
   redraw(animateIn: boolean): void;
   /** The game's buttons changed without a redraw (e.g. keys hidden): tells the touch tracker. */

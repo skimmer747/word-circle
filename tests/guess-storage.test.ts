@@ -137,3 +137,26 @@ describe('play time on a word', () => {
     expect(listWord({ ...SAVED, elapsedMs: 5000 }, WORDS, 0).elapsedMs).toBeUndefined();
   });
 });
+
+describe("a word set aside for today's Wordle", () => {
+  const aside = { word: 'slate', daily: null, guesses: ['stale'], hinted: [2], elapsedMs: 5000 };
+  const ON_DAILY: SavedGuess = { ...SAVED, word: 'pious', daily: { date: '2026-10-20', number: 1949 }, aside };
+
+  it('is kept', () => {
+    expect(loadSavedGuess(stored(ON_DAILY), WORDS)).toEqual(ON_DAILY);
+    const oldDaily = { ...ON_DAILY, aside: { ...aside, word: 'grave', daily: { date: '2026-10-19', number: 1948 } } };
+    expect(loadSavedGuess(stored(oldDaily), WORDS)).toEqual(oldDaily);
+  });
+
+  it('is dropped, keeping her place, if it is damaged, avoided or no longer on the list', () => {
+    const without = { ...ON_DAILY, aside: undefined };
+    for (const bad of ['slate', { ...aside, word: 'toolong' }, { ...aside, guesses: [5] }, { ...aside, hinted: [9] }, { ...aside, daily: 'x' }, { ...aside, word: 'plant' }]) {
+      expect(loadSavedGuess(stored({ ...ON_DAILY, aside: bad }), WORDS)).toEqual(without);
+    }
+    expect(loadSavedGuess(stored(ON_DAILY), WORDS, avoidChecker(['slate']))).toEqual(without);
+  });
+
+  it('goes when she moves to a list word', () => {
+    expect(listWord(ON_DAILY, WORDS, 0).aside).toBeUndefined();
+  });
+});

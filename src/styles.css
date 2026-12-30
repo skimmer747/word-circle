@@ -14,12 +14,15 @@
   --level: #6a4fb3;
   --chip: #3d7cc9;
   --label: #2c3e57;
-  /* Word Guess: right letter in the wrong spot, not in the word, and the Today's Wordle label. */
+  /* Word Guess: the bands around a letter in the right spot, and one in the wrong spot. Dark green and bright yellow
+     differ in brightness as well as color. */
+  --right-band: #1f7a3a;
+  --present-band: #ffc400;
+  /* The yellow letters in the corners. */
   --present: #b8860b;
   --absent: #9aa6b2;
   /* The red border around a letter that isn't in the word, so it can't be mistaken for green. */
   --wrong: #d32f2f;
-  --daily-fill: #fff4d6;
   /* Light fills behind the colored borders, so right / wrong spot / not in the word are easy to tell apart. */
   --right-fill: #cdeccf;
   --present-fill: #f6e09c;
@@ -931,18 +934,15 @@ body {
 }
 
 .pic-guess .right {
-  border-color: var(--found);
-  background: var(--right-fill);
+  border-color: var(--right-band);
 }
 
 .pic-guess .present {
-  border-color: var(--present);
-  background: var(--present-fill);
+  border-color: var(--present-band);
 }
 
 .pic-guess .absent {
   border-color: var(--wrong);
-  background: var(--absent-fill);
 }
 
 .pic-grid {
@@ -986,9 +986,11 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: 10px;
-  background: var(--right-fill);
-  border: 5px solid var(--found);
-  font-size: calc(var(--u) * 5.6);
+  background: #fff;
+  border: 3px solid var(--ink);
+  box-shadow: inset 0 0 0 calc(var(--u) * 0.8) var(--right-band);
+  font-size: calc(var(--u) * 6);
+  line-height: 1;
   color: var(--ink);
 }
 
@@ -1033,11 +1035,93 @@ body {
   color: var(--found);
 }
 
-.row-daily svg {
-  color: var(--select);
+/* Today's real Wordle: the card before she starts and the one when she gets it have its page's black frame, and
+   bigger print. */
+.notice-card.wordle,
+.card.wordle {
+  border: 14px solid var(--ink);
 }
 
-/* Word Guess: white squares with colored borders; every letter is dark. */
+.notice-card.wordle .notice-title {
+  font-size: calc(var(--u) * 17);
+  line-height: 1.05;
+  white-space: pre;
+}
+
+.notice-card.wordle .notice-line {
+  font-size: calc(var(--u) * 9);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.notice-card.wordle ~ .next {
+  border: 8px solid var(--ink);
+  font-size: 60px;
+}
+
+.card.wordle .card-title {
+  font-size: calc(var(--u) * 12.5);
+  line-height: 1.05;
+  text-align: center;
+  white-space: pre;
+  color: var(--ink);
+}
+
+.card.wordle .card-word span {
+  width: calc(var(--u) * 12);
+  height: calc(var(--u) * 12);
+  font-size: calc(var(--u) * 9);
+}
+
+.card.wordle .card-rows {
+  font-size: calc(var(--u) * 7.5);
+}
+
+/* The real Wordle's own page: white, in a thick black frame. Practice words keep the app's light blue. */
+.board.guess.real {
+  background: #fff;
+  box-shadow: inset 0 0 0 10px var(--ink);
+}
+
+/* The sign right of the board, saying which word this is. Its text sizes come from the layout. */
+.sign {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 28px;
+  background: #fff;
+  border: 4px solid var(--navy);
+  color: var(--ink);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.sign-big {
+  font-size: calc(var(--big) * 0.92);
+  line-height: 1.1;
+}
+
+.sign.real {
+  border: 10px solid var(--ink);
+}
+
+.sign.real .sign-big {
+  font-size: var(--big);
+}
+
+.sign-small {
+  font-size: var(--small);
+  line-height: 1.2;
+}
+
+.sign-big + .sign-small {
+  margin-top: calc(var(--small) * 0.5);
+}
+
+/* Word Guess: white squares with colored borders; every letter is black. */
 .guess-row {
   position: absolute;
   display: flex;
@@ -1059,32 +1143,27 @@ body {
   justify-content: center;
   border-radius: 8px;
   background: #fff;
-  border: 3px solid var(--slot-border);
+  border: 3px solid var(--ink);
   color: var(--ink);
+  line-height: 1;
 }
 
 .square.cursor {
-  border: 4px solid var(--select);
+  border: 6px solid var(--select);
 }
 
-.square.typed {
-  border: 3px solid var(--navy);
-}
-
+/* A checked letter stays black on white. Green and yellow are thick bands inside the black edge... */
 .square.right {
-  border: 5px solid var(--found);
-  background: var(--right-fill);
+  box-shadow: inset 0 0 0 var(--square-band) var(--right-band);
 }
 
 .square.present {
-  border: 5px solid var(--present);
-  background: var(--present-fill);
+  box-shadow: inset 0 0 0 var(--square-band) var(--present-band);
 }
 
-/* Not in the word: gray with a red border, on the board, the keys and the Games picture. */
+/* ...and a letter that isn't in the word has only a thinner red border, so it differs in shape as well as color. */
 .square.absent {
   border: 5px solid var(--wrong);
-  background: var(--absent-fill);
 }
 
 /* A letter she found in the wrong spot that could go in this square: a little yellow square in a corner. */
@@ -1123,31 +1202,28 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.2em;
   padding: 0;
   border-radius: 12px;
   background: #fff;
-  border: 3px solid var(--navy);
+  border: 3px solid var(--ink);
   color: var(--ink);
   font: inherit;
+  line-height: 1;
   -webkit-appearance: none;
   appearance: none;
   transition: opacity 300ms ease;
 }
 
 .key.right {
-  border: 5px solid var(--found);
-  background: var(--right-fill);
+  box-shadow: inset 0 0 0 var(--key-band) var(--right-band);
 }
 
 .key.present {
-  border: 5px solid var(--present);
-  background: var(--present-fill);
+  box-shadow: inset 0 0 0 var(--key-band) var(--present-band);
 }
 
 .key.absent {
   border: 5px solid var(--wrong);
-  background: var(--absent-fill);
 }
 
 .key.gone {
@@ -1157,16 +1233,6 @@ body {
 .key.pressed {
   border-color: var(--select);
   box-shadow: 0 0 0 5px var(--select);
-}
-
-.key.wide span {
-  font-size: 0.6em;
-}
-
-.key svg {
-  flex: none;
-  width: 0.8em;
-  height: 0.8em;
 }
 
 .button.all-letters,
@@ -1184,25 +1250,15 @@ body {
   border-width: 7px;
 }
 
-.button.daily {
-  background: var(--daily-fill);
-  border-color: var(--hint);
-}
-
-.button.daily svg {
-  color: var(--hint);
-}
-
-.button.daily.share {
-  background: #fff;
+.button.share-today {
   border-color: var(--level);
 }
 
-.button.daily.share svg {
+.button.share-today svg {
   color: var(--level);
 }
 
-.button.daily.hidden {
+.button.share-today.hidden {
   visibility: hidden;
 }
 

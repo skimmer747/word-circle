@@ -16,11 +16,8 @@ export interface GuessStats {
   lastPlayedDay: string | null;
 }
 
-/** Her place in Word Guess. */
-export interface SavedGuess {
-  /** Her place in the answer list: the list word she's on, or the next one while she's on a daily word. */
-  index: number;
-  /** The word she's on. */
+/** A word and how far she has got with it. */
+export interface WordInPlay {
   word: string;
   /** Set while the word is a daily Wordle word. */
   daily: DailyTag | null;
@@ -30,6 +27,14 @@ export interface SavedGuess {
   hinted: number[];
   /** Active play time on this word so far (older saves don't have it). */
   elapsedMs?: number;
+}
+
+/** Her place in Word Guess, with the word she's on. */
+export interface SavedGuess extends WordInPlay {
+  /** Her place in the answer list: the list word she's on, or the next one while she's on a daily word. */
+  index: number;
+  /** The word she was partway through when today's Wordle came up. She goes back to it afterwards. */
+  aside?: WordInPlay;
   /** She turned Yellow help off: no yellow letters in the corners (it's on unless this is false). */
   yellowHelp?: false;
   /** The last daily word she finished, with its text for sharing, and whether she has sent it (Share is offered once). */
@@ -51,7 +56,7 @@ export function freshGuess(words: GuessWords): SavedGuess {
 /** Her place moved to the list word at `index` (wrapping at the end, skipping avoided words), with nothing guessed yet. */
 export function listWord(saved: SavedGuess, words: GuessWords, index: number, avoided: AvoidCheck = NOTHING_AVOIDED): SavedGuess {
   const i = firstAllowed(words.answers, index % words.answers.length, avoided);
-  return { ...saved, index: i, word: words.answers[i], daily: null, guesses: [], hinted: [], elapsedMs: undefined };
+  return { ...saved, index: i, word: words.answers[i], daily: null, guesses: [], hinted: [], elapsedMs: undefined, aside: undefined };
 }
 
 /** Counts a finished word; "today" starts over on a new day. */
@@ -91,23 +96,36 @@ function readDailyDone(value: { date: string; share: string; shared?: unknown })
   return { date: value.date, share: value.share, ...(value.shared === true ? { shared: true as const } : {}) };
 }
 
-function readSavedGuess(value: unknown): SavedGuess | null {
+function readWord(value: unknown): WordInPlay | null {
   if (!isRecord(value)) return null;
-  const { index, word, daily, guesses, hinted, dailyDone } = value;
-  if (!isCount(index) || !isWord(word)) return null;
+  const { word, daily, guesses, hinted } = value;
+  if (!isWord(word)) return null;
   if (daily !== null && !(isRecord(daily) && isDay(daily.date) && isCount(daily.number))) return null;
   if (!Array.isArray(guesses) || !guesses.every(isWord)) return null;
   if (!Array.isArray(hinted) || !hinted.every((i) => Number.isInteger(i) && i >= 0 && i < 5)) return null;
-  if (dailyDone !== null && !(isRecord(dailyDone) && isDay(dailyDone.date) && typeof dailyDone.share === 'string')) return null;
   return {
-    index: index as number,
     word: word as string,
     daily: daily as DailyTag | null,
     guesses: guesses as string[],
     hinted: hinted as number[],
+    ...(isTime(value.elapsedMs) ? { elapsedMs: value.elapsedMs as number } : {}),
+  };
+}
+
+function readSavedGuess(value: unknown): SavedGuess | null {
+  const current = readWord(value);
+  if (!current || !isRecord(value)) return null;
+  const { index, dailyDone } = value;
+  if (!isCount(index)) return null;
+  if (dailyDone !== null && !(isRecord(dailyDone) && isDay(dailyDone.date) && typeof dailyDone.share === 'string')) return null;
+  // A damaged word set aside never costs her the word she's on.
+  const aside = readWord(value.aside);
+  return {
+    ...current,
+    index: index as number,
     dailyDone: dailyDone === null ? null : readDailyDone(dailyDone as { date: string; share: string; shared?: unknown }),
     stats: readStats(value.stats),
-    ...(isTime(value.elapsedMs) ? { elapsedMs: value.elapsedMs as number } : {}),
+    ...(aside ? { aside } : {}),
     ...(value.yellowHelp === false ? { yellowHelp: false as const } : {}),
   };
 }
@@ -123,7 +141,11 @@ export function loadSavedGuess(store: KeyValueStore, words: GuessWords, avoided:
       if (saved.daily === null && words.answers[saved.index % words.answers.length] !== saved.word) {
         return listWord(saved, words, saved.index, avoided);
       }
-      return { ...saved, index: saved.index % words.answers.length };
+      const index = saved.index % words.answers.length;
+      // The word set aside goes the same way: a word she should never see, or no longer at her place in the list.
+      const { aside } = saved;
+      const keep = aside && !avoided(aside.word) && (aside.daily !== null || words.answers[index] === aside.word);
+      return { ...saved, index, aside: keep ? aside : undefined };
     }
   } catch {
     // Unreadable save: start fresh.

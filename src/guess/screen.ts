@@ -13,7 +13,8 @@ import { firstVisibleGuess, GuessGame, VISIBLE_ROWS, yellowCorners } from './rul
 import { shareText } from './share';
 import { loadSavedGuess, recordGuessSolve, saveSavedGuess, type SavedGuess } from './storage';
 import { HINT_ICON } from '../ui/icons';
-import { GuessView, type DailyMode, type SquareView } from './view';
+import { signFor } from './sign';
+import { GuessView, type SquareView } from './view';
 import { acceptedChecker, type GuessWords } from './words';
 
 /** The "Well done!" card moves on by itself after this long... */
@@ -22,6 +23,16 @@ const CELEBRATION_MS = 15_000;
 const DAILY_CELEBRATION_MS = 60_000;
 /** How often to check for a new daily Wordle word. */
 const DAILY_REFRESH_MS = 5 * 60_000;
+/** A word she hasn't touched for this long can be set aside for today's Wordle while the app stays open. */
+const LEFT_ALONE_MS = 10 * 60_000;
+/** Shown before she starts today's Wordle. It waits for her: the word can arrive while nobody is looking. */
+const REAL_WORDLE: NoticeCard = {
+  title: "Today's REAL\nWordle",
+  lines: ['The same word everyone is playing today.'],
+  closeLabel: 'Start',
+  stays: true,
+  wordle: true,
+};
 /** What Hint says on today's Wordle, where there are no hints. */
 const NO_HINTS: NoticeCard = {
   icon: HINT_ICON,
@@ -29,7 +40,7 @@ const NO_HINTS: NoticeCard = {
   lines: [
     'This is the real Wordle, the same word everyone is playing today.',
     "A hint would give the answer away, so they're off for this word.",
-    'Hints are back with your next word.',
+    'Hints are back with your practice words.',
   ],
 };
 
@@ -62,6 +73,11 @@ export class GuessScreen implements GameScreen {
   /** While the hint star flies: the word and square it's flying to (hidden until it lands), and how many guesses she had. */
   private hiddenHint: { game: GuessGame; guesses: number; position: number } | null = null;
   private shown = false;
+  /** When she last typed or used a hint; 0 once she has been away. */
+  private lastPlayed = 0;
+  /** Whether the page on screen is the real Wordle's, and the last day she was shown its card. */
+  private realPage = false;
+  private announced: string | null = null;
   private timer = new PlayTimer();
   private readonly isAccepted: (word: string) => boolean;
   private readonly avoided: AvoidCheck;
@@ -82,8 +98,7 @@ export class GuessScreen implements GameScreen {
     this.host = host;
     this.saved = loadSavedGuess(this.store, this.words, this.avoided);
     this.dailyWords = cachedDailyWords(this.store);
-    const untouched = this.saved.guesses.length === 0 && this.saved.hinted.length === 0;
-    this.saved = swapInDaily(this.saved, this.today(), untouched) ?? this.saved;
+    this.saved = swapInDaily(this.saved, this.today()) ?? this.saved;
     this.loadWord();
     this.save();
     void this.refreshDaily();
@@ -98,6 +113,8 @@ export class GuessScreen implements GameScreen {
   render(layer: HTMLElement, frame: FrameLayout, animateIn: boolean): GameTargets {
     if (!this.view) this.view = new GuessView(layer);
     this.layout = computeGuessLayout(frame);
+    const sign = signFor(this.saved, dayKey(this.now()), this.now());
+    this.realPage = sign.real;
     this.view.render(
       this.layout,
       {
@@ -105,7 +122,8 @@ export class GuessScreen implements GameScreen {
         keys: this.game.keyStates(),
         allLetters: this.allLetters,
         yellowHelp: this.yellowHelp,
-        daily: this.dailyMode(),
+        share: this.shareOffered(),
+        sign,
       },
       animateIn,
     );
@@ -114,6 +132,7 @@ export class GuessScreen implements GameScreen {
 
   buttonTapped(id: string): void {
     if (this.busy) return;
+    if (id.startsWith('key:') || id === 'hint') this.lastPlayed = Date.now();
     if (id.startsWith('key:')) this.key(id.slice('key:'.length));
     else if (id === 'hint') void this.hint();
     else if (id === 'all-letters') this.toggleAllLetters();
@@ -138,6 +157,13 @@ export class GuessScreen implements GameScreen {
   resume(): void {
     this.timer.resume(performance.now());
     this.shown = true;
+    if (this.busy) return;
+    // She's back from another game, or has just opened the app: today's Wordle comes first, whatever she was on.
+    this.lastPlayed = 0;
+    if (this.bringInDaily()) this.host.redraw(true);
+    // Yesterday's Wordle isn't today's any more.
+    else if (this.realPage !== this.todaysWordle()) this.host.redraw(false);
+    this.announceDaily();
   }
 
   activity(): void {
@@ -182,29 +208,41 @@ export class GuessScreen implements GameScreen {
     saveSavedGuess(this.store, this.saved);
   }
 
-  /** Picks up a new daily word; brings it in only if she hasn't touched her current word. */
+  /** Puts today's Wordle ahead of her word, which is set aside if she has started it. False if there's nothing to bring in. */
+  private bringInDaily(): boolean {
+    this.save();
+    const swapped = swapInDaily(this.saved, this.today());
+    if (!swapped) return false;
+    this.saved = swapped;
+    this.loadWord();
+    this.save();
+    return true;
+  }
+
+  /** The card that says this is the real Wordle: once a day, before her first guess. */
+  private announceDaily(): void {
+    const day = dayKey(this.now());
+    if (!this.shown || this.announced === day || !this.todaysWordle() || this.game.guesses.length > 0) return;
+    if (this.host.notice(REAL_WORDLE)) this.announced = day;
+  }
+
+  /** Picks up a new daily word. It never takes a word away while she's playing it. */
   private async refreshDaily(): Promise<void> {
     const list = await refreshDailyWords(this.options.fetchDaily, this.store);
     if (!list) return;
     this.dailyWords = list;
-    if (this.busy) return;
-    const swapped = swapInDaily(this.saved, this.today(), this.game.untouched);
-    if (!swapped) return;
-    this.saved = swapped;
-    this.loadWord();
-    this.save();
-    if (this.shown) this.host.redraw(true);
+    const playing = !this.game.untouched && Date.now() - this.lastPlayed < LEFT_ALONE_MS;
+    if (this.busy || playing || !this.bringInDaily() || !this.shown) return;
+    this.host.redraw(true);
+    this.announceDaily();
   }
 
   private todaysWordle(): boolean {
     return isTodaysWordle(this.saved, dayKey(this.now()));
   }
 
-  private dailyMode(): DailyMode {
-    const day = dayKey(this.now());
-    if (isTodaysWordle(this.saved, day)) return 'label';
-    if (canShareToday(this.saved, day) && this.options.share) return 'share';
-    return 'none';
+  private shareOffered(): boolean {
+    return this.options.share !== null && !this.todaysWordle() && canShareToday(this.saved, dayKey(this.now()));
   }
 
   private targets(): GameTargets {
@@ -218,7 +256,7 @@ export class GuessScreen implements GameScreen {
       { id: 'all-letters', ...layout.allLettersButton },
       { id: 'yellow-help', ...layout.yellowHelpButton },
     ];
-    if (this.dailyMode() === 'share') buttons.push({ id: 'share-today', ...layout.dailyButton });
+    if (this.shareOffered()) buttons.push({ id: 'share-today', ...layout.shareButton });
     return { tiles: [], buttons, reviewButton: layout.reviewButton };
   }
 
@@ -362,7 +400,7 @@ export class GuessScreen implements GameScreen {
     this.save();
     // While she's celebrating, the redraw after the card puts the button right.
     if (!this.shown || this.busy) return;
-    this.view?.setDaily(this.dailyMode());
+    this.view?.setShare(this.shareOffered());
     this.host.updateTargets(this.targets());
   }
 
@@ -401,7 +439,8 @@ export class GuessScreen implements GameScreen {
         todaySolved: this.saved.stats.todaySolved,
         wordNumber: this.saved.stats.totalSolved,
       }),
-      nextLabel: 'Next word',
+      nextLabel: this.todaysWordle() ? "Today's Wordle" : daily ? 'Practice word' : 'Next word',
+      ...(daily ? { title: "You got today's\nREAL Wordle!", wordle: true } : {}),
       timeoutMs: daily ? DAILY_CELEBRATION_MS : CELEBRATION_MS,
     };
     const shareSheet = this.options.share;
@@ -416,5 +455,6 @@ export class GuessScreen implements GameScreen {
     this.timer.resume(performance.now());
     this.busy = false;
     this.host.redraw(true);
+    this.announceDaily();
   }
 }
