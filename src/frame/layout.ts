@@ -11,9 +11,25 @@ const MIN_PLAY_WIDTH = 760;
 /** Space between the play area and the safe zones and screen edges. */
 export const MARGIN = 16;
 
-const CORNER_SIZE = 72;
-/** Space between the Games and Clock buttons. */
+/** The Games and Clock buttons: this tall, which every game has clear at the top right... */
+const CORNER_HEIGHT = 84;
+/** Space between them. */
 const CORNER_GAP = 12;
+/** ...and together as wide as Word Circle, the tightest there, can spare beside its Extra words. */
+const CORNER_SHARE = 0.55;
+const CORNER_KEEP = 216;
+/** Their words' widest font, and the words' widths in font sizes. "Games" is the longer, so its button is wider. */
+const CORNER_FONT_MAX = 40;
+const GAMES_WIDTH = 3.25;
+const TIME_WIDTH = 2.38;
+/**
+ * A corner button's 3 px borders and the air at the sides (blurred, a word any closer to its border runs into it), with
+ * up to this much more where there's room; and the borders and air above and below, with the icon's gap.
+ */
+const CORNER_EDGES = 18;
+const CORNER_AIR_MAX = 8;
+const CORNER_EDGES_Y = 12;
+const CORNER_ICON_MAX = 40;
 const NEXT_WIDTH = 420;
 const NEXT_HEIGHT = 100;
 const CARD_PADDING = 24;
@@ -78,6 +94,9 @@ export interface FrameLayout {
   clockButton: Rect;
   /** Everything in the top-right corner; games keep clear of it. */
   corner: Rect;
+  /** The font size of "Games" and "Time", and the size of the icons above them. */
+  cornerFont: number;
+  cornerIcon: number;
   /** Hint, in the same place in every game. */
   hintButton: Rect;
   /** The help bubble that points up at Hint after a quiet minute, in the same place in every game. */
@@ -129,9 +148,15 @@ export function computeFrameLayout(width: number, height: number, gameCount = 2,
     w: width - safeZoneLeft - safeZoneRight - 2 * MARGIN,
     h: height - 2 * MARGIN,
   };
-  const clockButton: Rect = { x: play.x + play.w - CORNER_SIZE, y: MARGIN, w: CORNER_SIZE, h: CORNER_SIZE };
-  const gamesButton: Rect = { x: clockButton.x - CORNER_GAP - CORNER_SIZE, y: MARGIN, w: CORNER_SIZE, h: CORNER_SIZE };
-  const corner: Rect = { x: gamesButton.x, y: MARGIN, w: clockButton.x + clockButton.w - gamesButton.x, h: CORNER_SIZE };
+  const cornerWords = play.w * CORNER_SHARE - CORNER_KEEP - CORNER_GAP - 2 * CORNER_EDGES;
+  const cornerFont = Math.floor(Math.min(CORNER_FONT_MAX, cornerWords / (GAMES_WIDTH + TIME_WIDTH)));
+  const cornerIcon = Math.floor(Math.min(CORNER_ICON_MAX, CORNER_HEIGHT - CORNER_EDGES_Y - cornerFont * 1.05));
+  const cornerAir = Math.min(CORNER_AIR_MAX, Math.floor((cornerWords - cornerFont * (GAMES_WIDTH + TIME_WIDTH)) / 2));
+  const clockWidth = Math.floor(cornerFont * TIME_WIDTH) + CORNER_EDGES + cornerAir;
+  const gamesWidth = Math.floor(cornerFont * GAMES_WIDTH) + CORNER_EDGES + cornerAir;
+  const clockButton: Rect = { x: play.x + play.w - clockWidth, y: MARGIN, w: clockWidth, h: CORNER_HEIGHT };
+  const gamesButton: Rect = { x: clockButton.x - CORNER_GAP - gamesWidth, y: MARGIN, w: gamesWidth, h: CORNER_HEIGHT };
+  const corner: Rect = { x: gamesButton.x, y: MARGIN, w: clockButton.x + clockButton.w - gamesButton.x, h: CORNER_HEIGHT };
   const hintButton: Rect = { x: play.x, y: play.y, w: HINT_WIDTH, h: HINT_HEIGHT };
   const helpBubble: Rect = { x: play.x, y: hintButton.y + hintButton.h + HELP_GAP, w: Math.min(HELP_WIDTH, play.w), h: HELP_HEIGHT };
   const levelButtons: Rect[] = Array.from({ length: LEVEL_COUNT }, (_, i) => ({
@@ -171,6 +196,8 @@ export function computeFrameLayout(width: number, height: number, gameCount = 2,
     gamesButton,
     clockButton,
     corner,
+    cornerFont,
+    cornerIcon,
     hintButton,
     helpBubble,
     levelButtons,

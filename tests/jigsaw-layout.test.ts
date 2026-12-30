@@ -58,12 +58,12 @@ describe.each(SCREENS_AND_THUMBS)('Jigsaw on a %ix%i iPad (thumb %s)', (width, h
   it('puts Move picture above Hide edges in the bottom-right corner, with the small picture beside them', () => {
     const { play } = frame;
     const [move, edges] = [layout.pictureButton, layout.edgesButton];
-    // Level-button height, beside the two rows; as wide as the top-right buttons, lined up under them.
+    // Level-button height, beside the two rows; at the right edge, under the top-right buttons.
     expect([move.y, move.h]).toEqual([layout.styleButtons[0].y, layout.styleButtons[0].h]);
     expect([edges.y, edges.h]).toEqual([layout.countButtons[0].y, layout.countButtons[0].h]);
     for (const button of [move, edges]) {
       expect(button.x + button.w).toBeCloseTo(play.x + play.w);
-      expect(button.w).toBeCloseTo(frame.corner.w);
+      expect(button.w).toBe(156);
     }
     const small = layout.smallPicture;
     const rows = play.y + play.h - layout.styleButtons[0].y;
@@ -111,7 +111,7 @@ describe.each(SCREENS_AND_THUMBS)('Jigsaw on a %ix%i iPad (thumb %s)', (width, h
     expect(layout.slots).toHaveLength(3);
     for (const rect of layout.slots) expect(inside(rect, layout.tray)).toBe(true);
     apart(layout.slots);
-    expect(layout.slots[0].w).toBeGreaterThanOrEqual(60);
+    expect(layout.slots[0].w).toBeGreaterThanOrEqual(width >= 1194 ? 84 : 68);
   });
 
   it("puts the review Next across the top, as big as the card's Next, clear of the corner", () => {

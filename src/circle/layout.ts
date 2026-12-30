@@ -7,8 +7,9 @@ const LEFT_SHARE = 0.45;
 /** Room for the "Extra words" label and two rows of word chips. */
 const EXTRAS_HEIGHT = 130;
 const EXTRAS_GAP = 8;
-/** Space between Extra words and the buttons in the top-right corner. */
+/** Space between Extra words and the buttons in the top-right corner, and how far it reaches into the column gap. */
 const CORNER_GAP = 12;
+const EXTRAS_REACH = 16;
 const BAR_HEIGHT = 96;
 const BAR_MAX_WIDTH = 420;
 const BAR_GAP = 16;
@@ -66,7 +67,12 @@ export function computeLayout(frame: FrameLayout, { letterCount, wordLengths }: 
   const rightLeft = playLeft + leftWidth + COLUMN_GAP;
   const rightCenter = rightLeft + rightWidth / 2;
 
-  const extras: Rect = { x: rightLeft, y: MARGIN, w: frame.corner.x - CORNER_GAP - rightLeft, h: EXTRAS_HEIGHT };
+  const extras: Rect = {
+    x: rightLeft - EXTRAS_REACH,
+    y: MARGIN,
+    w: frame.corner.x - CORNER_GAP - rightLeft + EXTRAS_REACH,
+    h: EXTRAS_HEIGHT,
+  };
   const barWidth = Math.min(rightWidth, BAR_MAX_WIDTH);
   const bar: Rect = { x: rightCenter - barWidth / 2, y: extras.y + extras.h + EXTRAS_GAP, w: barWidth, h: BAR_HEIGHT };
 

@@ -70,11 +70,12 @@ describe.each(SCREENS_AND_THUMBS)('frame layout on a %i×%i screen, thumb %s', (
   it('puts the Games button just left of the clock, the same size and in the same row', () => {
     const { gamesButton, clockButton, corner } = frame;
     expect(inPlayArea(gamesButton, frame)).toBe(true);
-    expect(gamesButton.w).toBe(clockButton.w);
     expect(gamesButton.h).toBe(clockButton.h);
     expect(gamesButton.y).toBe(clockButton.y);
     expect(gamesButton.x + gamesButton.w).toBe(clockButton.x - 12);
-    expect(corner).toEqual({ x: gamesButton.x, y: 16, w: clockButton.x + clockButton.w - gamesButton.x, h: clockButton.h });
+    expect(corner.x).toBe(gamesButton.x);
+    expect([corner.y, corner.h]).toEqual([16, clockButton.h]);
+    expect(corner.x + corner.w).toBeCloseTo(clockButton.x + clockButton.w);
   });
 
   it('fits Share and Next word side by side at the bottom of the card, clear of the safe zones', () => {
@@ -86,6 +87,16 @@ describe.each(SCREENS_AND_THUMBS)('frame layout on a %i×%i screen, thumb %s', (
     }
     expect(shareButton.x + shareButton.w).toBeLessThan(nextWordButton.x);
     expect(nextWordButton.w).toBeGreaterThanOrEqual(360);
+  });
+
+  it('makes the words on Games and Time at least 34 px on an iPad Pro (24 on the smallest iPads), with an icon above', () => {
+    const { gamesButton, clockButton, cornerFont, cornerIcon } = frame;
+    // Past a 3 px border and 5 px of air each side: "Games" is 3.25 times its font size wide, "Time" 2.38.
+    expect(cornerFont * 3.25).toBeLessThanOrEqual(gamesButton.w - 16);
+    expect(cornerFont * 2.38).toBeLessThanOrEqual(clockButton.w - 16);
+    expect(cornerFont * 1.05 + cornerIcon).toBeLessThanOrEqual(gamesButton.h - 6 - 2);
+    expect(cornerFont).toBeGreaterThanOrEqual(width >= 1366 ? 40 : width >= 1194 ? 34 : 24);
+    expect(cornerIcon).toBeGreaterThanOrEqual(30);
   });
 
   it('gives the Games pop-up big cards two by two, below its title and above Close', () => {

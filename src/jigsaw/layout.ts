@@ -5,7 +5,7 @@ import { GRID_SIZES, PICTURE_ASPECT, type JigsawStyle, type PieceCount } from '.
 /** Space between Hint, Pictures, the tray, the board, the rows and the top-right buttons. */
 const GAP = 16;
 const SLOT_COUNT = 3;
-const SLOT_GAP = 12;
+const SLOT_GAP = 8;
 const SLOT_PADDING = 6;
 /** Tray, Board and Table sit this far above 9, 16 and 30. */
 const ROW_GAP = 8;
@@ -16,12 +16,14 @@ const TABLE_GAP = 6;
 const TABLE_MIN = 40;
 /** The finished picture's caption: up to two lines across the bottom. */
 const CAPTION_HEIGHT = 96;
+/** Move picture and Hide edges, one above the other in the bottom-right corner. */
+const COLUMN_WIDTH = 156;
 /** Cartoon, after Tray, Board and Table. */
 const CARTOON_WIDTH = 110;
 /** Cartoon beside the finished picture's caption. */
 const FINISHED_CARTOON_WIDTH = 170;
 /** "Pick a picture". */
-const TITLE_HEIGHT = 72;
+const TITLE_HEIGHT = 84;
 const TILE_GAP = 24;
 /** A picture's caption under it: up to two lines (matches the CSS). */
 const TILE_CAPTION = 64;
@@ -30,7 +32,7 @@ const BACK_WIDTH = 200;
 const CLOSE_WIDTH = 180;
 const MORE_WIDTH = 260;
 /** Cartoons, at the end of the title row. */
-const CARTOONS_WIDTH = 200;
+const CARTOONS_WIDTH = 192;
 
 export interface JigsawLayout {
   frame: FrameLayout;
@@ -96,10 +98,10 @@ export function computeJigsawLayout(frame: FrameLayout, style: JigsawStyle): Jig
   const rowsTop = styleButtons[0].y;
   const bottom = play.y + play.h;
   const main = { x: play.x, y: top, w: play.w, h: rowsTop - GAP - top };
-  // Move picture over Hide edges, each as tall as a level button, lined up under the top-right buttons.
-  const columnX = play.x + play.w - corner.w;
-  const pictureButton = { x: columnX, y: styleButtons[0].y, w: corner.w, h: styleButtons[0].h };
-  const edgesButton = { x: columnX, y: countButtons[0].y, w: corner.w, h: countButtons[0].h };
+  // Move picture over Hide edges, each as tall as a level button, at the right edge under the top-right buttons.
+  const columnX = play.x + play.w - COLUMN_WIDTH;
+  const pictureButton = { x: columnX, y: styleButtons[0].y, w: COLUMN_WIDTH, h: styleButtons[0].h };
+  const edgesButton = { x: columnX, y: countButtons[0].y, w: COLUMN_WIDTH, h: countButtons[0].h };
   const rowsHeight = bottom - rowsTop;
   const lastStyle = styleButtons[styleButtons.length - 1];
   const cartoonButton = { x: lastStyle.x + lastStyle.w + GAP, y: rowsTop, w: CARTOON_WIDTH, h: rowsHeight };

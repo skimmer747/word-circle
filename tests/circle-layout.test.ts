@@ -74,7 +74,9 @@ describe.each(SCREENS_AND_THUMBS)('Word Circle layout on a %i×%i screen, thumb 
       expect(extras.h).toBeGreaterThanOrEqual(120);
       expect(extras.y + extras.h).toBeLessThanOrEqual(bar.y);
       expect(bar.y + bar.h).toBeLessThanOrEqual(backing.y - backing.r);
-      expect(extras.x + extras.w).toBeGreaterThan(backing.x);
+      // Clear of Shuffle and the word slots on its left.
+      expect(extras.x).toBeGreaterThanOrEqual(layout.shuffleButton.x + layout.shuffleButton.w + 16);
+      for (const row of layout.rows) expect(overlaps(extras, row)).toBe(false);
     });
 
     it('keeps Extra words and the word bar clear of the top-right buttons', () => {
@@ -82,8 +84,8 @@ describe.each(SCREENS_AND_THUMBS)('Word Circle layout on a %i×%i screen, thumb 
       expect(frame.corner.y + frame.corner.h).toBeLessThanOrEqual(layout.bar.y);
     });
 
-    it('leaves Extra words at least 200 px wide beside the Games and clock buttons', () => {
-      expect(layout.extras.w).toBeGreaterThanOrEqual(200);
+    it('leaves Extra words at least 205 px wide (two words of four letters) beside the Games and clock buttons', () => {
+      expect(layout.extras.w).toBeGreaterThanOrEqual(205);
     });
 
     it('puts the level buttons in the same row at the bottom left as every game', () => {

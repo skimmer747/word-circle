@@ -43,7 +43,7 @@ const CORNER_CLEARANCE = 16;
 const BUTTON_GAP = 16;
 /** The sign right of the board: the space around it, and its border and padding. */
 const SIGN_GAP = 20;
-const SIGN_TOP_GAP = 16;
+const SIGN_TOP_GAP = 12;
 /** Clear of the real Wordle's black frame around the screen. */
 const SIGN_EDGE_GAP = 26;
 const SIGN_PADDING = 24;

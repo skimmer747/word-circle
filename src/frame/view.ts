@@ -168,6 +168,8 @@ export class FrameView {
   /** The Games button (or, with one game, a Stats button) and the Clock button in the top-right corner. */
   renderCorner(layout: FrameLayout, corner: 'games' | 'stats'): void {
     this.corner.replaceChildren();
+    this.corner.style.setProperty('--corner-font', `${layout.cornerFont}px`);
+    this.corner.style.setProperty('--corner-icon', `${layout.cornerIcon}px`);
     const left = el('button', 'games-button', this.corner);
     left.type = 'button';
     left.innerHTML = corner === 'games' ? `${GAMES_ICON}<span>Games</span>` : `${STAR_ICON}<span>Stats</span>`;
