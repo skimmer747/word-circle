@@ -196,6 +196,11 @@ export class GuessGame {
     return this.current.findIndex((square) => !square.locked && square.letter === '');
   }
 
+  /** Every square has a letter: time for Enter. */
+  get full(): boolean {
+    return this.current.every((square) => square.letter !== '');
+  }
+
   /** Puts a letter in the next empty square. False if the row is full. */
   type(letter: string): boolean {
     const at = this.nextSquare();

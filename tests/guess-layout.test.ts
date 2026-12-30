@@ -21,31 +21,45 @@ describe.each(SCREENS_AND_THUMBS)('Word Guess layout on a %i×%i screen, thumb %
     for (const row of rows) expect(overlaps(next, row)).toBe(false);
   });
 
-  it("has the 26 letters plus Enter and Back, in Wordle's three rows", () => {
+  it("has the 26 letters in Wordle's three rows, then Enter and Back in a row of their own", () => {
     expect(keys.map((k) => k.id.slice('key:'.length)).join(' ')).toBe(
-      'q w e r t y u i o p a s d f g h j k l enter z x c v b n m back',
+      'q w e r t y u i o p a s d f g h j k l z x c v b n m enter back',
     );
+    expect(key('key:enter').y).toBeGreaterThanOrEqual(key('key:m').y + key('key:m').h + 10);
+    expect(key('key:back').y).toBe(key('key:enter').y);
   });
 
-  it('makes keys big: at least 64 px tall and 60 px wide, with Enter and Back one and a half keys wide', () => {
+  it('makes letter keys big: at least 64 px tall and 60 px wide', () => {
     expect(key('key:q').h).toBeGreaterThanOrEqual(64);
     expect(key('key:q').w).toBeGreaterThanOrEqual(60);
-    expect(key('key:enter').w).toBeGreaterThan(key('key:q').w * 1.4);
-    expect(key('key:back').w).toBeGreaterThan(key('key:q').w * 1.4);
+  });
+
+  it('makes Enter and Back as big as they go: half the keyboard each, Enter on the left, well apart', () => {
+    const [enter, back] = [key('key:enter'), key('key:back')];
+    expect(enter.w).toBeGreaterThanOrEqual(350);
+    expect(enter.h).toBeGreaterThanOrEqual(64);
+    expect(back).toMatchObject({ w: enter.w, h: enter.h });
+    expect(back.x - (enter.x + enter.w)).toBeGreaterThanOrEqual(24);
+    // "Enter" is 2.55 times its font size wide; its capital is 0.67 tall.
+    expect(layout.wideKeyFont).toBeGreaterThanOrEqual(50);
+    expect(layout.wideKeyFont * 2.55).toBeLessThanOrEqual(enter.w - 2 * 20);
+    expect(layout.wideKeyFont).toBeLessThanOrEqual(enter.h - 2 * 6);
   });
 
   it('spreads the keyboard across the bottom of the play area without overlaps', () => {
     const { play } = frame;
     expect(key('key:q').x).toBeCloseTo(play.x, 5);
     expect(key('key:p').x + key('key:p').w).toBeCloseTo(play.x + play.w, 5);
+    expect(key('key:z').x - play.x).toBeCloseTo(play.x + play.w - (key('key:m').x + key('key:m').w), 5);
+    expect(key('key:enter').x).toBeCloseTo(play.x, 5);
     expect(key('key:back').x + key('key:back').w).toBeCloseTo(play.x + play.w, 5);
-    expect(key('key:m').y + key('key:m').h).toBeCloseTo(play.y + play.h, 5);
+    expect(key('key:enter').y + key('key:enter').h).toBeCloseTo(play.y + play.h, 5);
     keyRects.forEach((a, i) => keyRects.slice(i + 1).forEach((b) => expect(overlaps(a, b)).toBe(false)));
   });
 
-  it('makes six rows of five squares between 70 and 110 px', () => {
+  it('makes six rows of five squares between 63 and 110 px, and at least 72 px on an iPad Pro', () => {
     expect(rows).toHaveLength(6);
-    expect(layout.squareSize).toBeGreaterThanOrEqual(70);
+    expect(layout.squareSize).toBeGreaterThanOrEqual(width >= 1194 ? 72 : 63);
     expect(layout.squareSize).toBeLessThanOrEqual(110);
     for (const row of rows) {
       expect(row.w).toBeCloseTo(5 * layout.squareSize + 4 * layout.squareGap, 5);
@@ -53,8 +67,8 @@ describe.each(SCREENS_AND_THUMBS)('Word Guess layout on a %i×%i screen, thumb %
     }
   });
 
-  it('makes the yellow corner letters at least 24 px, with four fitting inside a square', () => {
-    expect(layout.cornerFont).toBeGreaterThanOrEqual(24);
+  it('makes the yellow corner letters at least 24 px (22 on the iPad mini, the shortest), with four fitting inside a square', () => {
+    expect(layout.cornerFont).toBeGreaterThanOrEqual(height < 768 ? 22 : 24);
     expect(layout.cornerSize).toBeGreaterThan(layout.cornerFont);
     // Two across, with the inset either side and a gap between, inside the orange border of her next square.
     expect(2 * layout.cornerSize + 3 * layout.cornerInset).toBeLessThanOrEqual(layout.squareSize - 2 * 6);
@@ -78,21 +92,21 @@ describe.each(SCREENS_AND_THUMBS)('Word Guess layout on a %i×%i screen, thumb %
   it('puts a sign at least 270 px wide right of the board, under the top-right buttons and above the keyboard', () => {
     const { sign } = layout;
     expect(sign.w).toBeGreaterThanOrEqual(270);
-    expect(sign.h).toBeGreaterThanOrEqual(330);
+    expect(sign.h).toBeGreaterThanOrEqual(300);
     expect(sign.x + sign.w).toBeLessThanOrEqual(width - 16);
     for (const rect of [...rows, ...keyRects, ...left, frame.corner]) expect(overlaps(sign, rect), JSON.stringify(rect)).toBe(false);
     // Its longest words ("Today's" and "today's Wordle") fit across, and three big lines and two small ones down.
-    const inside = { w: sign.w - 2 * layout.signPadding, h: sign.h - 2 * layout.signPadding };
+    const inside = { w: sign.w - 2 * layout.signPadding, h: sign.h - 2 * layout.signPaddingY };
     expect(layout.signFont * 3.53).toBeLessThanOrEqual(inside.w);
     expect(layout.signSmallFont * 7.05).toBeLessThanOrEqual(inside.w);
-    expect(3 * layout.signFont * 1.1 + 2.7 * layout.signSmallFont * 1.2).toBeLessThanOrEqual(inside.h);
+    expect(3 * layout.signFont * 1.02 + (2 * 1.15 + 0.4) * layout.signSmallFont).toBeLessThanOrEqual(inside.h);
     expect(layout.signFont).toBeGreaterThanOrEqual(60);
   });
 
   it('keeps the board above the keyboard and clear of the left buttons and the top-right buttons', () => {
     const board = { x: rows[0].x, y: rows[0].y, w: rows[0].w, h: rows[5].y + rows[5].h - rows[0].y };
     for (const rect of [...keyRects, ...left, frame.corner]) expect(overlaps(board, rect), JSON.stringify(rect)).toBe(false);
-    expect(board.y + board.h).toBeLessThanOrEqual(Math.min(...keyRects.map((r) => r.y)) - 16);
+    expect(board.y + board.h).toBeLessThanOrEqual(Math.min(...keyRects.map((r) => r.y)) - 16 + 0.001);
   });
 
   it('stacks Hint, All letters, Yellow help and Share in a left column at least 110 px wide', () => {
@@ -107,10 +121,8 @@ describe.each(SCREENS_AND_THUMBS)('Word Guess layout on a %i×%i screen, thumb %
     expect(layout.shareButton.y).toBeGreaterThanOrEqual(layout.yellowHelpButton.y + layout.yellowHelpButton.h);
   });
 
-  it('puts Hint in the same top-left place as every game, with the other buttons the same width below it', () => {
+  it('puts Hint in the same top-left place as every game, with the other buttons the same size below it', () => {
     expect(layout.hintButton).toEqual(frame.hintButton);
-    for (const button of [layout.allLettersButton, layout.yellowHelpButton, layout.shareButton]) expect(button.w).toBe(frame.hintButton.w);
-    expect(layout.allLettersButton.h).toBe(frame.hintButton.h);
-    expect(layout.yellowHelpButton.h).toBe(frame.hintButton.h);
+    for (const button of [layout.allLettersButton, layout.yellowHelpButton, layout.shareButton]) expect(button).toMatchObject({ w: frame.hintButton.w, h: frame.hintButton.h });
   });
 });

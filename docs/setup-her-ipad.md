@@ -38,7 +38,7 @@ After she finishes today's Wordle in **Word Guess**, the **Share** button sends 
 3. The iPad's share sheet should open. Tap **Messages** or a family member's face, then send.
 
 This hasn't been tried on a real iPad with Guided Access yet. If the share sheet doesn't open, or Messages won't send while Guided Access is on, end Guided Access (top button three times, passcode, **End**), try Share again, then start Guided Access again. Let Claude know either way, so it can look for another approach if needed.
-The **Share today's Wordle** button in the left column works for the rest of that day too, for when someone is there to help.
+The **Share Wordle** button in the left column works for the rest of that day too, for when someone is there to help.
 
 ## Updates
 

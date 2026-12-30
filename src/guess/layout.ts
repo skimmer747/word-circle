@@ -1,16 +1,25 @@
 import { reviewButtonIn, type FrameLayout, type Rect } from '../frame/layout';
 
-/** Wordle's keyboard rows. Enter and Back go either side of the bottom row. */
-const KEY_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+/** Wordle's keyboard rows, each with how far in it starts, in keys. Enter and Back have a row of their own under them. */
+const KEY_ROWS: ReadonlyArray<readonly [letters: string, indent: number]> = [
+  ['qwertyuiop', 0],
+  ['asdfghjkl', 0.5],
+  ['zxcvbnm', 1.5],
+];
 const KEY_GAP = 8;
+/** Less space between the rows of letters, and more above Enter and Back. */
+const KEY_ROW_GAP = 6;
+const WIDE_ROW_GAP = 12;
+/** Space between Enter and Back, so one is never tapped for the other. */
+const WIDE_GAP = 24;
 const KEY_MIN_HEIGHT = 64;
 const KEY_MAX_HEIGHT = 84;
-/** Keys are this share of the screen height, within the limits above. */
-const KEY_HEIGHT_SHARE = 0.09;
-const WIDE_KEY = 1.5;
+/** Keys are at most this share of the screen height, within the limits above. */
+const KEY_HEIGHT_SHARE = 0.085;
+const WIDE_HEIGHT_SHARE = 0.09;
 /** Space between the board and the keyboard. */
-const BOARD_GAP = 24;
-const SQUARE_GAP = 8;
+const BOARD_GAP = 16;
+const SQUARE_GAP = 6;
 const SQUARE_MAX = 110;
 /** Every square and key has a thin black edge, and a checked letter has a thick colored band inside it. */
 const EDGE = 3;
@@ -21,9 +30,8 @@ const BAND_MIN = 5;
 const WIDEST_LETTER = 0.89;
 /** Keys are wider than they're tall, so this share of the font size has to fit in their height. */
 const KEY_LETTER_HEIGHT = 0.8;
-/** "Enter" is 2.55 times its font size wide; the space either side of it on its key. */
-const ENTER_WIDTH = 2.6;
-const WIDE_KEY_PADDING = 11;
+/** "Enter" and "Back" are as tall as fits; there's always room for them across. */
+const WIDE_FONT_SCALE = 0.78;
 /** Yellow letters in a square's corners: four little squares that just fit inside the orange border of her next square. */
 const CURSOR_BORDER = 6;
 const CORNER_INSET = 1;
@@ -31,20 +39,21 @@ const CORNER_INSET = 1;
 const COLUMN_GAP = 24;
 /** Space between the board and the top-right buttons. */
 const CORNER_CLEARANCE = 16;
+/** Space between the left column's buttons, or less where four of them wouldn't fit beside the board. */
 const BUTTON_GAP = 16;
-const SHARE_MAX_HEIGHT = 180;
 /** The sign right of the board: the space around it, and its border and padding. */
 const SIGN_GAP = 20;
 const SIGN_TOP_GAP = 16;
 /** Clear of the real Wordle's black frame around the screen. */
 const SIGN_EDGE_GAP = 26;
 const SIGN_PADDING = 24;
+const SIGN_PADDING_Y = 16;
 /** Its longest big line ("Today's") and small line ("today's Wordle"), as shares of their font sizes... */
 const SIGN_BIG_WIDTH = 3.55;
 const SIGN_SMALL_WIDTH = 7.2;
 /** ...and the height of three big lines, and of two small ones with a gap above them. */
-const SIGN_BIG_HEIGHT = 3.3;
-const SIGN_SMALL_HEIGHT = 3.3;
+const SIGN_BIG_HEIGHT = 3.1;
+const SIGN_SMALL_HEIGHT = 2.75;
 
 export interface Key {
   /** "key:a" … "key:z", "key:enter" or "key:back". */
@@ -82,6 +91,7 @@ export interface GuessLayout {
    */
   sign: Rect;
   signPadding: number;
+  signPaddingY: number;
   signFont: number;
   signSmallFont: number;
   /** Next, over the keyboard, while she looks back at a finished word. */
@@ -90,19 +100,23 @@ export interface GuessLayout {
 
 export function computeGuessLayout(frame: FrameLayout): GuessLayout {
   const { play } = frame;
-  const keyH = Math.round(Math.min(KEY_MAX_HEIGHT, Math.max(KEY_MIN_HEIGHT, frame.height * KEY_HEIGHT_SHARE)));
   const keyW = (play.w - 9 * KEY_GAP) / 10;
-  const keyboardTop = play.y + play.h - (3 * keyH + 2 * KEY_GAP);
-  const keys: Key[] = [];
-  const addRow = (letters: string, left: number, y: number) =>
-    [...letters].forEach((letter, i) => keys.push({ id: `key:${letter}`, rect: { x: left + i * (keyW + KEY_GAP), y, w: keyW, h: keyH } }));
-  addRow(KEY_ROWS[0], play.x, keyboardTop);
-  addRow(KEY_ROWS[1], play.x + (keyW + KEY_GAP) / 2, keyboardTop + keyH + KEY_GAP);
-  const bottomY = keyboardTop + 2 * (keyH + KEY_GAP);
-  const wideW = keyW * WIDE_KEY + KEY_GAP / 2;
-  keys.push({ id: 'key:enter', rect: { x: play.x, y: bottomY, w: wideW, h: keyH } });
-  addRow(KEY_ROWS[2], play.x + wideW + KEY_GAP, bottomY);
-  keys.push({ id: 'key:back', rect: { x: play.x + play.w - wideW, y: bottomY, w: wideW, h: keyH } });
+  // No taller than their letters need, which leaves more room for the squares.
+  const keyInset = 2 * (EDGE + BAND_MIN);
+  const keyNeeds = ((keyW - keyInset) / WIDEST_LETTER) * KEY_LETTER_HEIGHT + keyInset;
+  const keyH = Math.round(Math.min(KEY_MAX_HEIGHT, Math.max(KEY_MIN_HEIGHT, Math.min(keyNeeds, frame.height * KEY_HEIGHT_SHARE))));
+  const wideH = Math.round(Math.min(KEY_MAX_HEIGHT, Math.max(KEY_MIN_HEIGHT, frame.height * WIDE_HEIGHT_SHARE)));
+  const wideW = (play.w - WIDE_GAP) / 2;
+  const wideY = play.y + play.h - wideH;
+  const keyboardTop = wideY - WIDE_ROW_GAP - (3 * keyH + 2 * KEY_ROW_GAP);
+  const keys: Key[] = KEY_ROWS.flatMap(([letters, indent], row) =>
+    [...letters].map((letter, i) => ({
+      id: `key:${letter}`,
+      rect: { x: play.x + (indent + i) * (keyW + KEY_GAP), y: keyboardTop + row * (keyH + KEY_ROW_GAP), w: keyW, h: keyH },
+    })),
+  );
+  keys.push({ id: 'key:enter', rect: { x: play.x, y: wideY, w: wideW, h: wideH } });
+  keys.push({ id: 'key:back', rect: { x: play.x + play.w - wideW, y: wideY, w: wideW, h: wideH } });
 
   const boardBottom = keyboardTop - BOARD_GAP;
   // The left column is as wide as Hint, which sits in the same top-left place in every game.
@@ -128,10 +142,10 @@ export function computeGuessLayout(frame: FrameLayout): GuessLayout {
     h: squareSize,
   }));
 
-  const allLettersButton: Rect = { ...hintButton, y: hintButton.y + hintButton.h + BUTTON_GAP };
-  const yellowHelpButton: Rect = { ...hintButton, y: allLettersButton.y + allLettersButton.h + BUTTON_GAP };
-  const shareY = yellowHelpButton.y + yellowHelpButton.h + BUTTON_GAP;
-  const shareButton: Rect = { x: hintButton.x, y: shareY, w: hintButton.w, h: Math.min(SHARE_MAX_HEIGHT, boardBottom - shareY) };
+  const buttonStep = hintButton.h + Math.min(BUTTON_GAP, (boardBottom - hintButton.y - 4 * hintButton.h) / 3);
+  const allLettersButton: Rect = { ...hintButton, y: hintButton.y + buttonStep };
+  const yellowHelpButton: Rect = { ...hintButton, y: hintButton.y + 2 * buttonStep };
+  const shareButton: Rect = { ...hintButton, y: hintButton.y + 3 * buttonStep };
 
   const signX = boardX + boardW + SIGN_GAP;
   const signY = frame.corner.y + frame.corner.h + SIGN_TOP_GAP;
@@ -139,7 +153,7 @@ export function computeGuessLayout(frame: FrameLayout): GuessLayout {
   const signWidth = sign.w - 2 * SIGN_PADDING;
   const bigByWidth = signWidth / SIGN_BIG_WIDTH;
   const smallByWidth = signWidth / SIGN_SMALL_WIDTH;
-  const signScale = Math.min(1, (sign.h - 2 * SIGN_PADDING) / (bigByWidth * SIGN_BIG_HEIGHT + smallByWidth * SIGN_SMALL_HEIGHT));
+  const signScale = Math.min(1, (sign.h - 2 * SIGN_PADDING_Y) / (bigByWidth * SIGN_BIG_HEIGHT + smallByWidth * SIGN_SMALL_HEIGHT));
 
   return {
     frame,
@@ -154,15 +168,16 @@ export function computeGuessLayout(frame: FrameLayout): GuessLayout {
     keys,
     keyFont: Math.floor(Math.min((keyW - keyEdge) / WIDEST_LETTER, (keyH - keyEdge) / KEY_LETTER_HEIGHT)),
     keyBand,
-    wideKeyFont: Math.floor((wideW - 2 * WIDE_KEY_PADDING) / ENTER_WIDTH),
+    wideKeyFont: Math.floor(wideH * WIDE_FONT_SCALE),
     hintButton,
     allLettersButton,
     yellowHelpButton,
     shareButton,
     sign,
     signPadding: SIGN_PADDING,
+    signPaddingY: SIGN_PADDING_Y,
     signFont: Math.floor(bigByWidth * signScale),
     signSmallFont: Math.floor(smallByWidth * signScale),
-    reviewButton: reviewButtonIn({ x: play.x, y: keyboardTop, w: play.w, h: bottomY + keyH - keyboardTop }),
+    reviewButton: reviewButtonIn({ x: play.x, y: keyboardTop, w: play.w, h: wideY + wideH - keyboardTop }),
   };
 }

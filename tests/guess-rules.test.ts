@@ -271,3 +271,15 @@ describe("the board's six rows", () => {
     expect([6, 9].map(firstVisibleGuess)).toEqual([1, 4]);
   });
 });
+
+describe('a full row', () => {
+  it('is full once every square has a letter, and not after Back', () => {
+    const game = new GuessGame('crane', [], [], () => true);
+    for (const letter of 'star') game.type(letter);
+    expect(game.full).toBe(false);
+    game.type('e');
+    expect(game.full).toBe(true);
+    game.back();
+    expect(game.full).toBe(false);
+  });
+});

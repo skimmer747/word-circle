@@ -14,7 +14,7 @@ import { shareText } from './share';
 import { loadSavedGuess, recordGuessSolve, saveSavedGuess, type SavedGuess } from './storage';
 import { HINT_ICON } from '../ui/icons';
 import { signFor } from './sign';
-import { GuessView, type SquareView } from './view';
+import { GuessView, type NextKey, type SquareView } from './view';
 import { acceptedChecker, type GuessWords } from './words';
 
 /** The "Well done!" card moves on by itself after this long... */
@@ -72,6 +72,8 @@ export class GuessScreen implements GameScreen {
   private allLetters = false;
   /** While the hint star flies: the word and square it's flying to (hidden until it lands), and how many guesses she had. */
   private hiddenHint: { game: GuessGame; guesses: number; position: number } | null = null;
+  /** The last word Enter refused, so she's shown Back instead of Enter until she changes it. */
+  private refused = '';
   private shown = false;
   /** When she last typed or used a hint; 0 once she has been away. */
   private lastPlayed = 0;
@@ -122,6 +124,7 @@ export class GuessScreen implements GameScreen {
         keys: this.game.keyStates(),
         allLetters: this.allLetters,
         yellowHelp: this.yellowHelp,
+        nextKey: this.nextKey(),
         share: this.shareOffered(),
         sign,
       },
@@ -196,6 +199,7 @@ export class GuessScreen implements GameScreen {
   }
 
   private loadWord(): void {
+    this.refused = '';
     this.game = new GuessGame(this.saved.word, this.saved.guesses, this.saved.hinted, this.isAccepted);
     this.allLetters = false;
     this.timer = new PlayTimer(this.saved.elapsedMs ?? 0);
@@ -287,6 +291,22 @@ export class GuessScreen implements GameScreen {
     });
   }
 
+  /** Once her row is full: Enter, or Back if Enter has just refused the word. */
+  private nextKey(): NextKey {
+    if (this.busy || this.game.solved || !this.game.full) return null;
+    return this.typedWord() === this.refused ? 'back' : 'enter';
+  }
+
+  private typedWord(): string {
+    return this.game.row.map((square) => square.letter).join('');
+  }
+
+  /** Redraws the row she's typing, and which key comes next. */
+  private showRow(): void {
+    this.view?.setRow(this.currentRowIndex(), this.currentRow());
+    this.view?.setNextKey(this.nextKey());
+  }
+
   /** Where the row she's typing sits on the board. */
   private currentRowIndex(): number {
     const count = this.game.guesses.length;
@@ -298,25 +318,27 @@ export class GuessScreen implements GameScreen {
       void this.enter();
       return;
     }
-    const row = this.currentRowIndex();
     if (key === 'back') {
-      if (this.game.back()) this.view?.setRow(row, this.currentRow());
+      if (this.game.back()) this.showRow();
       return;
     }
     const square = this.game.nextSquare();
     if (!this.game.type(key)) return;
-    this.view?.setRow(row, this.currentRow());
-    this.view?.popSquare(row, square);
+    this.showRow();
+    this.view?.popSquare(this.currentRowIndex(), square);
   }
 
   private async enter(): Promise<void> {
     const row = this.currentRowIndex();
     const result = this.game.enter();
     if (result === 'incomplete' || result === 'notAWord') {
+      if (result === 'notAWord') this.refused = this.typedWord();
+      this.view?.setNextKey(this.nextKey());
       this.view?.wiggleRow(row);
       return;
     }
     this.busy = true;
+    this.view?.setNextKey(null);
     this.save();
     const guess = this.game.guesses[this.game.guesses.length - 1];
     await this.view?.reveal(row, this.guessRow(guess));
@@ -346,14 +368,14 @@ export class GuessScreen implements GameScreen {
     const guesses = game.guesses.length;
     const row = this.currentRowIndex();
     this.hiddenHint = { game, guesses, position: result.position };
-    this.view?.setRow(row, this.currentRow());
+    this.showRow();
     await this.view?.flyStar(row, result.position);
     this.hiddenHint = null;
     // Only the colors change: a hint never changes which keys can be tapped.
     this.view?.setKeys(this.game.keyStates(), this.allLetters);
     // She checked a guess (or a new word came up) while the star flew: nothing to redraw.
     if (this.game !== game || this.game.guesses.length !== guesses) return;
-    this.view?.setRow(row, this.currentRow());
+    this.showRow();
     this.view?.landSquare(row, result.position);
     if (result.solved) void this.finish();
   }
@@ -368,7 +390,7 @@ export class GuessScreen implements GameScreen {
     this.saved = { ...this.saved, yellowHelp: this.yellowHelp ? false : undefined };
     this.save();
     this.view?.setYellowHelp(this.yellowHelp);
-    if (!this.game.solved) this.view?.setRow(this.currentRowIndex(), this.currentRow());
+    if (!this.game.solved) this.showRow();
   }
 
   private toggleAllLetters(): void {

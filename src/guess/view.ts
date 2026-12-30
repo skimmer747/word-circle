@@ -16,12 +16,16 @@ export interface SquareView {
   corners?: readonly Corner[];
 }
 
+/** The key to tap next, in the same orange border as her next square; null while she still has squares to fill. */
+export type NextKey = 'enter' | 'back' | null;
+
 export interface GuessScreenState {
   /** The six board rows, top to bottom. */
   rows: SquareView[][];
   keys: ReadonlyMap<string, KeyState>;
   allLetters: boolean;
   yellowHelp: boolean;
+  nextKey: NextKey;
   /** Share today's Wordle is offered. */
   share: boolean;
   sign: SignText;
@@ -92,11 +96,12 @@ export class GuessView {
       this.keys.set(id, key);
     }
     this.setKeys(state.keys, state.allLetters);
+    this.setNextKey(state.nextKey);
 
     this.hintButton = this.buildButton(board, 'hint', HINT_ICON, 'Hint', layout.hintButton);
     this.allButton = this.buildButton(board, 'all-letters', KEYBOARD_ICON, 'All letters', layout.allLettersButton);
     this.yellowButton = this.buildButton(board, 'yellow-help', CORNERS_ICON, 'Yellow help', layout.yellowHelpButton);
-    this.shareButton = this.buildButton(board, 'share-today', SHARE_ICON, "Share today's Wordle", layout.shareButton);
+    this.shareButton = this.buildButton(board, 'share-today', SHARE_ICON, "Share Wordle", layout.shareButton);
     this.buildSign(board, state.sign);
     this.setAllLetters(state.allLetters);
     this.setYellowHelp(state.yellowHelp);
@@ -199,6 +204,10 @@ export class GuessView {
       if (state !== 'unused') key.classList.add(state);
       if (state === 'absent' && !allLetters) key.classList.add('gone');
     }
+  }
+
+  setNextKey(next: NextKey): void {
+    for (const key of ['enter', 'back']) this.keys.get(`key:${key}`)?.classList.toggle('next-up', key === next);
   }
 
   setPressed(id: string, on: boolean): void {

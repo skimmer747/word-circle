@@ -1101,7 +1101,7 @@ body {
 
 .sign-big {
   font-size: calc(var(--big) * 0.92);
-  line-height: 1.1;
+  line-height: 1.02;
 }
 
 .sign.real {
@@ -1114,11 +1114,11 @@ body {
 
 .sign-small {
   font-size: var(--small);
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 .sign-big + .sign-small {
-  margin-top: calc(var(--small) * 0.5);
+  margin-top: calc(var(--small) * 0.4);
 }
 
 /* Word Guess: white squares with colored borders; every letter is black. */
@@ -1212,6 +1212,17 @@ body {
   -webkit-appearance: none;
   appearance: none;
   transition: opacity 300ms ease;
+}
+
+/* Enter and Back, in a row of their own. */
+.key.wide {
+  border-width: 5px;
+  border-radius: 18px;
+}
+
+/* Her row is full: Enter (or Back, if it isn't a word) takes the orange border from her next square. */
+.key.next-up {
+  border: 8px solid var(--select);
 }
 
 .key.right {
