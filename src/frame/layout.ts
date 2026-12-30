@@ -27,8 +27,22 @@ const BACK_WIDTH = 340;
 const CARD_STATS_WIDTH = 260;
 const SMALL_HEIGHT = 84;
 const ROW_GAP = 16;
-const GAME_CARD_MAX_WIDTH = 360;
-const GAME_CARD_GAP = 24;
+/** The Games pop-up's cards sit two by two. */
+const GAME_COLUMNS = 2;
+const GAME_CARD_GAP = 20;
+/** From a game card's outer edge to what's on it: its border (10 px on the one she's in) and a little air. */
+const GAME_CARD_EDGE = 20;
+const GAME_CARD_EDGE_Y = 14;
+/** Between a game's picture and its name; half that above "Today's Wordle". */
+const GAME_PICTURE_GAP = 14;
+/** The name's font size as a share of the card's inside width: big, and still leaves about a third for the picture. */
+const GAME_NAME_SHARE = 0.219;
+/** Widths in font sizes: "Guess", the widest word of the two-line names, and "Today's Wordle" with its padding. */
+const GAME_NAME_WIDTH = 2.91;
+const GAME_NOTE_WIDTH = 7.95;
+const GAME_NOTE_BORDERS = 10;
+/** On a short screen the name gives way so "Today's Wordle" is at least this share of its size. */
+const GAME_NOTE_SHARE = 0.45;
 /** Every game's Hint button sits in the top-left corner of the play area, at this size... */
 const HINT_WIDTH = 130;
 const HINT_HEIGHT = 96;
@@ -42,10 +56,8 @@ const LEVEL_WIDTH = 100;
 const LEVEL_HEIGHT = 64;
 const LEVEL_GAP = 8;
 const LEVEL_COUNT = 3;
-/** The Games pop-up's cards start below its title... */
-const GAME_CARDS_TOP = 0.2;
-/** ...and take this share of the card's height. */
-const GAME_CARDS_HEIGHT = 0.56;
+/** The Games pop-up's cards start below its title, this far down the card. */
+const GAME_CARDS_TOP = 0.13;
 
 export interface Rect {
   x: number;
@@ -84,8 +96,27 @@ export interface FrameLayout {
   cardStatsButton: Rect;
   /** The pop-ups' Close button. */
   closeButton: Rect;
-  /** One big card per game in the Games pop-up. */
+  /** One big card per game in the Games pop-up, two by two. */
   gameCards: Rect[];
+  /** What's on those cards. */
+  gameCardSizes: GameCardSizes;
+}
+
+/** Font and picture sizes on the Games pop-up's cards, so everything is as big as fits. */
+export interface GameCardSizes {
+  /** From a card's outer edge to what's on it, at the sides and at the top and bottom. */
+  edge: number;
+  edgeY: number;
+  /** Between the picture and the name. */
+  gap: number;
+  /** Two-word names go over two lines. */
+  nameFont: number;
+  /** "Today's Wordle", under the name. */
+  noteFont: number;
+  /** The width (and height) of a picture beside a two-word name... */
+  picture: number;
+  /** ...and the width of one above a one-word name (Jigsaw), 4 wide to 3 tall. */
+  tallPicture: number;
 }
 
 export function computeFrameLayout(width: number, height: number, gameCount = 2, thumb: Thumb = 'left'): FrameLayout {
@@ -130,14 +161,7 @@ export function computeFrameLayout(width: number, height: number, gameCount = 2,
     w: CLOSE_WIDTH,
     h: CLOSE_HEIGHT,
   };
-  const cardWidth = Math.min(GAME_CARD_MAX_WIDTH, (play.w - (gameCount - 1) * GAME_CARD_GAP) / gameCount);
-  const cardsLeft = playCenter - (gameCount * cardWidth + (gameCount - 1) * GAME_CARD_GAP) / 2;
-  const gameCards: Rect[] = Array.from({ length: gameCount }, (_, i) => ({
-    x: cardsLeft + i * (cardWidth + GAME_CARD_GAP),
-    y: card.y + card.h * GAME_CARDS_TOP,
-    w: cardWidth,
-    h: card.h * GAME_CARDS_HEIGHT,
-  }));
+  const { gameCards, gameCardSizes } = computeGameCards(play, card.y + card.h * GAME_CARDS_TOP, shareButton.y - ROW_GAP, gameCount);
   return {
     width,
     height,
@@ -158,6 +182,41 @@ export function computeFrameLayout(width: number, height: number, gameCount = 2,
     cardStatsButton,
     closeButton,
     gameCards,
+    gameCardSizes,
+  };
+}
+
+/** The Games pop-up's cards, two by two between `top` and `bottom`: the same size however many games there are. */
+function computeGameCards(play: Rect, top: number, bottom: number, count: number): Pick<FrameLayout, 'gameCards' | 'gameCardSizes'> {
+  const w = (play.w - (GAME_COLUMNS - 1) * GAME_CARD_GAP) / GAME_COLUMNS;
+  const h = (bottom - top - GAME_CARD_GAP) / 2;
+  const rows = Math.ceil(count / GAME_COLUMNS);
+  const firstY = top + (bottom - top - rows * h - (rows - 1) * GAME_CARD_GAP) / 2;
+  const gameCards = Array.from({ length: count }, (_, i) => {
+    const row = Math.floor(i / GAME_COLUMNS);
+    // A card with a row to itself sits in the middle of it.
+    const alone = i === count - 1 && i % GAME_COLUMNS === 0;
+    const x = alone ? play.x + (play.w - w) / 2 : play.x + (i % GAME_COLUMNS) * (w + GAME_CARD_GAP);
+    return { x, y: firstY + row * (h + GAME_CARD_GAP), w, h };
+  });
+
+  const inside = { w: w - 2 * GAME_CARD_EDGE, h: h - 2 * GAME_CARD_EDGE_Y };
+  const gap = GAME_PICTURE_GAP;
+  const nameByHeight = (inside.h - gap / 2 - GAME_NOTE_BORDERS) / (2 + 1.2 * GAME_NOTE_SHARE);
+  const nameFont = Math.floor(Math.min(inside.w * GAME_NAME_SHARE, nameByHeight));
+  const noteByWidth = (inside.w - GAME_NOTE_BORDERS) / GAME_NOTE_WIDTH;
+  const noteByHeight = (inside.h - 2 * nameFont - gap / 2 - GAME_NOTE_BORDERS) / 1.2;
+  return {
+    gameCards,
+    gameCardSizes: {
+      edge: GAME_CARD_EDGE,
+      edgeY: GAME_CARD_EDGE_Y,
+      gap,
+      nameFont,
+      noteFont: Math.floor(Math.min(noteByWidth, noteByHeight)),
+      picture: Math.floor(Math.min(inside.w - gap - nameFont * GAME_NAME_WIDTH, 2 * nameFont)),
+      tallPicture: Math.floor(Math.min(inside.w, ((inside.h - nameFont * 1.1 - gap / 2) * 4) / 3)),
+    },
   };
 }
 

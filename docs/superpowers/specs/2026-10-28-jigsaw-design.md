@@ -199,7 +199,7 @@ public/jigsaw/       starter pictures and starters.json (generated)
 
 ### Frame and settings changes
 
-- `GAME_IDS` gains `'jigsaw'` and `GAME_TITLES` gains "Jigsaw". The Games pop-up shows four cards (about 164 px wide on the smallest iPad); Jigsaw's picture is a single jigsaw piece.
+- `GAME_IDS` gains `'jigsaw'` and `GAME_TITLES` gains "Jigsaw". The Games pop-up shows four cards (two by two since 2026-12-30; see the Word Guess spec, section 5); Jigsaw's picture is four joined pieces.
 - `word-games:v1` accepts `current: 'jigsaw'`.
 - **Settings:** a new `knownGames` list is saved with the settings. On load, any game not in it (for older settings, anything beyond the original three) is turned on and added to it, so new games appear for every family once. A new `jigsawStarters` setting (default true) drives the tick box. Mom's iPad, which has no settings, gets every game as now.
 - **Play log:** `PlayRecord` for Jigsaw has `level` easy / medium / hard for 9 / 16 / 30 pieces, `hints` = pieces placed by Hint, `tries` 0, `typed` true, and a new optional `style: 'tray' | 'board' | 'table'`.

@@ -56,7 +56,7 @@ export interface NoticeCard {
 export interface GameEntry {
   id: GameId;
   title: string;
-  /** An extra line under the name, e.g. "Today's Wordle is ready". */
+  /** An extra line under the name: "Today's Wordle". */
   note: string | null;
 }
 
@@ -71,11 +71,6 @@ const MORE_DOWN_ICON = `<svg ${ICON_ATTRS}><path d="M4 7h16l-8 11z" fill="curren
 const MORE_UP_ICON = `<svg ${ICON_ATTRS}><path d="M4 17h16l-8 -11z" fill="currentColor"/></svg>`;
 
 const SIDEWAYS_IPAD =`<svg width="240" height="170" viewBox="0 0 240 170" aria-hidden="true"><rect x="10" y="10" width="220" height="150" rx="18" fill="#fff" stroke="#141414" stroke-width="8"/><circle cx="208" cy="85" r="6" fill="#141414"/></svg>`;
-
-/** The widest game picture, in picture units (Word Guess's five squares and their gaps)... */
-const PICTURE_UNITS = 36;
-/** ...and the room a game card's padding and border take from its width. */
-const PICTURE_MARGIN = 40;
 
 const pictureRow = (letters: string, looks: readonly string[]) =>
   [...letters].map((letter, i) => `<span class="${looks[i]}">${letter.trim()}</span>`).join('');
@@ -114,10 +109,11 @@ function jigsawPicture(): string {
 /** A small picture of each game for its card in the Games pop-up. */
 const GAME_PICTURES: Record<GameId, string> = {
   circle: `<span class="pic-circle">${[...'STONE'].map((letter, i) => `<b style="--i:${i}">${letter}</b>`).join('')}</span>`,
-  guess: `<span class="pic-guess">${pictureRow('STARE', ['right', 'present', 'right', 'absent', 'right'])}${pictureRow(
-    'SLATE',
-    ['right', 'right', 'right', 'right', 'right'],
-  )}${pictureRow('     ', ['', '', '', '', ''])}</span>`,
+  // Three letters, not five, so its squares are big enough for her to see their colors.
+  guess: `<span class="pic-guess">${pictureRow('TAP', ['present', 'right', 'absent'])}${pictureRow('HAT', ['right', 'right', 'right'])}${pictureRow(
+    '   ',
+    ['', '', ''],
+  )}</span>`,
   grid: `<span class="pic-grid">${gridPicture(['GNAT', 'NO.A', 'ANTS', 'WE.K'], ['aabb', 'aa.c', 'dddc', 'ee.c'])}</span>`,
   jigsaw: jigsawPicture(),
 };
@@ -286,7 +282,9 @@ export class FrameView {
       const on = entry.id === current;
       const choice = el('button', on ? 'game-choice on' : 'game-choice', this.gamesPopup);
       choice.type = 'button';
-      choice.innerHTML = `${on ? `<span class="game-check">${CHECK_ICON}</span>` : ''}${GAME_PICTURES[entry.id]}<span class="game-name"></span>`;
+      // A two-word name goes over two lines beside its picture, a one-word name under it.
+      const face = entry.title.includes(' ') ? 'game-face' : 'game-face tall';
+      choice.innerHTML = `${on ? `<span class="game-check">${CHECK_ICON}</span>` : ''}<span class="${face}">${GAME_PICTURES[entry.id]}<span class="game-name"></span></span>`;
       choice.querySelector('.game-name')!.textContent = entry.title;
       if (entry.note) el('span', 'game-note', choice).textContent = entry.note;
     }
@@ -301,12 +299,16 @@ export class FrameView {
   }
 
   placeGames(layout: FrameLayout): void {
-    // Text and pictures are multiples of 1% of the card's height...
-    const u = layout.card.h / 100;
-    this.gamesPopup.style.setProperty('--u', `${u}px`);
-    // ...but three cards can be narrower than the pictures, so the pictures (not the names) shrink to fit.
-    const cardWidth = layout.gameCards[0]?.w ?? 0;
-    this.gamesPopup.style.setProperty('--pu', `${Math.min(u, (cardWidth - PICTURE_MARGIN) / PICTURE_UNITS)}px`);
+    // The title is a multiple of 1% of the card's height, and sits over the middle of the game cards.
+    const { play, width, gameCardSizes: sizes } = layout;
+    const set = (name: string, px: number) => this.gamesPopup.style.setProperty(name, `${px}px`);
+    set('--u', layout.card.h / 100);
+    set('--shift', play.x + play.w / 2 - width / 2);
+    set('--name', sizes.nameFont);
+    set('--note', sizes.noteFont);
+    set('--gap', sizes.gap);
+    set('--picture', sizes.picture);
+    set('--tall-picture', sizes.tallPicture);
     const card = this.gamesPopup.querySelector<HTMLElement>('.games-card');
     if (card) place(card, layout.card);
     this.gamesPopup.querySelectorAll<HTMLElement>('.game-choice').forEach((choice, i) => place(choice, layout.gameCards[i]));

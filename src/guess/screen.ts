@@ -186,10 +186,10 @@ export class GuessScreen implements GameScreen {
     return { solved: this.saved.stats.totalSolved };
   }
 
-  /** "Today's Wordle is ready" in the Games pop-up until she has finished it. */
+  /** "Today's Wordle" on its card in the Games pop-up until she has finished it. */
   note(): string | null {
     const today = this.today();
-    return today && this.saved.dailyDone?.date !== today.date ? "Today's Wordle is ready" : null;
+    return today && this.saved.dailyDone?.date !== today.date ? "Today's Wordle" : null;
   }
 
   /** Today's Wordle, unless it's a word she should never see (then she gets list words, as with the blocklist). */
