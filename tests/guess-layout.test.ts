@@ -103,6 +103,17 @@ describe.each(SCREENS_AND_THUMBS)('Word Guess layout on a %i×%i screen, thumb %
     expect(layout.signFont).toBeGreaterThanOrEqual(60);
   });
 
+  it("fits the message about a word that isn't accepted on the sign, in letters at least 40 px", () => {
+    const { sign, messageFont, messageBigFont } = layout;
+    const inside = { w: sign.w - 2 * layout.signPadding, h: sign.h - 2 * layout.signPaddingY };
+    // "That word" is 4.7 times its font size wide, "Back" 2.26. Three lines, a gap, then two big ones.
+    expect(messageFont * 4.7).toBeLessThanOrEqual(inside.w);
+    expect(messageBigFont * 2.26).toBeLessThanOrEqual(inside.w);
+    expect((3 * 1.15 + 0.3) * messageFont + 2 * 1.02 * messageBigFont).toBeLessThanOrEqual(inside.h);
+    expect(messageFont).toBeGreaterThanOrEqual(width >= 1194 ? 50 : 40);
+    expect(messageBigFont).toBeGreaterThan(messageFont * 1.3);
+  });
+
   it('keeps the board above the keyboard and clear of the left buttons and the top-right buttons', () => {
     const board = { x: rows[0].x, y: rows[0].y, w: rows[0].w, h: rows[5].y + rows[5].h - rows[0].y };
     for (const rect of [...keyRects, ...left, frame.corner]) expect(overlaps(board, rect), JSON.stringify(rect)).toBe(false);

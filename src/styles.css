@@ -1121,6 +1121,33 @@ body {
   margin-top: calc(var(--small) * 0.4);
 }
 
+/* Her word isn't accepted: the message takes the sign's place, in the same orange as the Back key it tells her to tap. */
+.sign.refused {
+  border: 12px solid var(--select);
+}
+
+.sign.refused.hidden {
+  visibility: hidden;
+}
+
+.sign.refused .sign-big {
+  font-size: var(--big);
+}
+
+.sign-small + .sign-big {
+  margin-top: calc(var(--small) * 0.3);
+}
+
+.sign.refused.swell {
+  animation: swell 400ms ease-in-out;
+}
+
+@keyframes swell {
+  50% {
+    transform: scale(1.04);
+  }
+}
+
 /* Word Guess: white squares with colored borders; every letter is black. */
 .guess-row {
   position: absolute;

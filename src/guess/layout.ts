@@ -54,6 +54,13 @@ const SIGN_SMALL_WIDTH = 7.2;
 /** ...and the height of three big lines, and of two small ones with a gap above them. */
 const SIGN_BIG_HEIGHT = 3.1;
 const SIGN_SMALL_HEIGHT = 2.75;
+/**
+ * The message on the sign when a word isn't accepted: three lines saying why ("That word" is the longest), then "Tap
+ * Back" over two lines this much bigger. Its height is in the smaller lines' font size.
+ */
+const MESSAGE_WIDTH = 4.75;
+const MESSAGE_BIG_SCALE = 1.4;
+const MESSAGE_HEIGHT = 3 * 1.15 + 0.3 + 2 * 1.02 * MESSAGE_BIG_SCALE;
 
 export interface Key {
   /** "key:a" … "key:z", "key:enter" or "key:back". */
@@ -94,6 +101,8 @@ export interface GuessLayout {
   signPaddingY: number;
   signFont: number;
   signSmallFont: number;
+  messageFont: number;
+  messageBigFont: number;
   /** Next, over the keyboard, while she looks back at a finished word. */
   reviewButton: Rect;
 }
@@ -153,6 +162,7 @@ export function computeGuessLayout(frame: FrameLayout): GuessLayout {
   const signWidth = sign.w - 2 * SIGN_PADDING;
   const bigByWidth = signWidth / SIGN_BIG_WIDTH;
   const smallByWidth = signWidth / SIGN_SMALL_WIDTH;
+  const messageFont = Math.floor(Math.min(signWidth / MESSAGE_WIDTH, (sign.h - 2 * SIGN_PADDING_Y) / MESSAGE_HEIGHT));
   const signScale = Math.min(1, (sign.h - 2 * SIGN_PADDING_Y) / (bigByWidth * SIGN_BIG_HEIGHT + smallByWidth * SIGN_SMALL_HEIGHT));
 
   return {
@@ -178,6 +188,8 @@ export function computeGuessLayout(frame: FrameLayout): GuessLayout {
     signPaddingY: SIGN_PADDING_Y,
     signFont: Math.floor(bigByWidth * signScale),
     signSmallFont: Math.floor(smallByWidth * signScale),
+    messageFont,
+    messageBigFont: Math.floor(messageFont * MESSAGE_BIG_SCALE),
     reviewButton: reviewButtonIn({ x: play.x, y: keyboardTop, w: play.w, h: wideY + wideH - keyboardTop }),
   };
 }
