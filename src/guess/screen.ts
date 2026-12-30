@@ -322,8 +322,9 @@ export class GuessScreen implements GameScreen {
       if (this.game.back()) this.showRow();
       return;
     }
-    const square = this.game.nextSquare();
-    if (!this.game.type(key)) return;
+    // A green letter she types again pops where it is, so she can see it's already there.
+    const square = this.game.type(key);
+    if (square < 0) return;
     this.showRow();
     this.view?.popSquare(this.currentRowIndex(), square);
   }

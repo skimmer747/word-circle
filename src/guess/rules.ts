@@ -29,6 +29,13 @@ export type Corner = { letter: string; sure: boolean } | null;
 
 export type EnterResult = 'incomplete' | 'notAWord' | 'guessed' | 'solved';
 
+/** A letter she typed and the square it's in. It may have been there already: a green letter she typed again. */
+interface TypedLetter {
+  letter: string;
+  at: number;
+  alreadyThere: boolean;
+}
+
 const RANK: Record<KeyState, number> = { unused: 0, absent: 1, present: 2, right: 3 };
 
 /**
@@ -81,7 +88,11 @@ export function firstVisibleGuess(guessCount: number): number {
 export class GuessGame {
   private readonly checked: string[];
   private hints: number[];
-  private current: Square[];
+  private current: Square[] = [];
+  /** The letters she typed in this row, left to right: `settled` ones stay where they are, then those in `typed`. */
+  private placed: TypedLetter[] = [];
+  private settled: TypedLetter[] = [];
+  private typed = '';
 
   constructor(
     readonly answer: string,
@@ -91,7 +102,7 @@ export class GuessGame {
   ) {
     this.checked = [...guesses];
     this.hints = [...new Set(hinted)].filter((i) => i >= 0 && i < WORD_LENGTH).sort((a, b) => a - b);
-    this.current = this.freshRow();
+    this.settle([]);
   }
 
   get guesses(): readonly string[] {
@@ -201,32 +212,41 @@ export class GuessGame {
     return this.current.every((square) => square.letter !== '');
   }
 
-  /** Puts a letter in the next empty square. False if the row is full. */
-  type(letter: string): boolean {
-    const at = this.nextSquare();
-    if (at < 0) return false;
-    this.current = this.current.map((square, i) => (i === at ? { letter, locked: false } : square));
-    return true;
+  /**
+   * Types a letter: into the next empty square, or, if it's the green letter she has just reached, nowhere new, as she
+   * is spelling the whole word. Gives the square it's in, or -1 if there's no room for it.
+   *
+   * A green letter's twin (the second L of HELLO) looks the same at first. If counting it as a letter of its own makes
+   * a real word, that's what the row shows, until she types something that spells another one (GUESS, then GUEST).
+   */
+  type(letter: string): number {
+    const typed = this.typed + letter;
+    const ways = this.waysToType(this.settled, typed);
+    const word = ways.find((way) => this.isWord(this.rowWith(way)));
+    const way = word ?? ways[0];
+    if (!way) return -1;
+    // A stray extra letter never spoils a finished word.
+    if (!word && this.isWord(this.current) && this.rowWith(way).every((square) => square.letter !== '')) return -1;
+    this.typed = typed;
+    this.show(way);
+    return way[way.length - 1].at;
   }
 
   /** Removes the last letter she typed; never a locked one. False if there was none. */
   back(): boolean {
-    for (let i = WORD_LENGTH - 1; i >= 0; i--) {
-      const square = this.current[i];
-      if (square.locked || square.letter === '') continue;
-      this.current = this.current.map((s, j) => (j === i ? { letter: '', locked: false } : s));
-      return true;
-    }
-    return false;
+    let last = this.placed.length - 1;
+    while (last >= 0 && this.placed[last].alreadyThere) last--;
+    this.settle(this.placed.slice(0, Math.max(0, last)));
+    return last >= 0;
   }
 
   /** Checks the row. An accepted word becomes a guess, and the next row starts with every known letter. */
   enter(): EnterResult {
-    if (this.current.some((square) => square.letter === '')) return 'incomplete';
+    if (!this.full) return 'incomplete';
+    if (!this.isWord(this.current)) return 'notAWord';
     const word = this.current.map((square) => square.letter).join('');
-    if (word !== this.answer && !this.isAccepted(word)) return 'notAWord';
     this.checked.push(word);
-    this.current = this.freshRow();
+    this.settle([]);
     return word === this.answer ? 'solved' : 'guessed';
   }
 
@@ -240,14 +260,48 @@ export class GuessGame {
     for (let i = 0; i < WORD_LENGTH && position < 0; i++) if (!known.has(i)) position = i;
     if (position < 0) return null;
     this.hints = [...this.hints, position].sort((a, b) => a - b);
-    this.current = this.current.map((square, i) => (i === position ? { letter: this.answer[i], locked: true } : square));
+    this.settle(this.placed.filter(({ at }) => at !== position));
     return { position, solved: this.known().length === WORD_LENGTH };
   }
 
-  private freshRow(): Square[] {
+  /** Every way to type `letters` after the ones in `placed`, best first: a green letter is taken as already there. */
+  private waysToType(placed: TypedLetter[], letters: string): TypedLetter[][] {
+    if (letters === '') return [placed];
+    const [letter, rest] = [letters[0], letters.slice(1)];
+    const known = new Set(this.known());
+    const ways: TypedLetter[][] = [];
+    const put = (at: number, alreadyThere: boolean) => ways.push(...this.waysToType([...placed, { letter, at, alreadyThere }], rest));
+    let at = placed.length > 0 ? placed[placed.length - 1].at + 1 : 0;
+    for (; at < WORD_LENGTH && known.has(at); at++) if (this.answer[at] === letter) put(at, true);
+    if (at < WORD_LENGTH) put(at, false);
+    return ways;
+  }
+
+  /** The letters she knows, already filled in, with these typed ones between them. */
+  private rowWith(placed: readonly TypedLetter[]): Square[] {
     const known = new Set(this.known());
     return Array.from({ length: WORD_LENGTH }, (_, i) =>
-      known.has(i) ? { letter: this.answer[i], locked: true } : { letter: '', locked: false },
+      known.has(i)
+        ? { letter: this.answer[i], locked: true }
+        : { letter: placed.find(({ at }) => at === i)?.letter ?? '', locked: false },
     );
+  }
+
+  private show(placed: TypedLetter[]): void {
+    this.placed = placed;
+    this.current = this.rowWith(placed);
+  }
+
+  /** Shows these letters and keeps them where they are, whatever she types next. */
+  private settle(placed: TypedLetter[]): void {
+    this.settled = placed;
+    this.typed = '';
+    this.show(placed);
+  }
+
+  /** The row spells a word she may use. The answer always counts, even if it isn't on the list. */
+  private isWord(row: readonly Square[]): boolean {
+    const word = row.map((square) => square.letter).join('');
+    return word === this.answer || (word.length === WORD_LENGTH && this.isAccepted(word));
   }
 }

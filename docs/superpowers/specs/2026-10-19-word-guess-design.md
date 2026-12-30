@@ -140,6 +140,7 @@ The bands are 8% of the square and 7% of the key's height, at least 5 px.
 
 - Keys are buttons in the per-finger tracker (down and up on the same key within 2 seconds), so her resting thumb never blocks them. A key shows its pressed look while her finger is on it.
 - **Letters** fill her current row left to right, skipping squares that already hold a carried-down or hinted letter. Typing into a full row does nothing.
+- **Typing a green letter again** (added 2026-12-30, owner's request): she can type the whole word or only the missing letters. When she reaches a square that's already filled in and types its letter, it isn't put in a second time; the green square pops instead. (Before, GRAIN with the A green came out as GRAAI.) Real double letters still work: with one L of HELLO green, the row becomes HELLO whether she types L once or twice. When only one L (or S) has been typed and doubling it makes a real word, the row shows that word, and changes if she goes on to spell another (GUESS, then T makes GUEST). An extra letter never spoils a finished word. Back always removes one letter she can see.
 - **Back** removes the last letter she typed; it never removes a carried-down or hinted letter.
 - **Enter** on a row that isn't full, or that spells a word not on the accepted list: the row wiggles gently once and her letters stay. A word that isn't on the list also moves the orange border from Enter to Back.
 - **Enter** on an accepted word: the squares' borders color in one at a time, left to right; then the keyboard updates. Colors follow Wordle's rules, including repeated letters: right-spot letters are marked first, then wrong-spot letters up to the number of times that letter is in the answer; any extra copies count as not in the word. A key shows the best it has earned (green over yellow over not in the word), and is hidden only if the letter isn't in the word at all.
@@ -162,7 +163,7 @@ Shows the hidden keys again with red borders, for when she wants to try a word t
 
 | Situation | What she sees | Timing |
 |---|---|---|
-| Taps a letter | letter pops into the next empty square | 150 ms |
+| Taps a letter | letter pops into the next empty square, or the green square pops if it's already there | 150 ms |
 | Not a word, or row not full | row wiggles once, letters stay | ~400 ms |
 | Accepted guess | borders color in one square at a time, then the keys update | 250 ms per square |
 | Seventh guess and later | rows glide up by one | 500 ms |
@@ -263,7 +264,7 @@ All in `localStorage`; damaged or missing data never costs her progress elsewher
 ## 9. Testing
 
 - **Unit tests (Vitest), written before the code:**
-  - `guess/rules`: colors for a guess, including repeated letters in the guess and the answer; carry-down and locking; Back skipping locked squares; hint placement (the highlighted square, or the leftmost unknown one in a full row, replacing a typed letter), and completing a word; key states and hidden letters; the six-row window after six guesses.
+  - `guess/rules`: colors for a guess, including repeated letters in the guess and the answer; carry-down and locking; Back skipping locked squares; typing a locked letter again, checked for every answer with every set of locked squares; hint placement (the highlighted square, or the leftmost unknown one in a full row, replacing a typed letter), and completing a word; key states and hidden letters; the six-row window after six guesses.
   - `guess/share`: six or fewer tries, more than six, finished by hint, number with comma.
   - `guess/daily`: reading the file (only today's line, bad lines skipped); when the daily word comes up; setting a started word aside and bringing it back; after midnight.
   - `guess/sign`: what the sign says on today's Wordle, on practice words, and after she has finished today's.

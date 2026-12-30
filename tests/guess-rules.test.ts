@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import words from '../src/data/guess-words.json';
 import { GuessGame, firstVisibleGuess, markGuess, yellowCorners } from '../src/guess/rules';
+import { acceptedChecker } from '../src/guess/words';
 
 const ACCEPTED = new Set(['stare', 'crane', 'pious', 'eerie', 'slate', 'slave', 'tales', 'house']);
 const game = (answer = 'slate', guesses: string[] = [], hinted: number[] = []) =>
@@ -33,7 +35,7 @@ describe('typing', () => {
     expect(letters(g)).toBe('sta__');
     expect(g.nextSquare()).toBe(3);
     typeWord(g, 're');
-    expect(g.type('x')).toBe(false);
+    expect(g.type('x')).toBe(-1);
     expect(letters(g)).toBe('stare');
     expect(g.nextSquare()).toBe(-1);
   });
@@ -281,5 +283,87 @@ describe('a full row', () => {
     expect(game.full).toBe(true);
     game.back();
     expect(game.full).toBe(false);
+  });
+});
+
+describe('typing a letter that is already filled in', () => {
+  const isAccepted = acceptedChecker(words);
+  /** `known` is the squares already green, e.g. '__a__' for the A in GRAIN. */
+  const start = (answer: string, known: string) =>
+    new GuessGame(answer, [], [...known].flatMap((letter, i) => (letter === '_' ? [] : [i])), isAccepted);
+  /** What the row shows after each letter. */
+  const steps = (g: GuessGame, typed: string) => [...typed].map((letter) => (g.type(letter), letters(g)));
+
+  it("doesn't double a green letter when she types the whole word", () => {
+    expect(steps(start('grain', '__a__'), 'grain')).toEqual(['g_a__', 'gra__', 'gra__', 'grai_', 'grain']);
+    expect(steps(start('crane', 'c_a_e'), 'crane')).toEqual(['c_a_e', 'cra_e', 'cra_e', 'crane', 'crane']);
+  });
+
+  it('works when she starts at the orange square and then types the rest of the word', () => {
+    expect(steps(start('crane', 'c_a__'), 'rane').at(-1)).toBe('crane');
+  });
+
+  it('says where the letter went, or where it already was', () => {
+    const g = start('grain', '__a__');
+    expect([...'grain'].map((letter) => g.type(letter))).toEqual([0, 1, 2, 3, 4]);
+    expect(g.type('s')).toBe(-1);
+  });
+
+  it('still puts in a real double letter, whether she types it once or twice', () => {
+    expect(steps(start('hello', '__l__'), 'hello').at(-1)).toBe('hello');
+    expect(steps(start('hello', '__l__'), 'helo').at(-1)).toBe('hello');
+    expect(steps(start('guess', '___s_'), 'gues').at(-1)).toBe('guess');
+    expect(steps(start('guess', '___s_'), 'guess').at(-1)).toBe('guess');
+  });
+
+  it('changes a double letter it guessed at when she goes on to spell another word', () => {
+    expect(steps(start('guest', '___s_'), 'guest')).toEqual(['g__s_', 'gu_s_', 'gues_', 'guess', 'guest']);
+  });
+
+  it('keeps a finished word when an extra letter is tapped by mistake', () => {
+    expect(steps(start('guess', '___s_'), 'guesq').at(-1)).toBe('guess');
+    expect(steps(start('grain', '__a__'), 'grinx').at(-1)).toBe('grain');
+  });
+
+  it('Back takes away one letter she can see each time, and typing carries on from there', () => {
+    const g = start('grain', '__a__');
+    steps(g, 'grai');
+    expect([g.back(), letters(g)]).toEqual([true, 'gra__']);
+    expect(steps(g, 'in')).toEqual(['grai_', 'grain']);
+    g.back();
+    g.back();
+    expect([g.back(), letters(g)]).toEqual([true, 'g_a__']);
+    expect(steps(g, 'rain').at(-1)).toBe('grain');
+  });
+
+  it('Back undoes a double letter it guessed at, one letter at a time', () => {
+    const g = start('hello', '__l__');
+    steps(g, 'helo');
+    g.back();
+    expect(letters(g)).toBe('hell_');
+    g.back();
+    expect(letters(g)).toBe('hel__');
+  });
+
+  it("doesn't double a letter she has just been given by Hint", () => {
+    const g = start('grain', '_____');
+    steps(g, 'gr');
+    g.hint();
+    expect(steps(g, 'ain')).toEqual(['gra__', 'grai_', 'grain']);
+  });
+
+  it('gets every answer right, whichever letters are green, typed whole or only the missing letters', () => {
+    const wrong: string[] = [];
+    for (const answer of words.answers) {
+      for (let pattern = 1; pattern < 31; pattern++) {
+        const green = [0, 1, 2, 3, 4].filter((i) => pattern & (1 << i));
+        for (const typed of [answer, [...answer].filter((_, i) => !green.includes(i)).join('')]) {
+          const g = new GuessGame(answer, [], green, isAccepted);
+          typeWord(g, typed);
+          if (letters(g) !== answer) wrong.push(`${answer} with ${green} green, typing ${typed}: ${letters(g)}`);
+        }
+      }
+    }
+    expect(wrong.slice(0, 5)).toEqual([]);
   });
 });
