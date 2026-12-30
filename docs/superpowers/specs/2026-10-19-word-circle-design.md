@@ -111,7 +111,7 @@ Uses Pointer Events. The touch module receives normalized events `{type: down|mo
 | Taps Shuffle | Tiles glide smoothly to new positions around the ring | 500 ms |
 | Taps Hint | One letter is filled into a slot (navy letter on white) | — |
 | No word found for 2 minutes | Hint button gently pulses once every 4 seconds until she taps Hint or finds a word. Never auto-reveals. | after 120 s idle |
-| Finishes the puzzle | A "Well done!" card with her stats (below) and a big **Next puzzle** button; the next puzzle slides in when she taps it, or by itself after 15 seconds | up to 15 s |
+| Finishes the puzzle | A "Well done!" card with her stats (below) and a big **Next puzzle** button; the next puzzle slides in when she taps it, or by itself after 5 minutes (15 seconds until 2026-12-30) | up to 5 min |
 
 - **Hint rule:** pick the shortest unfound word (ties: first in slot order); reveal its leftmost unrevealed letter. If every letter of a word becomes revealed, that word counts as found (green, with the usual "Good!").
 - **Hints are free and unlimited.**

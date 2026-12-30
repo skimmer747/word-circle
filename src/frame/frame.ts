@@ -10,6 +10,7 @@ import type { KeyValueStore } from '../shared/store';
 import { CARD_COUNT, herStats, loadSeen, saveSeen, seenAfter, type HerStats, type HerStatsInput } from '../stats/her-stats';
 import { HerStatsView } from '../stats/her-view';
 import { addPlay, loadLifetime, loadLog, type PlayRecord } from '../stats/log';
+import { CARD_MS, cardTimeLeft } from './card-time';
 import type { FrameHost, GameId, GameScreen, GameTargets } from './games';
 import { computeFrameLayout, type FrameLayout, type Thumb } from './layout';
 import { loadSavedFrame, saveSavedFrame, type SavedFrame } from './storage';
@@ -31,8 +32,6 @@ const HOLD_RING_MS = 500;
 const NOTICE_OPEN_MS = 30_000;
 /** Her stats close by themselves after this long untouched. */
 const STATS_OPEN_MS = 120_000;
-/** Looking back at a finished puzzle moves on to the next one by itself after this long. */
-const REVIEW_MS = 60_000;
 /** After this long without a touch, Hint pulses and the help bubble says what to do, in every game. */
 export const HELP_MS = 60_000;
 const TAP_HINT = 'Tap Hint for help.';
@@ -57,6 +56,9 @@ export interface Updates {
 interface Celebrating {
   card: CelebrationCard;
   done: () => void;
+  /** When the card appeared, when its time last started, and the timer that ends it. */
+  shown: Date;
+  since: Date;
   timeout: number;
   /** She tapped Back to puzzle: the card is gone and only its Next button is left over the finished puzzle. */
   reviewing: boolean;
@@ -160,7 +162,7 @@ export class Frame implements FrameHost {
     }, SCHEDULE_REFRESH_MS);
   }
 
-  /** Shows the "Well done!" card until she taps Next, or for the card's time (paused while she's sharing). */
+  /** Shows the "Well done!" card until she taps Next, or for a good few minutes (paused while she's sharing). */
   celebrate(card: CelebrationCard): Promise<void> {
     return new Promise((resolve) => {
       const done = () => {
@@ -174,10 +176,35 @@ export class Frame implements FrameHost {
         resolve();
       };
       this.stopHelp();
-      this.celebration = { card, done, timeout: window.setTimeout(done, card.timeoutMs), reviewing: false };
+      const now = new Date();
+      this.celebration = { card, done, shown: now, since: now, timeout: 0, reviewing: false };
+      this.restartCardTime();
       if (this.layout) this.view.showCelebration(card, this.layout, wellDoneTitle(this.options.name));
       this.updateTouchTargets();
     });
+  }
+
+  private restartCardTime(): void {
+    const celebrating = this.celebration;
+    if (!celebrating) return;
+    window.clearTimeout(celebrating.timeout);
+    celebrating.since = new Date();
+    celebrating.timeout = window.setTimeout(celebrating.done, CARD_MS);
+  }
+
+  /** She's back after the iPad slept: a card from yesterday, or one whose time ran out meanwhile, goes. */
+  private catchUpCard(): void {
+    const celebrating = this.celebration;
+    if (!celebrating || this.sharing) return;
+    // Her stats over the card have a time of their own, so only a new day ends both.
+    const left = cardTimeLeft(celebrating.shown, this.statsOpen ? new Date() : celebrating.since, new Date());
+    if (left === 0) {
+      this.closeStats();
+      celebrating.done();
+    } else if (!this.statsOpen) {
+      window.clearTimeout(celebrating.timeout);
+      celebrating.timeout = window.setTimeout(celebrating.done, left);
+    }
   }
 
   notice(card: NoticeCard): boolean {
@@ -281,7 +308,7 @@ export class Frame implements FrameHost {
       })
       .finally(() => {
         this.sharing = false;
-        if (this.celebration === celebrating) celebrating.timeout = window.setTimeout(celebrating.done, celebrating.card.timeoutMs);
+        if (this.celebration === celebrating) this.restartCardTime();
       });
   }
 
@@ -290,8 +317,7 @@ export class Frame implements FrameHost {
     const celebrating = this.celebration;
     if (!celebrating || celebrating.reviewing || this.sharing) return;
     celebrating.reviewing = true;
-    window.clearTimeout(celebrating.timeout);
-    celebrating.timeout = window.setTimeout(celebrating.done, REVIEW_MS);
+    this.restartCardTime();
     this.view.showReview(this.reviewButton());
     this.reviewButtons = this.game.reviewStarted?.() ?? [];
     this.updateTouchTargets();
@@ -415,10 +441,10 @@ export class Frame implements FrameHost {
     this.stats = null;
     this.statsInput = null;
     this.statsView.hide();
-    // Opened from the card: back to the card, which starts its time again.
-    const celebrating = this.celebration;
-    if (celebrating) celebrating.timeout = window.setTimeout(celebrating.done, celebrating.card.timeoutMs);
-    else this.game.resume();
+    // Opened from the card: back to the card, which starts its time again. The game is told she's back either way, in
+    // case the iPad slept while her stats were open.
+    this.restartCardTime();
+    this.game.resume();
     this.updateTouchTargets();
   }
 
@@ -562,7 +588,8 @@ export class Frame implements FrameHost {
       }
       if (type !== 'move') this.restartHelp();
       if (type === 'down') this.interacted = true;
-      if (type !== 'move') this.game.activity?.();
+      // Time spent on the card doesn't count toward the next puzzle.
+      if (type !== 'move' && !this.celebration) this.game.activity?.();
       this.tracer.handle({ type, id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp });
     };
     window.addEventListener('pointerdown', forward('down'));
@@ -590,6 +617,7 @@ export class Frame implements FrameHost {
         this.game.pause();
       } else {
         if (!this.settingsOpen && !this.statsOpen) this.game.resume();
+        this.catchUpCard();
         this.restartHelp();
         void this.refreshSchedule();
       }

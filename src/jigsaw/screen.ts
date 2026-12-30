@@ -31,8 +31,6 @@ import {
 import { GRID_SIZES, JIGSAW_STYLES, PIECE_COUNTS, type JigsawStyle, type Picture, type PieceCount, type Point } from './types';
 import { JigsawView, type JigsawViewState, type PieceSpot } from './view';
 
-/** The "Well done!" card moves on by itself after this long. */
-const CELEBRATION_MS = 15_000;
 /** She sees the finished picture and its caption this long before "Well done!". */
 const ADMIRE_MS = 2_500;
 
@@ -797,7 +795,6 @@ export class JigsawScreen implements GameScreen {
           puzzleNumber: this.saved.stats.totalSolved,
         }),
         nextLabel: 'Pick a picture',
-        timeoutMs: CELEBRATION_MS,
       });
     } finally {
       this.finishedPicture = null;

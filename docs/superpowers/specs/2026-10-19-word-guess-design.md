@@ -236,7 +236,7 @@ No sound, no flashing, no shaking of the whole screen.
   - **"Word number 48"**: Word Guess words finished, with the orange highlight at the same milestones as Word Circle (10, 25, 50, 100, 250, 500, 750, 1,000, then every 500).
 - To make room for her word, this card's title and lines are a little smaller than Word Circle's (title 12% and lines 6.5% of the card's height, word squares 9%). The lines shrink together if the widest is too wide (as Word Circle's do).
 - **Buttons:** **Next word** (arrow icon), or **Today's Wordle** when that comes next; on the daily word, **Practice word** with **Share** beside it. Both sit inside the play area, clear of the safe zones.
-- **Moves on** by itself after 15 seconds, or 60 seconds on the daily word; it never moves on while the share sheet is open.
+- **Stays up** until she taps a button, or 5 minutes (changed 2026-12-30, in every game; it was 15 seconds, or 60 on the daily word, too short for her to read it). Looking back at the puzzle from the card has the same 5 minutes. It never moves on while the share sheet is open. Timers stop while the iPad sleeps, so when she comes back the card goes if its 5 minutes are up or it's another day: "You got today's REAL Wordle!" never shows about yesterday's word, and the new day's Wordle comes next.
 - The next word is saved as her place before the card appears, so closing the app mid-celebration loses nothing.
 
 ## 7. Saving

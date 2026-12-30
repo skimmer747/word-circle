@@ -27,8 +27,6 @@ export interface CelebrationCard {
   lines: CelebrationLine[];
   /** "Next puzzle" or "Next word". */
   nextLabel: string;
-  /** The card moves on by itself after this long. */
-  timeoutMs: number;
   /**
    * Puts a Share button beside the Next button. The card waits while the share sheet is open; true if she sent it,
    * and then the button goes, so she sends it once.

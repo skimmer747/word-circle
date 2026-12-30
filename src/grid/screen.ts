@@ -14,8 +14,6 @@ import { GRID_LEVELS, type GridLevel, type GridPuzzleSet, type GridWords } from 
 import { GridView, type GridViewState } from './view';
 import { wordChecker } from './words';
 
-/** The "Well done!" card moves on by itself after this long. */
-const CELEBRATION_MS = 15_000;
 
 /** The letter she's holding: one from the tray (by its place there) or one from a square. */
 type Held = { from: 'tray'; index: number; letter: string } | { from: 'square'; square: number; letter: string };
@@ -365,7 +363,6 @@ export class GridScreen implements GameScreen {
         puzzleNumber: this.saved.stats.totalSolved,
       }),
       nextLabel: 'Next puzzle',
-      timeoutMs: CELEBRATION_MS,
     });
     this.timer.resume(performance.now());
     this.busy = false;

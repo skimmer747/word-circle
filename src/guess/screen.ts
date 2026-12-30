@@ -17,10 +17,6 @@ import { signFor } from './sign';
 import { GuessView, type NextKey, type SquareView } from './view';
 import { acceptedChecker, type GuessWords } from './words';
 
-/** The "Well done!" card moves on by itself after this long... */
-const CELEBRATION_MS = 15_000;
-/** ...or this long on today's Wordle, to leave time for sharing. */
-const DAILY_CELEBRATION_MS = 60_000;
 /** How often to check for a new daily Wordle word. */
 const DAILY_REFRESH_MS = 5 * 60_000;
 /** A word she hasn't touched for this long can be set aside for today's Wordle while the app stays open. */
@@ -464,7 +460,6 @@ export class GuessScreen implements GameScreen {
       }),
       nextLabel: this.todaysWordle() ? "Today's Wordle" : daily ? 'Practice word' : 'Next word',
       ...(daily ? { title: "You got today's\nREAL Wordle!", wordle: true } : {}),
-      timeoutMs: daily ? DAILY_CELEBRATION_MS : CELEBRATION_MS,
     };
     const shareSheet = this.options.share;
     if (daily && shareSheet) {
@@ -477,6 +472,8 @@ export class GuessScreen implements GameScreen {
     await this.host.celebrate(card);
     this.timer.resume(performance.now());
     this.busy = false;
+    // The card may have been up overnight: the new day's Wordle comes first.
+    this.bringInDaily();
     this.host.redraw(true);
     this.announceDaily();
   }

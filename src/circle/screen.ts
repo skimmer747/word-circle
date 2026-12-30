@@ -24,8 +24,6 @@ import { LEVELS, type Level, type PuzzleSet } from './types';
 import { View, type RowState } from './view';
 
 const GOOD_MS = 1200;
-/** The celebration moves on by itself after this long if she doesn't tap Next puzzle. */
-const CELEBRATION_MS = 15_000;
 
 export interface CircleOptions {
   /** Her level the very first time (default Medium). */
@@ -294,7 +292,6 @@ export class CircleScreen implements GameScreen {
     await this.host.celebrate({
       lines: circleLines({ ...celebration, streakDays }),
       nextLabel: 'Next puzzle',
-      timeoutMs: CELEBRATION_MS,
     });
     this.timer.resume(performance.now());
     this.busy = false;

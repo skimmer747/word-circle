@@ -221,7 +221,7 @@ scripts/
   - **"5 days in a row"**: shared with the other games; shown from day two.
   - **"3 puzzles today"**: Word Grid puzzles today.
   - **"Puzzle number 12"**: Word Grid puzzles finished, with the orange highlight at the same milestones as the other games (10, 25, 50, 100, 250, 500, 750, 1,000, then every 500).
-- **Next puzzle** button (arrow icon); moves on by itself after 15 seconds.
+- **Next puzzle** button (arrow icon); moves on by itself after 5 minutes (15 seconds until 2026-12-30).
 - The next puzzle is saved as her place before the card appears, so closing the app mid-celebration loses nothing.
 
 ## 6. Saving
